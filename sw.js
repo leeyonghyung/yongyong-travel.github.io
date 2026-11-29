@@ -1,4 +1,4 @@
-const CACHE_NAME = 'travel-phrase-v1';
+const CACHE_NAME = 'travel-phrase-v2';
 const ASSETS = [
   './index.html',
   './manifest.json',
@@ -29,6 +29,17 @@ self.addEventListener('activate', event => {
 
 // 요청 가로채기: 캐시 우선, 없으면 네트워크
 self.addEventListener('fetch', event => {
+  // /office/ 하위 경로는 서비스워커 캐시를 타지 않고 항상 네트워크로 (아이폰 구버전 고정 방지)
+  let officePath = '';
+  try {
+    officePath = new URL(event.request.url).pathname;
+  } catch (e) {
+    officePath = '';
+  }
+  if (officePath.indexOf('/office/') !== -1 || /\/office$/.test(officePath)) {
+    return;
+  }
+
   // 구글 폰트 등 외부 리소스는 네트워크 우선
   if (event.request.url.includes('fonts.googleapis') ||
       event.request.url.includes('fonts.gstatic')) {

@@ -174,6 +174,57 @@
   .mini.a{background:var(--amber-l);color:var(--amber)}
   .mini.b{background:var(--blue-l);color:var(--blue)}
 
+  /* ── 지시 작성 ────────────────────────── */
+  .field{display:block;margin:0 0 8px}
+  .field input,.field textarea{
+    width:100%;border-radius:16px;border:1px solid #E7E9EE;background:#fff;
+    padding:13px 15px;font-size:13.5px;font-family:inherit;color:var(--ink);
+    letter-spacing:-.015em;box-shadow:var(--shadow-sm);line-height:1.5;
+  }
+  .field textarea{min-height:96px;resize:vertical}
+  .field input::placeholder,.field textarea::placeholder{color:#B0B7C3}
+  .field input:focus,.field textarea:focus{outline:none;border-color:#C8CEDA;box-shadow:0 0 0 3px rgba(16,24,40,.05)}
+  .cta{
+    width:100%;height:50px;border-radius:16px;background:var(--dark);color:#fff;
+    font-size:14px;font-weight:800;letter-spacing:-.02em;
+    display:flex;align-items:center;justify-content:center;gap:7px;
+    box-shadow:0 8px 18px -12px rgba(16,24,40,.7);
+  }
+  .cta:active{transform:scale(.99)}
+
+  /* ── 등록한 지시 ──────────────────────── */
+  .order{background:#fff;border-radius:20px;padding:15px 16px;box-shadow:var(--shadow)}
+  .order .top{display:flex;align-items:center;gap:9px}
+  .order .top b{flex:1;min-width:0;font-size:13.5px;font-weight:800;letter-spacing:-.025em}
+  .order .st{
+    flex:0 0 auto;font-size:10.5px;font-weight:800;padding:5px 10px;border-radius:999px;
+    background:var(--amber-l);color:var(--amber);white-space:nowrap;
+  }
+  .order.done .st{background:var(--green-l);color:var(--green-d)}
+  .order.done .top b{color:var(--sub)}
+  .order .parts{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
+  .order .body{
+    margin:8px 0 0;font-size:12.5px;color:#475467;line-height:1.6;
+    letter-spacing:-.012em;white-space:pre-wrap;
+  }
+  .order .acts{display:flex;gap:6px;margin-top:11px}
+  .order .acts button{
+    font-size:11.5px;font-weight:800;padding:8px 12px;border-radius:12px;
+    background:#F4F5F7;color:#475467;
+  }
+  .order .acts button.primary{background:var(--dark);color:#fff}
+  .order .acts button:active{transform:scale(.97)}
+
+  .toast{
+    position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));
+    transform:translate(-50%,16px);max-width:calc(100% - 34px);text-align:center;
+    background:rgba(16,24,40,.94);color:#fff;font-size:12.5px;font-weight:750;
+    letter-spacing:-.01em;padding:12px 18px;border-radius:999px;
+    box-shadow:0 12px 28px -12px rgba(16,24,40,.65);
+    opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;z-index:90;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
   /* ── workers ──────────────────────────── */
   .workers{display:flex;flex-direction:column;gap:10px}
   .worker{background:#fff;border-radius:20px;padding:15px;box-shadow:var(--shadow)}
@@ -288,7 +339,7 @@
       </div>
       <div class="map-foot">
         <span>핀을 탭하면 파트 현황이 열려요</span>
-        <b>2026.11.27 기준</b>
+        <b>2026.11.30 기준</b>
       </div>
     </div>
 
@@ -299,26 +350,52 @@
   <section class="panel" id="p-meeting" role="tabpanel">
     <div class="card">
       <span class="badge">Meeting Room</span>
-      <h2 class="headline">오늘 회의는 세 건이에요</h2>
-      <p class="desc">찹쌀이 안건을 정리해 뒀어요. 결정이 필요한 것만 표시했습니다.</p>
+      <h2 class="headline">안건 적고, 지시는 한 번에</h2>
+      <p class="desc">담당 파트를 고르고 지시문을 복사해 피클 채팅에 붙여넣으면 바로 착수해요. 여러 파트를 함께 고를 수 있어요.</p>
     </div>
 
-    <div class="sec"><h3>오늘 안건</h3><span>11.27 (금)</span></div>
+    <form id="orderForm" autocomplete="off">
+      <div class="card">
+        <div class="chips" id="partChips">
+          <button type="button" class="chip on" data-part="찹쌀 본부장" aria-pressed="true"><span class="ico"></span>찹쌀 본부장</button>
+          <button type="button" class="chip" data-part="블로그·클립" aria-pressed="false"><span class="ico"></span>블로그·클립</button>
+          <button type="button" class="chip" data-part="체험단·리뷰" aria-pressed="false"><span class="ico"></span>체험단·리뷰</button>
+          <button type="button" class="chip" data-part="차사이·사업" aria-pressed="false"><span class="ico"></span>차사이·사업</button>
+          <button type="button" class="chip" data-part="영어코칭" aria-pressed="false"><span class="ico"></span>영어코칭</button>
+        </div>
+        <label class="field"><input id="orderTitle" type="text" maxlength="80" placeholder="안건 제목 (한 줄)" enterkeyhint="next"></label>
+        <label class="field"><textarea id="orderBody" rows="4" maxlength="800" placeholder="지시 내용 — 예: 이번 주 금요일까지 방한템 글 3편 임시저장하고, 키워드 순위표까지 붙여줘"></textarea></label>
+        <button class="cta" type="submit">등록하고 지시문 복사</button>
+      </div>
+    </form>
+
+    <div class="sec"><h3>등록한 지시</h3><span id="orderCount"></span></div>
+    <div class="meet" id="orderList"></div>
+
+    <div class="sec"><h3>오늘 안건</h3><span>11.30 (월)</span></div>
     <div class="meet">
       <div class="agenda">
         <div class="when"><b>23:59</b><small>발표</small></div>
         <div class="body">
-          <h4>체험단 발표 13건 확인</h4>
-          <p>레뷰 아이리버 MP3·티피링크 2건, 카카오 10건, 무신사 크롭 후드집업 1건이 오늘 밤 발표돼요.</p>
+          <h4>레뷰 오늘 발표 4건 확인</h4>
+          <p>칸쵸호빵 2종·알곤이 동태·펀코 키링·휴라이즈 스피커. 낮까지 <span style="white-space:nowrap">'선정중'</span> 표기였고 결과는 밤에 나와요.</p>
           <div class="foot"><span class="mini a">확인 대기</span><span class="mini">저녁 확인</span></div>
         </div>
       </div>
       <div class="agenda">
-        <div class="when"><b>2주</b><small>행사</small></div>
+        <div class="when"><b>12.01</b><small>화</small></div>
         <div class="body">
-          <h4>유니클로 감사제 1탄 — 글 반영할까요?</h4>
-          <p>11/27~12/3 진행. 남성 웜이지팬츠가 <span style="white-space:nowrap">59,900 → <b>49,900원</b></span>으로 내려갔고, 여성은 정가 그대로예요.</p>
-          <div class="foot"><span class="mini a">대표님 결정</span><span class="mini g">가격 확인 완료</span></div>
+          <h4>내일 발표 6건 · 검토 마감 2건</h4>
+          <p>레뷰 4건(블라우풋트 2·한성기업·불스원), 카카오 2건(얼라인랩·온브릭스). 카카오 지난 응모 검토 마감 2건도 내일이에요.</p>
+          <div class="foot"><span class="mini a">확인 대기</span><span class="mini">순서대로 처리</span></div>
+        </div>
+      </div>
+      <div class="agenda">
+        <div class="when"><b>12.02</b><small>수</small></div>
+        <div class="body">
+          <h4>무신사 무진장 마감 24:00</h4>
+          <p>11/26 이후 신청·당첨 화면이 보안 차단으로 안 열려요. 직전 확정치는 신청 <b>35</b>·당첨 <b>1</b>·종료 <b>85</b>예요.</p>
+          <div class="foot"><span class="mini b">차단 해제 대기</span><span class="mini">직전 확정치</span></div>
         </div>
       </div>
       <div class="agenda">
@@ -356,8 +433,8 @@
           <div class="who"><b>토끼 담당</b><small>블로그·클립</small></div>
           <span class="tag">가동 중</span>
         </div>
-        <p class="w-task">네이버 <b>'용브로'</b> 개편 — 뉴스 카테고리 신설, 공개 글 <b>123개</b>, 임시저장 <b>14건</b>. 클립은 <b>8편</b>(팔로워 88).</p>
-        <div class="w-foot"><span class="mini g">어제 조회 61</span><span class="mini">발행 대기 14</span><span class="mini">채널명 용브로</span></div>
+        <p class="w-task">네이버 <b>'용브로'</b> 개편 — 뉴스 카테고리 신설, 공개 글 <b>125개</b>, 임시저장 <b>13건</b>. 클립은 <b>8편</b>(팔로워 88).</p>
+        <div class="w-foot"><span class="mini g">어제 조회 33</span><span class="mini">발행 대기 13</span><span class="mini">채널명 용브로</span></div>
       </div>
 
       <div class="worker">
@@ -366,8 +443,8 @@
           <div class="who"><b>곰 담당</b><small>체험단·리뷰</small></div>
           <span class="tag">가동 중</span>
         </div>
-        <p class="w-task">레뷰 <b>16건</b> 신청중(미선정 11), 무신사 <b>35건</b> 신청·당첨 1, 카카오 <b>16건</b> 응모, 쿠팡체험단은 초대 열림 상태예요.</p>
-        <div class="w-foot"><span class="mini a">오늘 발표 13</span><span class="mini">쿠팡 대기 0</span><span class="mini">리뷰 90건</span></div>
+        <p class="w-task">레뷰 <b>14건</b> 신청중(미선정 13), 무신사 <b>35건</b> 신청·당첨 1(11/26 기준), 카카오 <b>6건</b> 응모(누적 87), 쿠팡체험단은 등록 상품이 없어요.</p>
+        <div class="w-foot"><span class="mini a">오늘 발표 4</span><span class="mini">쿠팡 대기 0</span><span class="mini">리뷰 90건</span></div>
       </div>
 
       <div class="worker">
@@ -397,23 +474,23 @@
     <div class="card">
       <span class="badge">Status</span>
       <h2 class="headline">지금 숫자로 보는 본부</h2>
-      <p class="desc">2026년 11월 27일 오전 스캔에서 확인한 값이에요.</p>
+      <p class="desc">2026년 11월 30일 오전 스캔에서 확인한 값이에요.</p>
     </div>
 
     <div class="sec"><h3>블로그·클립</h3><span>용브로</span></div>
     <div class="stats">
-      <div class="stat"><div class="k">임시저장</div><div class="n">14<em>건</em></div><div class="s">발행 대기</div></div>
-      <div class="stat"><div class="k">공개 글</div><div class="n">123<em>개</em></div><div class="s">뉴스 카테고리 신설</div></div>
-      <div class="stat"><div class="k">어제 조회</div><div class="n">61<em>회</em></div><div class="s">전체 84,783</div></div>
+      <div class="stat"><div class="k">임시저장</div><div class="n">13<em>건</em></div><div class="s">발행 대기</div></div>
+      <div class="stat"><div class="k">공개 글</div><div class="n">125<em>개</em></div><div class="s">뉴스 카테고리 신설</div></div>
+      <div class="stat"><div class="k">어제 조회</div><div class="n">33<em>회</em></div><div class="s">전체 84,923</div></div>
       <div class="stat dark"><div class="k">클립</div><div class="n">8<em>편</em></div><div class="s">팔로워 88명</div></div>
     </div>
 
     <div class="sec"><h3>체험단 대기</h3><span>신청·응모 기준</span></div>
     <div class="rows">
-      <div class="row"><div class="ic">🎁</div><div class="tx"><b>레뷰</b><small>신청중 16 · 미선정 11</small></div><div class="v">16</div></div>
-      <div class="row"><div class="ic">👕</div><div class="tx"><b>무신사</b><small>신청 35 · 당첨 1 · 종료 85</small></div><div class="v">35</div></div>
-      <div class="row"><div class="ic">💛</div><div class="tx"><b>카카오 선물하기</b><small>응모 16 · 미당첨 71 · 누적 87</small></div><div class="v">16</div></div>
-      <div class="row"><div class="ic">🛒</div><div class="tx"><b>쿠팡체험단</b><small>초대 열림 · 대기 0 · 리뷰 90건</small></div><div class="v dim">오픈</div></div>
+      <div class="row"><div class="ic">🎁</div><div class="tx"><b>레뷰</b><small>신청중 14 · 미선정 13 · 종료 1</small></div><div class="v">14</div></div>
+      <div class="row"><div class="ic">👕</div><div class="tx"><b>무신사</b><small>11/26 기준 · 신청 35 · 당첨 1 · 종료 85</small></div><div class="v dim">미확인</div></div>
+      <div class="row"><div class="ic">💛</div><div class="tx"><b>카카오 선물하기</b><small>응모 6 · 미당첨 81 · 누적 87</small></div><div class="v">6</div></div>
+      <div class="row"><div class="ic">🛒</div><div class="tx"><b>쿠팡체험단</b><small>등록 상품 없음 · 대기 0 · 리뷰 90건</small></div><div class="v dim">0</div></div>
     </div>
 
     <div class="sec"><h3>새 채널·사업</h3><span>준비 중</span></div>
@@ -424,9 +501,9 @@
       <div class="row"><div class="ic">🎙️</div><div class="tx"><b>영어 면접 코칭</b><small>자기소개 1문장 · 다음은 지원 동기</small></div><div class="v dim">계속</div></div>
     </div>
 
-    <div class="sec"><h3>오늘 참고</h3><span>11.27</span></div>
+    <div class="sec"><h3>오늘 참고</h3><span>11.30</span></div>
     <div class="rows">
-      <div class="row"><div class="ic">🌦️</div><div class="tx"><b>동네 날씨</b><small>이슬비 · 강수 30% · 오후 바람 22km/h</small></div><div class="v">16°/7°</div></div>
+      <div class="row"><div class="ic">🌤️</div><div class="tx"><b>동네 날씨</b><small>구름조금 · 강수 0% · 일몰 17:14</small></div><div class="v">15°/2°</div></div>
       <div class="row"><div class="ic">🧥</div><div class="tx"><b>유니클로 감사제 1탄</b><small>11/27~12/3 · 남성 웜이지팬츠 49,900원</small></div><div class="v dim">진행</div></div>
     </div>
   </section>
@@ -453,8 +530,10 @@
     <div class="memo-list" id="memoList"></div>
   </section>
 
-  <p class="foot-note">Yongbro Office · 찹쌀 본부<br>현황은 2026.11.27 오전 스캔 기준입니다</p>
+  <p class="foot-note">Yongbro Office · 찹쌀 본부<br>현황은 2026.11.30 오전 스캔 기준입니다</p>
 </div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 (function(){
@@ -464,42 +543,43 @@
   var SPACES = {
     command: {
       emoji:"🌸", name:"지휘실", role:"찹쌀 · 본부장", tag:"가동 중", tagClass:"",
-      sum:"오늘 05:38 전수 스캔을 마치고, 발표 확인과 새 채널 세팅을 지휘하고 있어요.",
+      sum:"오늘 05:45 전수 스캔을 마치고, 발표 확인과 새 채널 세팅을 지휘하고 있어요.",
       items:[
         {s:"done", t:"아침 전수 스캔 완료", d:"블로그·클립·체험단·쿠팡·날씨 6개 영역"},
         {s:"done", t:"KBO 외국인 선수 글에 사진 9장 삽입", d:"임시저장 유지 · 발행은 대표님 몫"},
         {s:"now",  t:"티스토리 yongbro 개설 → 애드센스 준비", d:"스킨·카테고리 → 서치콘솔 → 승인용 글"},
-        {s:"todo", t:"오늘 밤 발표 13건 확인", d:"레뷰 2 · 카카오 10 · 무신사 1"}
+        {s:"todo", t:"오늘 밤 레뷰 발표 4건 확인", d:"칸쵸호빵·알곤이·펀코·휴라이즈 '선정중'"}
       ]
     },
     meeting: {
-      emoji:"🪑", name:"대회의실", role:"오늘 안건 3건", tag:"회의 중", tagClass:"blue",
+      emoji:"🪑", name:"대회의실", role:"오늘 안건 5건", tag:"회의 중", tagClass:"blue",
       sum:"결정이 필요한 안건만 모았어요. 나머지는 찹쌀이 알아서 진행합니다.",
       items:[
+        {s:"now",  t:"레뷰 오늘 발표 4건", d:"'선정중' 표기 · 결과는 밤에"},
         {s:"now",  t:"유니클로 감사제 글 반영 여부", d:"남성 웜이지팬츠 49,900원 · 여성은 정가"},
         {s:"now",  t:"차사이 업종 정정 시점", d:"642004·722000 추가 시 간이과세 종료"},
-        {s:"todo", t:"북해도·KBO 임시저장 발행", d:"발행은 대표님이 직접 눌러 주세요"},
-        {s:"done", t:"오늘 발표 일정 정리", d:"23:59 기준 13건"}
+        {s:"todo", t:"임시저장 13건 중 발행할 글 고르기", d:"발행은 대표님이 직접 눌러 주세요"},
+        {s:"done", t:"오늘 발표 일정 정리", d:"레뷰 4건 · 23:59 기준"}
       ]
     },
     blog: {
       emoji:"🐰", name:"블로그·클립", role:"토끼 담당", tag:"가동 중", tagClass:"",
       sum:"'용브로'로 이름을 바꾸고 패션·할인·리뷰 쪽으로 축을 옮기는 중이에요.",
       items:[
-        {s:"done", t:"뉴스 카테고리 신설 · 카카오 AI 글 발행", d:"공개 글 123개 · 10 읽음"},
+        {s:"done", t:"뉴스 카테고리 신설 · 카카오 AI 글 발행", d:"공개 글 125개 · 이웃 160"},
         {s:"done", t:"클립 채널명 '용브로' 변경 · 창가 트리 업로드", d:"동영상 8편 · 팔로워 88"},
-        {s:"now",  t:"임시저장 14건 정리", d:"KBO 2편·미국증시·N배송·북해도"},
+        {s:"now",  t:"임시저장 13건 정리", d:"KBO 2편·미국증시·N배송·북해도"},
         {s:"todo", t:"발행 대기 글 발행", d:"북해도 겨울 온천·료칸 가이드 포함"}
       ]
     },
     trial: {
       emoji:"🐻", name:"체험단·리뷰", role:"곰 담당", tag:"가동 중", tagClass:"",
-      sum:"네 곳을 같이 굴리고 있어요. 오늘 밤 13건 발표가 몰려 있습니다.",
+      sum:"네 곳을 같이 굴리고 있어요. 오늘은 레뷰 발표 4건부터예요.",
       items:[
-        {s:"now",  t:"레뷰 16건 신청중", d:"미선정 11 · 오늘 발표 2건"},
-        {s:"now",  t:"무신사 35건 신청", d:"당첨 1(이어플랩) · 오늘 발표 1건"},
-        {s:"now",  t:"카카오 16건 응모", d:"미당첨 71 · 오늘 발표 10건"},
-        {s:"done", t:"쿠팡체험단 초대 열림 확인", d:"등록 상품 0 · 리뷰 90건·6,627점"}
+        {s:"now",  t:"레뷰 14건 신청중", d:"미선정 13 · 오늘 발표 4건"},
+        {s:"now",  t:"무신사 35건 신청", d:"당첨 1(이어플랩) · 11/26 이후 미확인"},
+        {s:"now",  t:"카카오 6건 응모", d:"미당첨 81 · 누적 87"},
+        {s:"done", t:"쿠팡체험단 확인", d:"등록 상품 0 · 리뷰 90건·6,627점"}
       ]
     },
     chasi: {
@@ -524,10 +604,10 @@
     },
     lounge: {
       emoji:"☕", name:"라운지", role:"쉬어가는 자리", tag:"여유", tagClass:"amber",
-      sum:"오늘은 이슬비, 내일은 더 추워져요. 밖에 나갈 일 있으면 우산 챙기세요.",
+      sum:"오늘은 구름 조금, 내일은 맑아요. 밤에는 2도까지 떨어집니다.",
       items:[
-        {s:"now",  t:"오늘 동네 16° / 7° · 이슬비 30%", d:"오후 바람 최대 22km/h"},
-        {s:"todo", t:"내일(11/28) 9° / -1° · 이슬비 31%", d:"일요일은 맑음 6° / -4°"},
+        {s:"now",  t:"오늘 동네 15° / 2° · 구름조금", d:"강수 0% · 일몰 17:14"},
+        {s:"todo", t:"내일(12/1) 12° / 2° · 대체로 맑음", d:"강수 8% · 12/3은 비 67%"},
         {s:"todo", t:"12월 캠핑장 철수 계획", d:"너무 추울 때는 집이 최고"}
       ]
     }
@@ -691,6 +771,161 @@
     Array.prototype.forEach.call(this.querySelectorAll("button"), function(x){ x.classList.toggle("on", x === b); });
     draw();
   });
+
+  /* ── 회의실: 안건 등록 & 지시문 복사 ─────── */
+  var OKEY = "yongbro-office.orders.v1";
+  var DEFAULT_PART = "찹쌀 본부장";
+  var orders = [], parts = [DEFAULT_PART], partTouched = false;
+
+  function loadOrders(){
+    try {
+      var raw = localStorage.getItem(OKEY);
+      orders = raw ? (JSON.parse(raw) || []) : [];
+      if(!Array.isArray(orders)) orders = [];
+    } catch(e){ orders = []; }
+  }
+  function saveOrders(){
+    try { localStorage.setItem(OKEY, JSON.stringify(orders)); } catch(e){}
+  }
+  function stamp(ms){
+    var d = new Date(ms);
+    return (d.getMonth() + 1) + "." + d.getDate();
+  }
+  function orderText(o){
+    return "[용브로 오피스 업무 지시]\n" +
+      "• 담당: " + o.parts.join(" · ") + "\n" +
+      "• 안건: " + o.title + "\n" +
+      "• 내용: " + String(o.body || "").replace(/\r\n/g, "\n").replace(/\n/g, "\n  ");
+  }
+
+  var toastEl = document.getElementById("toast"), toastTimer;
+  function showToast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove("show"); }, 2400);
+  }
+
+  function legacyCopy(text, done){
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "0";
+    ta.style.left = "0";
+    ta.style.width = "1px";
+    ta.style.height = "1px";
+    ta.style.opacity = "0";
+    ta.style.fontSize = "16px";
+    document.body.appendChild(ta);
+    var ok = false;
+    try {
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      ok = document.execCommand("copy");
+    } catch(e){ ok = false; }
+    document.body.removeChild(ta);
+    if(ok) done();
+    else showToast("복사가 막혔어요. 지시문을 길게 눌러 복사해 주세요");
+  }
+  function copyText(text, done){
+    if(navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext){
+      navigator.clipboard.writeText(text).then(done, function(){ legacyCopy(text, done); });
+    } else {
+      legacyCopy(text, done);
+    }
+  }
+
+  var partChips = Array.prototype.slice.call(document.querySelectorAll("#partChips .chip"));
+  function drawParts(){
+    partChips.forEach(function(b){
+      var on = parts.indexOf(b.getAttribute("data-part")) > -1;
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
+  partChips.forEach(function(b){
+    b.addEventListener("click", function(){
+      var p = b.getAttribute("data-part");
+      if(!partTouched && p !== DEFAULT_PART && parts.length === 1 && parts[0] === DEFAULT_PART){
+        parts = [p];
+      } else if(parts.indexOf(p) > -1){
+        if(parts.length === 1){ showToast("한 파트는 골라야 해요"); return; }
+        parts = parts.filter(function(x){ return x !== p; });
+      } else {
+        parts = parts.concat([p]);
+      }
+      partTouched = true;
+      drawParts();
+    });
+  });
+  drawParts();
+
+  var orderListEl = document.getElementById("orderList");
+  var orderCountEl = document.getElementById("orderCount");
+
+  function renderOrders(){
+    var openN = orders.filter(function(o){ return o.state !== "done"; }).length;
+    orderCountEl.textContent = orders.length ? (orders.length + "건 · 대기 " + openN) : "";
+    if(!orders.length){
+      orderListEl.innerHTML = '<div class="empty">아직 등록한 지시가 없어요</div>';
+      return;
+    }
+    orderListEl.innerHTML = orders.map(function(o){
+      var done = o.state === "done";
+      return '<div class="order' + (done ? " done" : "") + '" data-id="' + o.id + '">' +
+        '<div class="top"><b>' + escapeHtml(o.title) + '</b>' +
+          '<span class="st">' + (done ? "완료" : "대기") + '</span></div>' +
+        '<div class="parts">' +
+          (o.parts || []).map(function(p){ return '<span class="mini">' + escapeHtml(p) + '</span>'; }).join("") +
+          '<span class="mini">' + stamp(o.at || Date.now()) + '</span>' +
+        '</div>' +
+        (o.body ? '<p class="body">' + escapeHtml(o.body) + '</p>' : '') +
+        '<div class="acts">' +
+          '<button type="button" class="primary" data-act="copy">지시 복사</button>' +
+          '<button type="button" data-act="state">' + (done ? "대기로" : "완료") + '</button>' +
+          '<button type="button" data-act="del">삭제</button>' +
+        '</div></div>';
+    }).join("");
+  }
+
+  orderListEl.addEventListener("click", function(e){
+    var btn = e.target.closest("[data-act]");
+    if(!btn) return;
+    var row = btn.closest(".order");
+    var id = Number(row.getAttribute("data-id"));
+    var i = -1;
+    for(var k = 0; k < orders.length; k++){ if(orders[k].id === id){ i = k; break; } }
+    if(i < 0) return;
+    var act = btn.getAttribute("data-act");
+    if(act === "copy"){
+      copyText(orderText(orders[i]), function(){ showToast("복사됐어요! 피클 채팅에 붙여넣어 주세요"); });
+      return;
+    }
+    if(act === "state") orders[i].state = orders[i].state === "done" ? "open" : "done";
+    if(act === "del") orders.splice(i, 1);
+    saveOrders();
+    renderOrders();
+  });
+
+  document.getElementById("orderForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var ti = document.getElementById("orderTitle");
+    var bo = document.getElementById("orderBody");
+    var title = ti.value.trim();
+    var body = bo.value.trim();
+    if(!title){ showToast("안건 제목을 적어 주세요"); ti.focus(); return; }
+    var o = {id: Date.now(), parts: parts.slice(), title: title, body: body, state: "open", at: Date.now()};
+    orders.unshift(o);
+    saveOrders();
+    renderOrders();
+    ti.value = "";
+    bo.value = "";
+    copyText(orderText(o), function(){ showToast("복사됐어요! 피클 채팅에 붙여넣어 주세요"); });
+  });
+
+  loadOrders(); renderOrders();
 
   probeStorage();
   if(!storageOK){
