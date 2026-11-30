@@ -336,6 +336,33 @@
   .assign-live.idle{background:#F7F8FA;border-color:#EFF1F4;color:var(--sub)}
   .assign-live.idle .adot{background:#C5CAD3}
 
+  /* ── 발행 데스크 ─────────────────────── */
+  .desk-ch{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:12px 0 4px}
+  .desk-ch button{border:1px solid #E7E9EE;border-radius:14px;padding:9px 6px;background:#fff;text-align:center;line-height:1.3}
+  .desk-ch button b{display:block;font-size:12px;font-weight:850;letter-spacing:-.03em}
+  .desk-ch button small{display:block;font-size:10px;font-weight:750;color:var(--sub-2);margin-top:2px}
+  .desk-ch button.done{background:var(--green-l);border-color:#CFEEDD}
+  .desk-ch button.done b{color:var(--green-d)}
+  .desk-ch button.done small{color:#3E7A5D}
+  .topic{border:1px solid #F0F1F4;border-radius:16px;padding:12px 13px;margin-top:8px}
+  .topic .tt{display:flex;gap:8px;align-items:flex-start}
+  .topic .tt i{font-style:normal;flex:0 0 22px;height:22px;border-radius:7px;background:var(--dark);color:#fff;font-size:11px;font-weight:900;display:grid;place-items:center}
+  .topic .tt b{flex:1;font-size:13.5px;font-weight:850;letter-spacing:-.03em;line-height:1.4}
+  .topic p{margin:6px 0 0 30px;font-size:11.5px;color:#475467;line-height:1.55}
+  .topic .kw{margin:6px 0 0 30px;display:flex;gap:4px;flex-wrap:wrap}
+  .topic button.go{margin:9px 0 0 30px;font-size:11.5px;font-weight:800;padding:8px 12px;border-radius:12px;background:var(--dark);color:#fff}
+  .topic button.go:active,.eco button.go:active{transform:scale(.97)}
+  .eco{margin-top:12px;border-radius:16px;background:#F7F8FA;padding:12px 13px}
+  .eco h4{margin:0;font-size:13px;font-weight:900;letter-spacing:-.03em}
+  .eco .ix{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:9px}
+  .eco .ix div{background:#fff;border-radius:12px;padding:8px 9px}
+  .eco .ix small{display:block;font-size:10px;font-weight:800;color:var(--sub)}
+  .eco .ix b{display:block;font-size:13px;font-weight:850;letter-spacing:-.03em;margin-top:2px}
+  .eco ul{margin:8px 0 0;padding-left:16px;font-size:11.5px;color:#475467;line-height:1.6}
+  .eco button.go{margin-top:9px;font-size:11.5px;font-weight:800;padding:8px 12px;border-radius:12px;background:var(--dark);color:#fff}
+  .desk-meta{margin-top:10px;font-size:10.5px;color:var(--sub-2);font-weight:700;line-height:1.5}
+  .desk-meta a{color:var(--sub);text-decoration:none;margin-right:6px}
+
   /* ── 수입차실 ────────────────────────── */
   .mini.ic{background:#FFF1E6;color:#C4320A}
   .brand-scroll{display:flex;gap:7px;overflow-x:auto;padding:2px 2px 10px;margin:0 -2px 2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
@@ -433,9 +460,17 @@
       <p class="desc">마케팅부 · 신사업부 · 수입차실 · 성장지원실이 찹쌀 본부장 지휘 아래 움직여요. 팀을 탭하면 지금 하는 일이 열려요.</p>
     </div>
 
+    <div class="card" id="desk">
+      <span class="badge">Daily Desk · 1일 1포스팅</span>
+      <h2 class="headline" id="deskHead">오늘의 발행 데스크</h2>
+      <p class="desc">매일 아침 6시 전에 검색 수요가 높은 주제 3개와 밤사이 미국증시 정리가 올라와요. 주제를 고르면 피클이 네이버 글·클립 대본을, 경제 파트는 티스토리 글을 임시저장해요. 발행은 대표님이 검수 후 직접.</p>
+      <div class="desk-ch" id="deskCh"></div>
+      <div id="deskBody"></div>
+    </div>
+
     <div class="chips">
       <button class="chip on" id="motionBtn" aria-pressed="true"><span class="ico"></span><span id="motionTxt">모션 ON</span></button>
-      <span class="chip"><span class="ico" style="background:#98A2B3"></span>4개 부서 · 9개 팀</span>
+      <span class="chip"><span class="ico" style="background:#98A2B3"></span>4개 부서 · 10개 팀</span>
       <span class="chip"><span class="ico" style="background:#FDB022"></span>Lv.3 찹쌀</span>
     </div>
 
@@ -451,8 +486,9 @@
         <div class="org-line"></div>
         <div class="org-grid">
           <div class="org-dept">
-            <div class="dh"><i style="background:#E4579A"></i>마케팅부<span>3개 팀</span></div>
-            <div class="tm"><b>블로그팀</b><small>네이버 '용브로' 125개 · 이웃 160 · 티스토리 애드센스 세팅</small></div>
+            <div class="dh"><i style="background:#E4579A"></i>마케팅부<span>4개 팀</span></div>
+            <div class="tm"><b>블로그팀</b><small>네이버 '용브로' 125개 · 이웃 160 · 1일 1포스팅</small></div>
+            <div class="tm"><b>티스토리·경제팀</b><small>yongbro.tistory · 미국증시 데일리 · 애드센스</small></div>
             <div class="tm"><b>클립팀</b><small>'용브로' 클립 8편 · 팔로워 88</small></div>
             <div class="tm"><b>체험단·리뷰팀</b><small>레뷰 14 · 카카오 6 · 무신사 · 쿠팡 90건/495,502등</small></div>
           </div>
@@ -502,7 +538,7 @@
     <div class="card">
       <span class="badge">Meeting Room</span>
       <h2 class="headline">지시만 적으면, 찹쌀이 부서를 정해요</h2>
-      <p class="desc">안건 제목과 지시 내용만 적어 주세요. 찹쌀 본부장이 키워드를 읽고 담당 부서·팀을 자동으로 정해 배정합니다.</p>
+      <p class="desc">안건 제목과 지시 내용만 적어 주세요. 찹쌀 본부장이 담당 부서·팀을 자동으로 정하고, 휴대폰 공유창이 열리면 <b>피클</b>을 누르면 바로 전달돼요.</p>
     </div>
 
     <form id="orderForm" autocomplete="off">
@@ -512,7 +548,7 @@
         <div class="assign-live idle" id="assignLive" aria-live="polite">
           <span class="adot"></span><span id="assignLiveTxt">제목이나 내용을 적으면 배정 부서를 미리 보여드려요</span>
         </div>
-        <button class="cta" type="submit">찹쌀 본부장에게 지시 (등록 · 복사)</button>
+        <button class="cta" type="submit">찹쌀 본부장에게 지시 (등록 · 피클로 보내기)</button>
       </div>
     </form>
 
@@ -604,7 +640,7 @@
       <p class="desc">찹쌀 본부장이 배정한 일을 팀별로 나눠 봤어요. 팀 카드를 보면 손에 잡고 있는 일과 기다리는 일이 보여요.</p>
     </div>
 
-    <div class="dept-row"><i style="background:#E4579A"></i><b>마케팅부</b><span>블로그 · 클립 · 체험단</span></div>
+    <div class="dept-row"><i style="background:#E4579A"></i><b>마케팅부</b><span>블로그 · 티스토리 · 클립 · 체험단</span></div>
     <div class="workers">
       <div class="worker">
         <div class="w-hd">
@@ -624,6 +660,16 @@
         </div>
         <p class="w-task">12월 목표는 <b>주 2편</b>(월 8~9편). <b>창가 트리 16초</b> 편집본은 일·한·발음 3단 자막까지 끝나 <b>업로드 대기</b> 중이고, 블로그 글 1편당 클립 1편을 묶어 유입을 되돌려요.</p>
         <div class="w-foot"><span class="mini">영상 8편</span><span class="mini b">주 2편 목표</span><span class="mini a">트리 16초 대기</span></div>
+      </div>
+
+      <div class="worker">
+        <div class="w-hd">
+          <div class="avatar">📈</div>
+          <div class="who"><b>티스토리·경제팀</b><small>마케팅부 · yongbro.tistory.com</small></div>
+          <span class="tag">가동 중</span>
+        </div>
+        <p class="w-task">매일 아침 <b>밤사이 미국증시 마감</b>을 정리해 티스토리에 <b>1일 1포스팅</b> 임시저장. 애드센스 승인·수익화를 위한 꾸준한 정보성 글이 목표예요.</p>
+        <div class="w-foot"><span class="mini g">매일 06시 전 초안</span><span class="mini">투자 권유 문구 금지</span><span class="mini b">애드센스</span></div>
       </div>
 
       <div class="worker">
@@ -741,8 +787,8 @@
 
     <div class="card">
       <span class="badge">GitHub Build-up</span>
-      <h2 class="headline">시세는 GitHub이 매일 자동으로 긁어와요</h2>
-      <p class="desc">엔카 매물 검색 JSON(엔카 사이트가 쓰는 공개 검색 API)을 GitHub Actions가 매일 아침 조회해 <b>car-market.json</b>으로 저장해요. 파일이 생기면 브랜드 카드에 '엔카 매물 중위가'가 자동으로 붙어요.</p>
+      <h2 class="headline">중고 시세 자동 수집은 잠시 멈췄어요</h2>
+      <p class="desc">GitHub 서버(해외)에서는 엔카 조회가 막혀 매일 자동 수집이 동작하지 않아요. 지금은 브랜드 카드의 <b>업데이트 지시</b>로 피클에게 시세 확인을 맡기고, 현장에서 본 숫자는 <b>현장 시세 메모</b>에 남겨 주세요. 수집 스크립트는 저장소에 남겨 두어 나중에 다시 켤 수 있어요.</p>
       <ol class="pipe">
         <li><b>스캐너</b> — <code>office/scripts/encar_scan.py</code>가 담당 모델별 매물을 모아 연식·주행거리 조건으로 중위가를 계산</li>
         <li><b>자동 실행</b> — <code>.github/workflows/car-market.yml</code>이 매일 07:10(KST) 실행 후 결과를 커밋</li>
@@ -762,7 +808,7 @@
       <p class="desc">2026년 11월 30일 오전 스캔 값에 12월 1주 마케팅 계획(블로그·클립)을 반영했어요.</p>
     </div>
 
-    <div class="dept-row"><i style="background:#E4579A"></i><b>마케팅부</b><span>블로그 · 클립 · 체험단</span></div>
+    <div class="dept-row"><i style="background:#E4579A"></i><b>마케팅부</b><span>블로그 · 티스토리 · 클립 · 체험단</span></div>
 
     <div class="sec"><h3>블로그팀</h3><span>용브로</span></div>
     <div class="stats">
@@ -1105,8 +1151,10 @@
   /* 부서·팀 키워드 사전 — 제목에 있으면 2점, 내용에 있으면 1점 */
   var TEAMS = [
     {dept:"마케팅부", team:"블로그팀", cls:"mk",
-     kw:["블로그","포스팅","임시저장","발행","키워드","상위노출","검색량","애드포스트","애드센스",
-         "티스토리","이웃","댓글","서로이웃","카테고리","원고","스마트에디터","글감","맞춤법","노출","글쓰기"]},
+     kw:["블로그","포스팅","임시저장","발행","키워드","상위노출","검색량","애드포스트",
+         "이웃","댓글","서로이웃","카테고리","원고","스마트에디터","글감","맞춤법","노출","글쓰기","네이버"]},
+    {dept:"마케팅부", team:"티스토리·경제팀", cls:"mk", ci:true,
+     kw:["티스토리","애드센스","미국증시","미국 증시","미국장","나스닥","s&p","다우","증시","주식","환율","금리","연준","fomc","경제"]},
     {dept:"마케팅부", team:"클립팀", cls:"mk",
      kw:["클립","영상","숏폼","쇼츠","릴스","편집","자막","커버","하이퍼랩스","필름톤","팔로워",
          "브이로그","세로영상","유튜브","업로드"]},
@@ -1242,6 +1290,24 @@
     if(ok) done();
     else showToast("복사가 막혔어요. 지시문을 길게 눌러 복사해 주세요");
   }
+  /* 피클로 바로 보내기: 휴대폰 공유창(피클 앱 선택) → 안 되면 복사 */
+  function sendToPickle(text, prefix){
+    var head = prefix ? prefix + " · " : "";
+    if(navigator.share){
+      navigator.share({title:"용브로 오피스 지시", text:text}).then(function(){
+        showToast(head + "피클로 보냈어요");
+      }).catch(function(err){
+        if(err && err.name === "AbortError"){
+          copyText(text, function(){ showToast(head + "공유를 닫아서 복사만 해뒀어요"); });
+        } else {
+          copyText(text, function(){ showToast(head + "복사됐어요! 피클 채팅에 붙여넣어 주세요"); });
+        }
+      });
+      return;
+    }
+    copyText(text, function(){ showToast(head + "복사됐어요! 피클 채팅에 붙여넣어 주세요"); });
+  }
+
   function copyText(text, done){
     if(navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext){
       navigator.clipboard.writeText(text).then(done, function(){ legacyCopy(text, done); });
@@ -1292,7 +1358,7 @@
         '</div>' +
         (o.body ? '<p class="body">' + escapeHtml(o.body) + '</p>' : '') +
         '<div class="acts">' +
-          '<button type="button" class="primary" data-act="copy">지시 복사</button>' +
+          '<button type="button" class="primary" data-act="copy">피클로 보내기</button>' +
           '<button type="button" data-act="state">' + (done ? "대기로" : "완료") + '</button>' +
           '<button type="button" data-act="del">삭제</button>' +
         '</div></div>';
@@ -1309,7 +1375,7 @@
     if(i < 0) return;
     var act = btn.getAttribute("data-act");
     if(act === "copy"){
-      copyText(orderText(orders[i]), function(){ showToast("복사됐어요! 피클 채팅에 붙여넣어 주세요"); });
+      sendToPickle(orderText(orders[i]));
       return;
     }
     if(act === "state") orders[i].state = orders[i].state === "done" ? "open" : "done";
@@ -1332,7 +1398,7 @@
     titleEl.value = "";
     bodyEl.value = "";
     updateLive();
-    copyText(orderText(o), function(){ showToast("복사됐어요! 피클 채팅에 붙여넣어 주세요"); });
+    sendToPickle(orderText(o));
   });
 
 
@@ -1661,7 +1727,7 @@
     orders.unshift(o);
     saveOrders();
     renderOrders();
-    copyText(orderText(o), function(){ showToast("회의실에 등록하고 복사했어요! 피클에 붙여넣어 주세요"); });
+    sendToPickle(orderText(o), "회의실에 등록했어요");
   });
 
   /* GitHub Actions가 만든 car-market.json이 있으면 반영 */
@@ -1679,7 +1745,7 @@
       renderImportDetail();
     }).catch(function(){
       impLiveEl.classList.add("on");
-      impLiveEl.textContent = "아직 자동 스캔 파일(car-market.json)이 없어요. 워크플로를 한 번 실행하면 연결돼요.";
+      impLiveEl.textContent = "자동 수집 꺼짐 · 시세는 담당자 업데이트 지시로 갱신해요";
     });
   }
 
@@ -1689,6 +1755,130 @@
   loadMarket();
 
   loadOrders(); renderOrders();
+
+  /* ── 오늘의 발행 데스크 (daily.json · 매일 아침 예약 작업이 갱신) ── */
+  var deskBody = document.getElementById("deskBody");
+  var deskCh = document.getElementById("deskCh");
+  var deskHead = document.getElementById("deskHead");
+  var DKEY = "yongbro-office.desk.v1";
+  var CHANNELS = [
+    {k:"naver", n:"네이버 블로그", s:"주제 1개"},
+    {k:"tistory", n:"티스토리", s:"미국증시"},
+    {k:"clip", n:"클립", s:"블로그 연계"}
+  ];
+  var desk = null;
+  function todayKey(){
+    var d = new Date(Date.now() + 9 * 3600 * 1000);
+    return d.toISOString().slice(0, 10);
+  }
+  function deskDone(){
+    try { return (JSON.parse(localStorage.getItem(DKEY) || "{}") || {})[todayKey()] || {}; } catch(e){ return {}; }
+  }
+  function setDeskDone(k){
+    try {
+      var all = JSON.parse(localStorage.getItem(DKEY) || "{}") || {};
+      var t = all[todayKey()] = all[todayKey()] || {};
+      t[k] = !t[k];
+      localStorage.setItem(DKEY, JSON.stringify(all));
+    } catch(e){}
+  }
+  function renderDeskCh(){
+    var done = deskDone();
+    deskCh.innerHTML = CHANNELS.map(function(c){
+      return '<button type="button" data-ch="' + c.k + '" class="' + (done[c.k] ? "done" : "") + '"><b>' +
+        (done[c.k] ? "✓ " : "") + c.n + '</b><small>' + (done[c.k] ? "발행 완료" : c.s) + '</small></button>';
+    }).join("");
+  }
+  deskCh.addEventListener("click", function(e){
+    var b = e.target.closest("[data-ch]"); if(!b) return;
+    setDeskDone(b.getAttribute("data-ch")); renderDeskCh();
+  });
+
+  function addOrder(title, body, dept, cls, teams){
+    var o = {id:Date.now(), title:title, body:body,
+             assign:teams.map(function(t){ return {dept:dept, team:t, cls:cls}; }),
+             groups:[{dept:dept, cls:cls, teams:teams}],
+             label:dept + " · " + teams.join(" + "), dir:false, state:"open", at:Date.now()};
+    orders.unshift(o); saveOrders(); renderOrders();
+    return o;
+  }
+
+  function topicOrder(t){
+    var kw = (t.keywords || []).join(", ");
+    var body = "1) 네이버 블로그 '용브로'에 아래 주제로 글을 쓰고 임시저장만 해줘. 발행은 내가 검수하고 직접 할게.\n" +
+      "   · 주제: " + t.title + "\n" +
+      (kw ? "   · 핵심 키워드: " + kw + "\n" : "") +
+      (t.angle ? "   · 방향: " + t.angle + "\n" : "") +
+      "   · 구성: 도입 → 핵심 정보(숫자·날짜는 공식 출처 확인) → 체크리스트 → 마무리, 사진 들어갈 자리는 [사진] 표시\n" +
+      "   · 제목 후보 3개, 태그 10개 함께\n" +
+      "2) 같은 주제로 클립 대본도 준비해줘: 15~30초 대본, 화면 자막, 업로드 캡션·해시태그\n" +
+      "3) 끝나면 임시저장 완료 여부와 제목을 알려줘";
+    return addOrder((desk.date || todayKey()) + " 블로그 · " + t.title, body, "마케팅부", "mk", ["블로그팀", "클립팀"]);
+  }
+  function ecoOrder(e){
+    var ix = (e.indices || []).map(function(x){ return x.name + " " + x.close + " (" + x.chg + ")"; }).join(" / ");
+    var body = "티스토리 yongbro.tistory.com에 밤사이 미국증시 마감 정리 글을 쓰고 임시저장만 해줘. 발행은 내가 할게.\n" +
+      "   · 제목 제안: " + (e.title || "미국증시 마감 정리") + "\n" +
+      (ix ? "   · 지수: " + ix + "\n" : "") +
+      ((e.points || []).length ? "   · 핵심 이슈: " + e.points.join(" / ") + "\n" : "") +
+      "   · 구성: 3줄 요약 → 지수·섹터 → 주요 이슈 → 오늘 국내장 체크포인트 → 출처\n" +
+      "   · 숫자는 출처 사이트에서 다시 확인, 매수·매도 권유 문구는 쓰지 말 것\n" +
+      "   · 끝나면 임시저장 완료 여부와 제목을 알려줘";
+    return addOrder((desk.date || todayKey()) + " 티스토리 · " + (e.title || "미국증시 마감"), body, "마케팅부", "mk", ["티스토리·경제팀"]);
+  }
+
+  function renderDesk(){
+    renderDeskCh();
+    if(!desk || !desk.date){
+      deskBody.innerHTML = '<div class="empty" style="margin-top:10px">첫 추천은 내일 아침 6시 전에 올라와요</div>';
+      return;
+    }
+    var stale = desk.date !== todayKey();
+    deskHead.textContent = (stale ? "최근 발행 데스크 · " : "오늘의 발행 데스크 · ") + desk.date.slice(5).replace("-", ".");
+    var tp = (desk.topics || []).map(function(t, i){
+      return '<div class="topic"><div class="tt"><i>' + (i + 1) + '</i><b>' + escapeHtml(t.title) + '</b></div>' +
+        (t.why ? '<p>' + escapeHtml(t.why) + '</p>' : '') +
+        ((t.keywords || []).length ? '<div class="kw">' + t.keywords.map(function(k){ return '<span class="mini">' + escapeHtml(k) + '</span>'; }).join("") + '</div>' : '') +
+        '<button type="button" class="go" data-topic="' + i + '">이 주제로 피클에 지시</button></div>';
+    }).join("");
+    var e = desk.economy, eco = "";
+    if(e){
+      eco = '<div class="eco"><h4>📈 경제 파트 · ' + escapeHtml(e.session || "미국증시") + '</h4>' +
+        ((e.indices || []).length ? '<div class="ix">' + e.indices.map(function(x){
+          var dn = String(x.chg || "").indexOf("-") === 0 || String(x.chg || "").indexOf("−") === 0;
+          return '<div><small>' + escapeHtml(x.name) + '</small><b>' + escapeHtml(x.close) + '</b><small class="' + (dn ? "dn" : "up") + '">' + escapeHtml(x.chg) + '</small></div>';
+        }).join("") + '</div>' : '') +
+        ((e.points || []).length ? '<ul>' + e.points.map(function(p){ return '<li>' + escapeHtml(p) + '</li>'; }).join("") + '</ul>' : '') +
+        '<button type="button" class="go" data-eco="1">티스토리 초안 피클에 지시</button></div>';
+    }
+    var src = (desk.sources || []).slice(0, 6).map(function(s){
+      return '<a href="' + escapeHtml(s.u) + '" target="_blank" rel="noopener">' + escapeHtml(s.t) + ' ↗</a>';
+    }).join("");
+    deskBody.innerHTML = (tp || '<div class="empty" style="margin-top:10px">오늘 추천 주제가 비어 있어요</div>') + eco +
+      '<div class="desk-meta">' + (desk.generated ? "업데이트 " + escapeHtml(desk.generated.replace("T", " ").slice(0, 16)) : "") +
+      (stale ? " · 오늘 추천은 아직이에요" : "") + (src ? '<br>' + src : '') + '</div>';
+  }
+
+  deskBody.addEventListener("click", function(ev){
+    var t = ev.target.closest("[data-topic]");
+    if(t){
+      var o = topicOrder(desk.topics[Number(t.getAttribute("data-topic"))]);
+      sendToPickle(orderText(o), "회의실에 등록했어요");
+      return;
+    }
+    if(ev.target.closest("[data-eco]")){
+      var o2 = ecoOrder(desk.economy);
+      sendToPickle(orderText(o2), "회의실에 등록했어요");
+    }
+  });
+
+  renderDesk();
+  if(window.fetch){
+    fetch("daily.json?ts=" + Date.now(), {cache:"no-store"}).then(function(r){
+      if(!r.ok) throw new Error("no daily");
+      return r.json();
+    }).then(function(j){ desk = j; renderDesk(); }).catch(function(){});
+  }
 
   probeStorage();
   if(!storageOK){
