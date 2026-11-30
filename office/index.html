@@ -72,11 +72,11 @@
 
   /* ── tabs ─────────────────────────────── */
   .tabs{
-    display:grid;grid-template-columns:repeat(5,1fr);gap:2px;
+    display:grid;grid-template-columns:repeat(6,1fr);gap:2px;
     background:#EDEEF1;padding:4px;border-radius:18px;margin-bottom:16px;
   }
   .tab{
-    padding:10px 0;border-radius:14px;font-size:13px;font-weight:700;color:#5A6473;
+    padding:10px 0;border-radius:14px;font-size:12.5px;font-weight:700;color:#5A6473;white-space:nowrap;
     letter-spacing:-.02em;transition:background .18s ease,color .18s ease,box-shadow .18s ease;
   }
   .tab[aria-selected="true"]{background:#fff;color:var(--ink);box-shadow:0 2px 6px rgba(16,24,40,.10)}
@@ -127,6 +127,7 @@
   .motion .hotspot:nth-of-type(5){animation-delay:.8s}
   .motion .hotspot:nth-of-type(6){animation-delay:1.35s}
   .motion .hotspot:nth-of-type(7){animation-delay:.6s}
+  .motion .hotspot:nth-of-type(8){animation-delay:1.1s}
   @keyframes float{0%,100%{transform:translate(-50%,-50%)}50%{transform:translate(-50%,calc(-50% - 3px))}}
 
   .map-foot{display:flex;align-items:center;justify-content:space-between;padding:10px 6px 4px;line-height:1.3}
@@ -335,6 +336,61 @@
   .assign-live.idle{background:#F7F8FA;border-color:#EFF1F4;color:var(--sub)}
   .assign-live.idle .adot{background:#C5CAD3}
 
+  /* ── 수입차실 ────────────────────────── */
+  .mini.ic{background:#FFF1E6;color:#C4320A}
+  .brand-scroll{display:flex;gap:7px;overflow-x:auto;padding:2px 2px 10px;margin:0 -2px 2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .brand-scroll::-webkit-scrollbar{display:none}
+  .bchip{
+    flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 13px 0 9px;border-radius:999px;
+    background:#fff;border:1px solid #E6E8EE;font-size:12.5px;font-weight:800;color:var(--ink-2);
+    letter-spacing:-.02em;box-shadow:var(--shadow-sm);white-space:nowrap;
+  }
+  .bchip .em{font-size:16px;line-height:1}
+  .bchip.on{background:var(--dark);border-color:var(--dark);color:#fff}
+  .bchip:active{transform:scale(.97)}
+  .part-lbl{font-size:10.5px;font-weight:900;color:var(--sub-2);letter-spacing:.02em;margin:2px 4px 6px}
+  .bk{display:flex;align-items:center;gap:7px;margin:16px 0 8px}
+  .bk b{font-size:13px;font-weight:900;letter-spacing:-.03em}
+  .bk span{margin-left:auto;font-size:10.5px;font-weight:750;color:var(--sub-2);text-align:right}
+  .bk i{font-style:normal;font-size:14px}
+  .px{border:1px solid #F0F1F4;border-radius:16px;overflow:hidden}
+  .px .pr{display:flex;align-items:center;gap:10px;padding:11px 12px;border-bottom:1px solid #F4F5F7}
+  .px .pr:last-child{border-bottom:0}
+  .px .pr .tx{flex:1;min-width:0}
+  .px .pr .tx b{display:block;font-size:12.5px;font-weight:800;letter-spacing:-.02em;line-height:1.4}
+  .px .pr .tx small{display:block;font-size:10.5px;color:var(--sub);font-weight:650;margin-top:2px;line-height:1.45}
+  .px .pr .nv{text-align:right;flex:0 0 auto}
+  .px .pr .nv b{display:block;font-size:13.5px;font-weight:850;letter-spacing:-.03em}
+  .px .pr .nv small{display:block;font-size:10.5px;font-weight:800;margin-top:1px}
+  .dn{color:#D92D20}.up{color:var(--green-d)}.fl{color:var(--sub-2)}
+  .dc{color:var(--blue)}
+  .src{display:flex;flex-wrap:wrap;gap:5px;margin-top:12px}
+  .src a{font-size:10.5px;font-weight:800;color:#475467;background:#F4F5F7;padding:5px 9px;border-radius:999px;text-decoration:none}
+  .src a:active{background:#E9EBEF}
+  .note-form{display:flex;gap:6px;margin-top:12px}
+  .note-form input{
+    flex:1;min-width:0;height:42px;border-radius:13px;border:1px solid #E7E9EE;background:#fff;
+    padding:0 12px;font-size:12.5px;font-family:inherit;color:var(--ink);letter-spacing:-.015em;
+  }
+  .note-form input:focus{outline:none;border-color:#C8CEDA}
+  .note-form button{flex:0 0 auto;height:42px;padding:0 13px;border-radius:13px;background:#F4F5F7;color:#344054;font-size:12px;font-weight:800}
+  .notes{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:5px}
+  .notes li{display:flex;gap:8px;align-items:flex-start;font-size:12px;line-height:1.5;background:#FAFAFB;border-radius:11px;padding:8px 10px}
+  .notes li em{font-style:normal;font-size:10.5px;font-weight:850;color:var(--sub-2);flex:0 0 auto;margin-top:1px}
+  .notes li span{flex:1;min-width:0;word-break:break-word;font-weight:650;color:#344054}
+  .notes li button{color:#B0B7C3;font-size:14px;flex:0 0 auto;line-height:1}
+  .bt-row{display:flex;gap:6px;margin-top:12px}
+  .bt-row button{flex:1;height:44px;border-radius:14px;font-size:12.5px;font-weight:800;background:#F4F5F7;color:#344054}
+  .bt-row button.primary{background:var(--dark);color:#fff}
+  .bt-row button:active{transform:scale(.98)}
+  .live-strip{display:none;margin-top:10px;background:var(--blue-l);color:var(--blue);border-radius:12px;padding:9px 11px;font-size:11.5px;font-weight:800;line-height:1.5}
+  .live-strip.on{display:block}
+  .pipe{list-style:none;margin:10px 0 0;padding:0;counter-reset:p;display:flex;flex-direction:column;gap:8px}
+  .pipe li{position:relative;padding-left:28px;font-size:12px;line-height:1.55;color:#475467}
+  .pipe li::before{counter-increment:p;content:counter(p);position:absolute;left:0;top:0;width:19px;height:19px;border-radius:50%;background:#F2F4F7;color:#475467;font-size:10px;font-weight:900;display:grid;place-items:center}
+  .pipe li b{color:var(--ink);font-weight:800}
+  .pipe code{font-size:11px;background:#F4F5F7;padding:1px 5px;border-radius:6px}
+
   @media (prefers-reduced-motion:reduce){
     .motion .hotspot,.motion .live i::after{animation:none!important}
     .panel.active{animation:none}
@@ -348,7 +404,7 @@
     <div class="logo">Y.</div>
     <div class="hd-txt">
       <h1>Yongbro Office</h1>
-      <p>대표이사 · 찹쌀 본부장 · 3개 부서</p>
+      <p>대표이사 · 찹쌀 본부장 · 4개 부서</p>
     </div>
     <span class="live"><i></i>LIVE</span>
   </header>
@@ -357,6 +413,7 @@
     <button class="tab" role="tab" aria-selected="true" data-tab="office">오피스</button>
     <button class="tab" role="tab" aria-selected="false" data-tab="meeting">회의실</button>
     <button class="tab" role="tab" aria-selected="false" data-tab="work">작업실</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="import">수입차</button>
     <button class="tab" role="tab" aria-selected="false" data-tab="status">현황</button>
     <button class="tab" role="tab" aria-selected="false" data-tab="memo">메모</button>
   </nav>
@@ -365,13 +422,13 @@
   <section class="panel active" id="p-office" role="tabpanel">
     <div class="card">
       <span class="badge">Office</span>
-      <h2 class="headline">대표님, 3개 부서가 돌아가고 있어요</h2>
-      <p class="desc">마케팅부 · 신사업부 · 성장지원실이 찹쌀 본부장 지휘 아래 움직여요. 팀을 탭하면 지금 하는 일이 열려요.</p>
+      <h2 class="headline">대표님, 4개 부서가 돌아가고 있어요</h2>
+      <p class="desc">마케팅부 · 신사업부 · 수입차실 · 성장지원실이 찹쌀 본부장 지휘 아래 움직여요. 팀을 탭하면 지금 하는 일이 열려요.</p>
     </div>
 
     <div class="chips">
       <button class="chip on" id="motionBtn" aria-pressed="true"><span class="ico"></span><span id="motionTxt">모션 ON</span></button>
-      <span class="chip"><span class="ico" style="background:#98A2B3"></span>3개 부서 · 6개 팀</span>
+      <span class="chip"><span class="ico" style="background:#98A2B3"></span>4개 부서 · 8개 팀</span>
       <span class="chip"><span class="ico" style="background:#FDB022"></span>Lv.3 찹쌀</span>
     </div>
 
@@ -398,6 +455,11 @@
             <div class="tm"><b>신규사업 TF<i class="pin exp">확장</i></b><small>추가 사업 분야 발굴 · 시장 검증 · 수익모델 논의</small></div>
           </div>
           <div class="org-dept">
+            <div class="dh"><i style="background:#F79009"></i>수입차실<span>2개 파트 · 브랜드 담당 9</span></div>
+            <div class="tm"><b>독일·유럽 파트</b><small>BMW · MINI · 벤츠 · 아우디 · 폭스바겐 · 볼보 담당</small></div>
+            <div class="tm"><b>재팬·EV 파트</b><small>렉서스 · 테슬라 · 지커 담당 · 신차 조건 + 중고 시세</small></div>
+          </div>
+          <div class="org-dept">
             <div class="dh"><i style="background:#12B76A"></i>성장·지원실<span>2개 기능</span></div>
             <div class="tm"><b>영어 면접 코칭</b><small>자기소개 1문장 완료 · 다음은 지원 동기</small></div>
             <div class="tm"><b>생활·차량·일정 서포트</b><small>날씨 · 차량 · 캘린더 · 집안일을 함께 챙김</small></div>
@@ -415,6 +477,7 @@
         <button class="hotspot" data-space="trial" style="left:67%;top:52%"><span class="dot"></span>체험단·리뷰</button>
         <button class="hotspot" data-space="chasi" style="left:31%;top:77%"><span class="dot"></span>신사업부</button>
         <button class="hotspot" data-space="english" style="left:68%;top:71%"><span class="dot"></span>성장·지원실</button>
+        <button class="hotspot" data-space="import" style="left:63%;top:17%"><span class="dot"></span>수입차실</button>
         <button class="hotspot" data-space="lounge" style="left:85%;top:84%"><span class="dot"></span>라운지</button>
       </div>
       <div class="map-foot">
@@ -589,6 +652,28 @@
       </div>
     </div>
 
+    <div class="dept-row"><i style="background:#F79009"></i><b>수입차실</b><span>브랜드 담당 9명</span></div>
+    <div class="workers">
+      <div class="worker">
+        <div class="w-hd">
+          <div class="avatar">🦊</div>
+          <div class="who"><b>독일·유럽 파트</b><small>수입차실 · BMW·MINI·벤츠·아우디·폭스바겐·볼보</small></div>
+          <span class="tag">가동 중</span>
+        </div>
+        <p class="w-task">11월 할인 상위는 <b>투아렉 25%</b>·<b>GLE 450 쿠페 19%</b>·<b>X1·320i 1,000만원</b>. 중고는 엔카 2023년식 기준 <b>E 350 −3.35%</b>·<b>320i −2.18%</b>로 독일 세단이 약세예요.</p>
+        <div class="w-foot"><span class="mini ic">520i −950만</span><span class="mini">E200 12월까지 현 가격</span><span class="mini a">12월 조건 대기</span></div>
+      </div>
+      <div class="worker">
+        <div class="w-hd">
+          <div class="avatar">🦉</div>
+          <div class="who"><b>재팬·EV 파트</b><small>수입차실 · 렉서스·테슬라·지커</small></div>
+          <span class="tag blue">스캔 중</span>
+        </div>
+        <p class="w-task">렉서스는 할인 폭이 작고(<b>NX 350h 3.69%</b>) 하이브리드 개소세 감면이 <b>12/31</b>까지예요. 지커 7X는 울트라만 판매 중이고 프로·맥스는 11월 출시 예정이에요.</p>
+        <div class="w-foot"><span class="mini ic">모델Y 4,999만</span><span class="mini">지커 7X 5,299만~</span><span class="mini a">중고 시세 보강</span></div>
+      </div>
+    </div>
+
     <div class="dept-row"><i style="background:#12B76A"></i><b>성장·지원실</b><span>영어 코칭 · 생활 서포트</span></div>
     <div class="workers">
       <div class="worker">
@@ -610,6 +695,45 @@
         <p class="w-task">날씨·차량·캘린더·집안일을 챙기는 서포트 기능. 12월 캠핑장 철수, 겨울철 차량 점검, 가족 일정을 함께 봐요.</p>
         <div class="w-foot"><span class="mini">오늘 15°/2°</span><span class="mini">일몰 17:14</span><span class="mini">12월 철수</span></div>
       </div>
+    </div>
+  </section>
+
+  <!-- ══ 수입차실 ══ -->
+  <section class="panel" id="p-import" role="tabpanel">
+    <div class="card">
+      <span class="badge">Import Desk</span>
+      <h2 class="headline">브랜드 담당자가 신차 조건과 중고 시세를 챙겨요</h2>
+      <p class="desc">수입차 9개 브랜드에 담당자를 한 명씩 붙였어요. 브랜드를 누르면 이번 달 할인 조건, 엔카·헤이딜러 중고 시세, 다음에 확인할 일이 열려요.</p>
+    </div>
+
+    <div class="chips">
+      <span class="chip"><span class="ico" style="background:#F79009"></span>수입차실 · 9개 브랜드</span>
+      <span class="chip"><span class="ico" style="background:#98A2B3"></span><span id="impBasis">2026.11 기준</span></span>
+    </div>
+
+    <div id="impParts"></div>
+    <div class="card detail" id="impDetail"></div>
+
+    <div class="sec"><h3>11월 한눈에</h3><span>신차 할인 · 중고 등락</span></div>
+    <div class="stats">
+      <div class="stat dark"><div class="k">최대 할인</div><div class="n">25<em>%</em></div><div class="s">폭스바겐 투아렉</div></div>
+      <div class="stat"><div class="k">BMW 520i M</div><div class="n">950<em>만</em></div><div class="s">출고가 7,610만 기준</div></div>
+      <div class="stat"><div class="k">엔카 11월 평균</div><div class="n dn">−0.89<em>%</em></div><div class="s">2023년식 · 6만km</div></div>
+      <div class="stat"><div class="k">중고 최대 하락</div><div class="n dn">−4.34<em>%</em></div><div class="s">볼보 XC90 B6</div></div>
+    </div>
+
+    <div class="card">
+      <span class="badge">GitHub Build-up</span>
+      <h2 class="headline">시세는 GitHub이 매일 자동으로 긁어와요</h2>
+      <p class="desc">엔카 매물 검색 JSON(엔카 사이트가 쓰는 공개 검색 API)을 GitHub Actions가 매일 아침 조회해 <b>car-market.json</b>으로 저장해요. 파일이 생기면 브랜드 카드에 '엔카 매물 중위가'가 자동으로 붙어요.</p>
+      <ol class="pipe">
+        <li><b>스캐너</b> — <code>office/scripts/encar_scan.py</code>가 담당 모델별 매물을 모아 연식·주행거리 조건으로 중위가를 계산</li>
+        <li><b>자동 실행</b> — <code>.github/workflows/car-market.yml</code>이 매일 07:10(KST) 실행 후 결과를 커밋</li>
+        <li><b>화면 반영</b> — 이 페이지가 <code>car-market.json</code>을 읽어 담당자 카드에 표시</li>
+        <li><b>신차 조건</b> — 브랜드 공식 프로모션은 매달 담당자 지시(피클)로 갱신</li>
+      </ol>
+      <p class="desc" style="margin-top:10px;font-size:12px">참고한 공개 프로젝트: bermmie1000/sk_encar(엔카 '팔림세' 크롤링), carapis-encar(엔카 API 파이썬 클라이언트), Apify Encar 스크레이퍼들이 쓰는 엔카 검색 API 구조.</p>
+      <div class="live-strip" id="impLive"></div>
     </div>
   </section>
 
@@ -659,6 +783,14 @@
       <div class="row"><div class="ic">🧾</div><div class="tx"><b>GV70 장기렌터카</b><small>48개월 2만km 최저 733,969원</small></div><div class="v g">조회 완료</div></div>
       <div class="row"><div class="ic">🎯</div><div class="tx"><b>창업지원금 / PSST</b><small>업종 정정(642004·722000) 시점 검토</small></div><div class="v dim">검토</div></div>
       <div class="row"><div class="ic">🔭</div><div class="tx"><b>신규사업 TF (확장)</b><small>추가 사업 분야 발굴 · 시장 검증 · 수익모델</small></div><div class="v dim">논의</div></div>
+    </div>
+
+    <div class="dept-row"><i style="background:#F79009"></i><b>수입차실</b><span>11월 신차 조건 · 엔카 11월 시세</span></div>
+    <div class="rows">
+      <div class="row"><div class="ic">🏷️</div><div class="tx"><b>11월 최대 할인</b><small>폭스바겐 투아렉 3.0 TDI · 2,709만원 (겟차)</small></div><div class="v g">25%</div></div>
+      <div class="row"><div class="ic">🚙</div><div class="tx"><b>BMW 520i M 스포츠</b><small>출고가 7,610만 → 최대 950만 할인 6,660만</small></div><div class="v">−950만</div></div>
+      <div class="row"><div class="ic">📉</div><div class="tx"><b>중고 최대 하락 · XC90 B6</b><small>엔카 · 2023년식 6만km 무사고 · 5,457만원</small></div><div class="v">−4.34%</div></div>
+      <div class="row"><div class="ic">📊</div><div class="tx"><b>엔카 11월 주요 모델 평균</b><small>국산·수입 2023년식 대표 모델 · 비수기 진입</small></div><div class="v">−0.89%</div></div>
     </div>
 
     <div class="dept-row"><i style="background:#12B76A"></i><b>성장·지원실</b><span>영어코칭 · 생활 서포트</span></div>
@@ -767,6 +899,16 @@
         {s:"done", t:"끊어 읽기 3덩어리로 나누기", d:"경력 / 산업 / 담당 영역"},
         {s:"now",  t:"'왜 그 회사인지' 한 문장 붙이기", d:"준비되면 말 걸어 주세요"},
         {s:"todo", t:"12월 캠핑장 철수·겨울 차량 점검", d:"생활·차량·일정 서포트에서 함께 봐요"}
+      ]
+    },
+    import: {
+      emoji:"🦊", name:"수입차실", role:"브랜드 담당 9명 · 독일·유럽 + 재팬·EV", tag:"가동 중", tagClass:"",
+      sum:"BMW·MINI·벤츠·아우디·폭스바겐·볼보·렉서스·테슬라·지커에 담당자를 한 명씩 붙였어요. 신차 조건과 중고 시세는 '수입차' 탭에서 브랜드별로 봐요.",
+      items:[
+        {s:"done", t:"11월 신차 할인표 반영", d:"투아렉 25% · GLE 450 쿠페 19% · X1·320i 1,000만"},
+        {s:"done", t:"엔카 11월 시세 반영", d:"2023년식 6만km · 평균 −0.89% · XC90 −4.34%"},
+        {s:"now",  t:"엔카 자동 스캔 준비", d:"GitHub Actions · car-market.json"},
+        {s:"todo", t:"12월 연말 프로모션 갱신", d:"브랜드 카드의 '업데이트 지시'로 요청"}
       ]
     },
     lounge: {
@@ -988,6 +1130,7 @@
 
   function scoreOf(t, title, body){
     var s = 0;
+    if(t.ci){ title = (title || "").toLowerCase(); body = (body || "").toLowerCase(); }
     for(var i = 0; i < t.kw.length; i++){
       var k = t.kw[i];
       if(title && title.indexOf(k) > -1) s += 2;
@@ -1174,6 +1317,359 @@
     updateLive();
     copyText(orderText(o), function(){ showToast("복사됐어요! 피클 채팅에 붙여넣어 주세요"); });
   });
+
+
+  /* ── 수입차실: 브랜드 담당자 · 신차 조건 · 중고 시세 ───────── */
+  /* 숫자는 2026.11 공개 자료 기준. 금액 단위 만원. src는 확인한 출처. */
+  var IMPORT_BASIS = "2026.11.30 스캔";
+  var IMPORT_PARTS = [
+    {key:"eu", name:"독일·유럽 파트", lead:"🦊", brands:["bmw","mini","benz","audi","vw","volvo"]},
+    {key:"jp", name:"재팬·EV 파트",  lead:"🦉", brands:["lexus","tesla","zeekr"]}
+  ];
+  var BRANDS = {
+    bmw: {brand:"BMW", emoji:"🐯", part:"eu", tag:"가동 중", tagClass:"",
+      sum:"11월은 엔트리 라인 할인이 커요. X1·320i가 1,000만원, 520i M 스포츠는 최대 950만원. 중고는 독일 세단 약세 흐름이에요.",
+      newcar:[
+        {t:"520i M 스포츠", d:"출고가 7,610만 · 할인 후 6,660만 (11/13)", v:"−950만", s:"12.5%"},
+        {t:"320i P2", d:"출고가 6,080만", v:"−1,000만", s:"16.45%"},
+        {t:"X1 sDrive18d X라인 P2", d:"출고가 6,040만", v:"−1,000만", s:"16.56%"},
+        {t:"X3 xDrive20 P2", d:"출고가 7,040만 · 딜러 제안 평균 476만", v:"최대 −730만", s:"평균 6.8%"},
+        {t:"i7 eDrive50 M 스포츠", d:"출고가 1억 8,250만", v:"−2,900만", s:"15.89%"}
+      ],
+      used:[
+        {t:"X5 xDrive30d xLine", d:"엔카 · 2023년식 6만km 무사고", v:"6,612만", ch:-1.95},
+        {t:"320i M 스포츠", d:"엔카 · 2023년식 6만km 무사고", v:"—", ch:-2.18},
+        {t:"5시리즈 (전 연식)", d:"헤이딜러 11월 · 수입 하락 1위", v:"2,460만", ch:-5.7},
+        {t:"i4", d:"헤이딜러 11월", v:"—", ch:-0.6}
+      ],
+      next:[
+        {s:"now", t:"12월 연말 프로모션 확인", d:"520i 할인은 10/13에 1,200만→800만으로 줄었다가 11월 950만"},
+        {s:"todo", t:"BPS 매입가 vs 엔카 소매가 비교", d:"520i·X5 2023년식 기준"}
+      ],
+      kw:["bmw","비엠","520i","530e","320i","3시리즈","5시리즈","x1","x3","x5","x7","i4","i5","i7","ix3"],
+      src:[["겟차 11월 할인표","https://web.getcha.kr/articles/getcha-monthly-discount-car"],
+           ["520i 950만 할인","https://web.getcha.kr/blog/bmw-520i-m-sport-discount-20261113"],
+           ["X3 11월 할인","https://web.getcha.kr/blog/dealer-discount-monthly-bmw-x3-19015"],
+           ["엔카 11월 시세","https://www.mocar.kr/news/articleView.html?idxno=1710"],
+           ["헤이딜러 11월","https://m.bobaedream.co.kr/board/bbs_view/cnews/3832/2/1"]]},
+
+    mini: {brand:"MINI", emoji:"🐹", part:"eu", tag:"가동 중", tagClass:"",
+      sum:"신차는 전기 JCW 할인이 두드러지고, 중고는 컨트리맨이 엔카·헤이딜러 양쪽에서 내렸어요. 쿠퍼는 보합.",
+      newcar:[
+        {t:"일렉트릭 쿠퍼 JCW", d:"출고가 6,050만 · 할인액은 할인율로 계산한 값", v:"약 −855만", s:"14.13%"},
+        {t:"쿠퍼 S · 컨트리맨 (내연)", d:"11월 공개 할인표에 없음", v:"확인 필요", s:""}
+      ],
+      used:[
+        {t:"쿠퍼 컨트리맨 클래식 2세대", d:"엔카 · 2023년식 6만km 무사고", v:"—", ch:-2.53},
+        {t:"컨트리맨 (전 연식)", d:"헤이딜러 11월", v:"—", ch:-5.4},
+        {t:"쿠퍼 (전 연식)", d:"헤이딜러 11월", v:"—", ch:0}
+      ],
+      next:[
+        {s:"todo", t:"쿠퍼 S·컨트리맨 12월 조건 받기", d:"딜러 견적 또는 공식 프로모션 페이지"},
+        {s:"todo", t:"컨트리맨 2세대 매물 중위가", d:"엔카 스캐너 연결 후 자동"}
+      ],
+      kw:["mini","미니","쿠퍼","컨트리맨","jcw","에이스맨"],
+      src:[["겟차 11월 할인표","https://web.getcha.kr/articles/getcha-monthly-discount-car"],
+           ["엔카 11월 시세","https://www.motorgraph.com/news/articleView.html?idxno=45008"],
+           ["헤이딜러 11월","https://m.bobaedream.co.kr/board/bbs_view/cnews/3832/2/1"]]},
+
+    benz: {brand:"벤츠", emoji:"🦁", part:"eu", tag:"가동 중", tagClass:"",
+      sum:"SUV 할인이 커요. GLE 450 쿠페가 19%로 벤츠 최대. E200은 12월까지 현재 출고가 유지, 2027년 1월 약 2% 인상 예정이에요.",
+      newcar:[
+        {t:"GLE 450 4MATIC 쿠페 AMG 라인", d:"출고가 1억 4,250만", v:"−2,707만", s:"19%"},
+        {t:"GLB 250 4MATIC", d:"출고가 7,200만", v:"−1,224만", s:"17%"},
+        {t:"GLC 300 4MATIC AMG 라인", d:"출고가 9,250만", v:"−1,480만", s:"16%"},
+        {t:"E200 익스클루시브", d:"10월 −1,550만(20%)은 10/31 마감 · 12월까지 7,750만 유지", v:"1월 +2%", s:"27년 인상 예정"}
+      ],
+      used:[
+        {t:"GLE 450 4MATIC", d:"엔카 · 2023년식 6만km 무사고", v:"6,872만", ch:-3.26},
+        {t:"E 350 4MATIC 익스클루시브", d:"엔카 · 2023년식 6만km 무사고", v:"—", ch:-3.35},
+        {t:"GLC (전 연식)", d:"헤이딜러 11월", v:"—", ch:-5.2},
+        {t:"E-클래스 (전 연식)", d:"헤이딜러 11월", v:"—", ch:-4.2}
+      ],
+      next:[
+        {s:"now", t:"E200 11·12월 할인 확인", d:"1월 인상 전 막차 수요 체크"},
+        {s:"todo", t:"GLE 중고 하락 vs 신차 19% 할인 비교", d:"신차 할인이 중고 시세를 누르는지"}
+      ],
+      kw:["벤츠","메르세데스","e200","e300","e350","e-클래스","e클래스","c-클래스","s-클래스","gle","glc","glb","gla","eqe","eqs","마이바흐"],
+      src:[["겟차 11월 할인표","https://web.getcha.kr/articles/getcha-monthly-discount-car"],
+           ["E200 인상 예정","https://web.getcha.kr/blog/mercedes-benz-e200-price-increase-discount-20261027"],
+           ["엔카 11월 시세","https://www.mocar.kr/news/articleView.html?idxno=1710"],
+           ["헤이딜러 11월","https://m.bobaedream.co.kr/board/bbs_view/cnews/3832/2/1"]]},
+
+    audi: {brand:"아우디", emoji:"🐺", part:"eu", tag:"가동 중", tagClass:"",
+      sum:"A6·Q5 주력이 13%대, 2025년형 재고(Q5 스포트백·A6 e-트론)는 15~17%로 더 커요. 중고 Q5는 −1.58%로 완만해요.",
+      newcar:[
+        {t:"A6 45 TFSI 콰트로 S-라인", d:"출고가 8,690만", v:"−1,151만", s:"13.25%"},
+        {t:"Q5 45 TFSI 콰트로 S-라인", d:"출고가 8,590만", v:"−1,150만", s:"13.39%"},
+        {t:"Q5 스포트백 45 (2025년형)", d:"출고가 8,440만", v:"−1,300만", s:"15.40%"},
+        {t:"A6 e-트론 퍼포먼스 S-라인 (2025년형)", d:"출고가 1억 210만 · 보조금 별도", v:"−1,700만", s:"16.65%"},
+        {t:"S8 L TFSI", d:"출고가 2억 2,490만", v:"−4,202만", s:"18.68%"}
+      ],
+      used:[
+        {t:"Q5 45 TFSI 콰트로 프리미엄", d:"엔카 · 2023년식 6만km 무사고", v:"—", ch:-1.58},
+        {t:"Q4 e-트론 (전 연식)", d:"헤이딜러 11월", v:"—", ch:-0.9}
+      ],
+      next:[
+        {s:"todo", t:"A6 신형 vs 2025년형 재고 할인 차이", d:"재고 소진 속도 체크"}
+      ],
+      kw:["아우디","audi","a4","a6","a7","a8","q3","q5","q7","q8","e-트론","이트론","s8"],
+      src:[["겟차 11월 할인표","https://web.getcha.kr/articles/getcha-monthly-discount-car"],
+           ["엔카 11월 시세","https://www.motorgraph.com/news/articleView.html?idxno=45008"]]},
+
+    vw: {brand:"폭스바겐", emoji:"🐨", part:"eu", tag:"가동 중", tagClass:"",
+      sum:"11월 수입차 할인 1·2위가 모두 폭스바겐(투아렉 25%·아틀라스 20%)이에요. 중고 공개 시세에는 아직 없어요.",
+      newcar:[
+        {t:"투아렉 3.0 TDI 프레스티지", d:"출고가 1억 835만 · 11월 수입차 최대 할인", v:"−2,709만", s:"25%"},
+        {t:"아틀라스 2.0 TSI 7인승", d:"출고가 6,904만", v:"−1,381만", s:"20%"},
+        {t:"ID.5 프로 라이트", d:"출고가 5,299만 · 보조금 별도", v:"−983만", s:"18.54%"},
+        {t:"골프 2.0 TDI 프레스티지", d:"출고가 4,640만", v:"−557만", s:"12%"}
+      ],
+      used:[],
+      next:[
+        {s:"todo", t:"투아렉 중고 시세 확보", d:"신차 25% 할인이 2~3년차 중고를 얼마나 누르는지"}
+      ],
+      kw:["폭스바겐","vw","투아렉","아틀라스","골프","티구안","id.4","id.5"],
+      src:[["겟차 11월 할인표","https://web.getcha.kr/articles/getcha-monthly-discount-car"]]},
+
+    volvo: {brand:"볼보", emoji:"🦌", part:"eu", tag:"보강 중", tagClass:"amber",
+      sum:"신차 할인 여지는 작은 브랜드예요. 대신 중고는 XC90 B6가 엔카 11월 분석 대상 중 가장 많이 내렸어요.",
+      newcar:[
+        {t:"XC60 B5 AWD 울트라 브라이트", d:"정가 7,330만 · 7월 집계 6개월 평균 할인 43만", v:"−43만", s:"0.6%"},
+        {t:"11월 공식 프로모션", d:"11월 할인표에 볼보 없음", v:"확인 필요", s:""}
+      ],
+      used:[
+        {t:"XC90 B6 얼티메이트 브라이트", d:"엔카 · 2023년식 6만km 무사고 · 11월 최대 하락", v:"5,457만", ch:-4.34}
+      ],
+      next:[
+        {s:"now", t:"11~12월 볼보 프로모션 받기", d:"XC60·XC90 딜러 견적"},
+        {s:"todo", t:"XC90 3개월 연속 하락 여부", d:"매입 타이밍 판단"}
+      ],
+      kw:["볼보","volvo","xc40","xc60","xc90","s90","v60","ex30"],
+      src:[["XC60 할인 집계(7월)","https://web.getcha.kr/blog/dealer-discount-monthly-volvo-xc60-17189"],
+           ["엔카 11월 시세","https://www.mocar.kr/news/articleView.html?idxno=1710"]]},
+
+    lexus: {brand:"렉서스", emoji:"🐼", part:"jp", tag:"가동 중", tagClass:"",
+      sum:"할인 폭은 작고 가격 방어가 강해요. 하이브리드 개별소비세 감면이 12/31 출고분까지라 연말 출고 일정이 관건이에요.",
+      newcar:[
+        {t:"NX 350h 프리미엄", d:"출고가 6,783만 · 할인액은 할인율로 계산한 값", v:"약 −250만", s:"3.69%"},
+        {t:"ES 300h (2026년형)", d:"럭셔리+ 6,725만 · 이그제큐티브 7,188만", v:"출고가", s:""},
+        {t:"하이브리드 개소세 감면", d:"2026.12.31 출고분까지 · 최대 70만원", v:"12/31", s:"마감"}
+      ],
+      used:[],
+      next:[
+        {s:"now", t:"ES 300h 12월 출고 가능 재고 확인", d:"개소세 감면 적용 여부"},
+        {s:"todo", t:"ES·NX 중고 시세 확보", d:"엔카 스캐너 대상"}
+      ],
+      kw:["렉서스","lexus","es300h","es 300h","nx350h","nx 350h","rx350h","rx 350h","rx","lm500h"],
+      src:[["겟차 11월 할인표","https://web.getcha.kr/articles/getcha-monthly-discount-car"],
+           ["ES300h 트림 가이드","https://web.getcha.kr/blog/lexus-es300h-2026-trim-price-comparison-guide"]]},
+
+    tesla: {brand:"테슬라", emoji:"🦅", part:"jp", tag:"가동 중", tagClass:"",
+      sum:"할인 대신 정가 인하로 움직이는 브랜드예요. 2026년 초 인하로 모델Y가 4,999만원, 보조금 전액 구간(5,300만 미만)이에요.",
+      newcar:[
+        {t:"모델Y 프리미엄 RWD", d:"2026년 초 인하가 · 국고보조금 전액 구간", v:"4,999만", s:"−300만"},
+        {t:"모델3 스탠다드 RWD", d:"2026년 초 인하가", v:"4,199만", s:"−1,000만"},
+        {t:"모델3 퍼포먼스 AWD", d:"2026년 초 인하가", v:"5,999만", s:"−940만"}
+      ],
+      used:[],
+      next:[
+        {s:"now", t:"현재 판매가 재확인", d:"인하 이후 변동 여부 · 테슬라 공식 주문 페이지"},
+        {s:"todo", t:"모델Y 2023~24년식 중고 시세", d:"엔카 스캐너 대상"}
+      ],
+      kw:["테슬라","tesla","모델y","모델 y","모델3","모델 3","model y","model 3","사이버트럭"],
+      src:[["가격 인하 보도","https://news.tf.co.kr/read/economy/2296465.htm"]]},
+
+    zeekr: {brand:"지커", emoji:"🐙", part:"jp", tag:"신규", tagClass:"blue",
+      sum:"7X 하나로 들어온 신규 브랜드예요. 지금은 울트라만 판매 중이고 프로·맥스는 11월 출시 예정이었어요. 중고 시세는 아직 형성 전이에요.",
+      newcar:[
+        {t:"7X 프로", d:"국고보조금 전액 구간(5,300만 미만)", v:"5,299만", s:""},
+        {t:"7X 맥스", d:"보조금 50% 구간", v:"5,999만", s:""},
+        {t:"7X 울트라", d:"현재 판매 중인 트림", v:"6,999만", s:""}
+      ],
+      used:[],
+      next:[
+        {s:"now", t:"프로·맥스 출고 시작 여부", d:"11월 출시 예정분"},
+        {s:"todo", t:"전시장 14곳 확대 진행", d:"현재 9개 거점 → 연내 14곳 목표"}
+      ],
+      kw:["지커","zeekr","7x","9x"],
+      src:[["지커 7X 가격","https://news.tf.co.kr/read/economy/2331373.htm"],
+           ["7X 시승기(11/2)","https://web.getcha.kr/blog/zeekr-7x-test-drive-review-20261102"]]}
+  };
+
+  /* 회의실 자동 분류에 브랜드 담당자 추가 */
+  IMPORT_PARTS.forEach(function(p){
+    p.brands.forEach(function(k){
+      var b = BRANDS[k];
+      TEAMS.push({dept:"수입차실", team:b.brand + " 담당", cls:"ic", kw:b.kw, ci:true});
+    });
+  });
+  TEAMS.push({dept:"수입차실", team:"시세 총괄", cls:"ic", ci:true,
+    kw:["수입차","시세","프로모션","할인","엔카","kb차차차","헤이딜러","잔존가치","감가","재고","출고가","실구매가","딜러"]});
+
+  var impPartsEl = document.getElementById("impParts");
+  var impDetailEl = document.getElementById("impDetail");
+  var impLiveEl = document.getElementById("impLive");
+  var NKEY = "yongbro-office.import.notes.v1";
+  var impNotes = {};
+  var impMarket = null;
+  var curBrand = "bmw";
+  try { impNotes = JSON.parse(localStorage.getItem(NKEY) || "{}") || {}; } catch(e){ impNotes = {}; }
+  function saveNotes(){ try { localStorage.setItem(NKEY, JSON.stringify(impNotes)); } catch(e){} }
+
+  function chTxt(ch){
+    if(ch === null || ch === undefined) return "";
+    if(ch === 0) return '<small class="fl">보합</small>';
+    return '<small class="' + (ch < 0 ? "dn" : "up") + '">' + (ch > 0 ? "+" : "−") + Math.abs(ch).toFixed(2).replace(/0$/, "") + '%</small>';
+  }
+  function won(n){ return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+
+  function renderImportParts(){
+    impPartsEl.innerHTML = IMPORT_PARTS.map(function(p){
+      return '<div class="part-lbl">' + p.lead + ' ' + escapeHtml(p.name) + '</div>' +
+        '<div class="brand-scroll">' + p.brands.map(function(k){
+          var b = BRANDS[k];
+          return '<button type="button" class="bchip' + (k === curBrand ? " on" : "") + '" data-brand="' + k + '">' +
+            '<span class="em">' + b.emoji + '</span>' + escapeHtml(b.brand) + '</button>';
+        }).join("") + '</div>';
+    }).join("");
+  }
+
+  function marketRows(k){
+    if(!impMarket || !impMarket.models) return "";
+    return impMarket.models.filter(function(m){ return m.brand === k && m.count > 0; }).map(function(m){
+      return '<div class="pr"><div class="tx"><b>' + escapeHtml(m.label) + '</b><small>엔카 매물 ' + m.count + '대 · 중위가 (자동 스캔)</small></div>' +
+        '<div class="nv"><b>' + won(m.median) + '만</b><small class="fl">' + won(m.p25) + '~' + won(m.p75) + '</small></div></div>';
+    }).join("");
+  }
+
+  function renderImportDetail(){
+    var k = curBrand, b = BRANDS[k];
+    var part = IMPORT_PARTS.filter(function(p){ return p.key === b.part; })[0];
+    var nc = b.newcar.map(function(r){
+      return '<div class="pr"><div class="tx"><b>' + escapeHtml(r.t) + '</b><small>' + escapeHtml(r.d) + '</small></div>' +
+        '<div class="nv"><b class="dc">' + escapeHtml(r.v) + '</b>' + (r.s ? '<small class="fl">' + escapeHtml(r.s) + '</small>' : '') + '</div></div>';
+    }).join("");
+    var auto = marketRows(k);
+    var us = b.used.map(function(r){
+      return '<div class="pr"><div class="tx"><b>' + escapeHtml(r.t) + '</b><small>' + escapeHtml(r.d) + '</small></div>' +
+        '<div class="nv"><b>' + escapeHtml(r.v) + '</b>' + chTxt(r.ch) + '</div></div>';
+    }).join("") + auto;
+    if(!us) us = '<div class="pr"><div class="tx"><b>11월 공개 시세 없음</b><small>엔카 스캐너가 연결되면 매물 중위가가 여기 붙어요</small></div><div class="nv"><b class="fl">대기</b></div></div>';
+    var nx = b.next.map(function(it){
+      return '<li>' + statusIcon(it.s) + '<span><b>' + escapeHtml(it.t) + '</b><small>' + escapeHtml(it.d) + '</small></span></li>';
+    }).join("");
+    var notes = (impNotes[k] || []).map(function(n, i){
+      return '<li><em>' + stamp(n.at) + '</em><span>' + escapeHtml(n.t) + '</span><button type="button" data-note-del="' + i + '" aria-label="메모 삭제">×</button></li>';
+    }).join("");
+    var src = b.src.map(function(s){
+      return '<a href="' + s[1] + '" target="_blank" rel="noopener">' + escapeHtml(s[0]) + ' ↗</a>';
+    }).join("") + '<a href="https://www.encar.com/fc/fc_carsearchlist.do" target="_blank" rel="noopener">엔카 수입차 매물 ↗</a>';
+
+    impDetailEl.innerHTML =
+      '<div class="dt-hd">' +
+        '<div class="avatar">' + b.emoji + '</div>' +
+        '<div class="who"><b>' + escapeHtml(b.brand) + ' 담당</b><small>수입차실 · ' + escapeHtml(part.name) + '</small></div>' +
+        '<span class="tag ' + (b.tagClass || '') + '">' + escapeHtml(b.tag) + '</span>' +
+      '</div>' +
+      '<p class="dt-sum">' + escapeHtml(b.sum) + '</p>' +
+      '<div class="bk"><i>🏷️</i><b>신차 조건</b><span>11월 · 브랜드 금융 기준</span></div>' +
+      '<div class="px">' + nc + '</div>' +
+      '<div class="bk"><i>📉</i><b>중고 시세</b><span>' + (auto ? "자동 스캔 포함" : "전월 대비") + '</span></div>' +
+      '<div class="px">' + us + '</div>' +
+      '<div class="bk"><i>🧭</i><b>다음 체크</b></div>' +
+      '<ul class="tasks">' + nx + '</ul>' +
+      '<div class="bk"><i>📝</i><b>현장 시세 메모</b><span>이 폰에만 저장</span></div>' +
+      '<form class="note-form" data-note-form autocomplete="off">' +
+        '<input type="text" maxlength="120" placeholder="예: 520i M 23년식 4만km 매입 3,950" enterkeyhint="done">' +
+        '<button type="submit">기록</button>' +
+      '</form>' +
+      (notes ? '<ul class="notes">' + notes + '</ul>' : '') +
+      '<div class="bt-row">' +
+        '<button type="button" class="primary" data-imp="order">' + escapeHtml(b.brand) + ' 담당에게 업데이트 지시</button>' +
+      '</div>' +
+      '<div class="src">' + src + '</div>';
+    impDetailEl.classList.remove("enter");
+    void impDetailEl.offsetWidth;
+    impDetailEl.classList.add("enter");
+  }
+
+  function selectBrand(k){
+    if(!BRANDS[k]) return;
+    curBrand = k;
+    renderImportParts();
+    renderImportDetail();
+  }
+
+  impPartsEl.addEventListener("click", function(e){
+    var btn = e.target.closest("[data-brand]");
+    if(!btn) return;
+    selectBrand(btn.getAttribute("data-brand"));
+  });
+
+  impDetailEl.addEventListener("submit", function(e){
+    if(!e.target.hasAttribute("data-note-form")) return;
+    e.preventDefault();
+    var inp = e.target.querySelector("input");
+    var t = inp.value.trim();
+    if(!t) return;
+    (impNotes[curBrand] = impNotes[curBrand] || []).unshift({at:Date.now(), t:t});
+    saveNotes();
+    renderImportDetail();
+    showToast(BRANDS[curBrand].brand + " 메모를 기록했어요");
+  });
+
+  impDetailEl.addEventListener("click", function(e){
+    var del = e.target.closest("[data-note-del]");
+    if(del){
+      var i = Number(del.getAttribute("data-note-del"));
+      (impNotes[curBrand] || []).splice(i, 1);
+      saveNotes();
+      renderImportDetail();
+      return;
+    }
+    var act = e.target.closest("[data-imp]");
+    if(!act) return;
+    var b = BRANDS[curBrand];
+    var models = b.newcar.map(function(r){ return r.t; }).slice(0, 4).join(", ");
+    var title = b.brand + " 담당 · 신차 조건·중고 시세 업데이트";
+    var body = "이번 달 " + b.brand + " 신차 할인 조건(출고가·할인액·할인율·금융 조건)과 중고 시세(엔카·KB차차차·헤이딜러, 연식·주행거리 기준 명시)를 다시 확인해서 수입차실 카드에 반영해줘.\n" +
+      "주요 모델: " + models + "\n" +
+      "출처 링크와 확인 날짜를 꼭 같이 적어줘.";
+    var team = b.brand + " 담당";
+    var o = {id:Date.now(), title:title, body:body,
+             assign:[{dept:"수입차실", team:team, cls:"ic"}],
+             groups:[{dept:"수입차실", cls:"ic", teams:[team]}],
+             label:"수입차실 · " + team, dir:false, state:"open", at:Date.now()};
+    orders.unshift(o);
+    saveOrders();
+    renderOrders();
+    copyText(orderText(o), function(){ showToast("회의실에 등록하고 복사했어요! 피클에 붙여넣어 주세요"); });
+  });
+
+  /* GitHub Actions가 만든 car-market.json이 있으면 반영 */
+  function loadMarket(){
+    if(!window.fetch) return;
+    fetch("car-market.json?ts=" + Date.now(), {cache:"no-store"}).then(function(r){
+      if(!r.ok) throw new Error("no file");
+      return r.json();
+    }).then(function(j){
+      if(!j || !Array.isArray(j.models)) return;
+      impMarket = j;
+      var ok = j.models.filter(function(m){ return m.count > 0; }).length;
+      impLiveEl.classList.add("on");
+      impLiveEl.textContent = "자동 스캔 연결됨 · " + (j.updated || "").slice(0, 16).replace("T", " ") + " · 모델 " + ok + "개 반영";
+      renderImportDetail();
+    }).catch(function(){
+      impLiveEl.classList.add("on");
+      impLiveEl.textContent = "아직 자동 스캔 파일(car-market.json)이 없어요. 워크플로를 한 번 실행하면 연결돼요.";
+    });
+  }
+
+  document.getElementById("impBasis").textContent = IMPORT_BASIS;
+  renderImportParts();
+  renderImportDetail();
+  loadMarket();
 
   loadOrders(); renderOrders();
 
