@@ -72,11 +72,11 @@
 
   /* ── tabs ─────────────────────────────── */
   .tabs{
-    display:grid;grid-template-columns:repeat(6,1fr);gap:2px;
+    display:grid;grid-template-columns:repeat(7,1fr);gap:2px;
     background:#EDEEF1;padding:4px;border-radius:18px;margin-bottom:16px;
   }
   .tab{
-    padding:10px 0;border-radius:14px;font-size:12.5px;font-weight:700;color:#5A6473;white-space:nowrap;
+    padding:10px 0;border-radius:14px;font-size:12px;font-weight:700;color:#5A6473;white-space:nowrap;
     letter-spacing:-.02em;transition:background .18s ease,color .18s ease,box-shadow .18s ease;
   }
   .tab[aria-selected="true"]{background:#fff;color:var(--ink);box-shadow:0 2px 6px rgba(16,24,40,.10)}
@@ -336,6 +336,20 @@
   .assign-live.idle{background:#F7F8FA;border-color:#EFF1F4;color:var(--sub)}
   .assign-live.idle .adot{background:#C5CAD3}
 
+  /* ── 신사업 TF · 어학 ─────────────────── */
+  .field select{width:100%;border-radius:16px;border:1px solid #E7E9EE;background:#fff;padding:12px 14px;font-size:13.5px;font-family:inherit;color:var(--ink);box-shadow:var(--shadow-sm)}
+  .order .st.st-find{background:#F2F4F7;color:#475467}
+  .order .st.st-verify{background:var(--blue-l);color:var(--blue)}
+  .order .st.st-model{background:var(--amber-l);color:var(--amber)}
+  .order .st.st-go{background:var(--green-l);color:var(--green-d)}
+  .order .st.st-hold{background:#F2F4F7;color:#98A2B3}
+  .lang-bar{height:8px;border-radius:99px;background:#EEF0F3;overflow:hidden;margin:10px 0 6px}
+  .lang-bar i{display:block;height:100%;background:var(--green);border-radius:99px}
+  .row .wk{width:30px;height:30px;flex:0 0 30px;border-radius:10px;background:#F4F5F7;color:#667085;font-size:12px;font-weight:900;display:grid;place-items:center}
+  .row .wk.on{background:var(--green);color:#fff}
+  .row.cur{background:#F7FBF9}
+  .row.cur .wk:not(.on){background:var(--dark);color:#fff}
+
   /* ── 발행 데스크 ─────────────────────── */
   .desk-ch{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:12px 0 4px}
   .desk-ch button{border:1px solid #E7E9EE;border-radius:14px;padding:9px 6px;background:#fff;text-align:center;line-height:1.3}
@@ -449,7 +463,8 @@
     <button class="tab" role="tab" aria-selected="false" data-tab="work">작업실</button>
     <button class="tab" role="tab" aria-selected="false" data-tab="import">수입차</button>
     <button class="tab" role="tab" aria-selected="false" data-tab="status">현황</button>
-    <button class="tab" role="tab" aria-selected="false" data-tab="memo">메모</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="tf">신사업</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="lang">어학</button>
   </nav>
 
   <!-- ══ 오피스 ══ -->
@@ -495,7 +510,7 @@
           <div class="org-dept">
             <div class="dh"><i style="background:#4C82EE"></i>신사업부<span>고정 1 · 확장 1</span></div>
             <div class="tm"><b>차사이팀<i class="pin">고정</i></b><small>자동차 견적 분석 플랫폼 MVP · 창업지원금/PSST</small></div>
-            <div class="tm"><b>신규사업 TF<i class="pin exp">확장</i></b><small>추가 사업 분야 발굴 · 시장 검증 · 수익모델 논의</small></div>
+            <div class="tm"><b>신규사업 TF<i class="pin exp">확장</i></b><small>아이디어함 운영 · 발굴 → 시장 검증 → 수익모델 → 실행</small></div>
           </div>
           <div class="org-dept">
             <div class="dh"><i style="background:#F79009"></i>수입차실<span>3개 파트 · 브랜드 담당 8</span></div>
@@ -505,7 +520,7 @@
           </div>
           <div class="org-dept">
             <div class="dh"><i style="background:#12B76A"></i>성장·지원실<span>2개 기능</span></div>
-            <div class="tm"><b>영어 면접 코칭</b><small>자기소개 1문장 완료 · 다음은 지원 동기</small></div>
+            <div class="tm"><b>어학 코칭 (영·중·일)</b><small>영어 면접·비즈니스 회화 12주 · 중국어·일본어 기초 회화</small></div>
             <div class="tm"><b>생활·차량·일정 서포트</b><small>날씨 · 차량 · 캘린더 · 집안일을 함께 챙김</small></div>
           </div>
         </div>
@@ -737,16 +752,16 @@
       </div>
     </div>
 
-    <div class="dept-row"><i style="background:#12B76A"></i><b>성장·지원실</b><span>영어 코칭 · 생활 서포트</span></div>
+    <div class="dept-row"><i style="background:#12B76A"></i><b>성장·지원실</b><span>어학 코칭 · 생활 서포트</span></div>
     <div class="workers">
       <div class="worker">
         <div class="w-hd">
           <div class="avatar">🐶</div>
-          <div class="who"><b>영어 면접 코칭</b><small>성장·지원실</small></div>
-          <span class="tag blue">다음 문장 대기</span>
+          <div class="who"><b>어학 코칭</b><small>성장·지원실 · 영어·중국어·일본어</small></div>
+          <span class="tag blue">12주 과정</span>
         </div>
-        <p class="w-task">자기소개 한 문장 완성 — <b>"I have seventeen years of experience in the automotive industry, covering both B2B and B2C sales."</b></p>
-        <div class="w-foot"><span class="mini b">다음: 왜 그 회사인지</span><span class="mini">짧게 끊어 읽기</span></div>
+        <p class="w-task">영어는 <b>면접 4주 → 비즈니스 회화 4주 → 실전 4주</b>. 1주차 자기소개는 첫 문장 완성 — <b>"I have seventeen years of experience in the automotive industry, covering both B2B and B2C sales."</b> 중국어·일본어는 입문부터 영업 응대 회화까지.</p>
+        <div class="w-foot"><span class="mini b">어학 탭에서 진도 관리</span><span class="mini">하루 25분</span><span class="mini">피클 롤플레이</span></div>
       </div>
 
       <div class="worker">
@@ -856,34 +871,44 @@
       <div class="row"><div class="ic">📊</div><div class="tx"><b>엔카 11월 주요 모델 평균</b><small>국산·수입 2023년식 대표 모델 · 비수기 진입</small></div><div class="v">−0.89%</div></div>
     </div>
 
-    <div class="dept-row"><i style="background:#12B76A"></i><b>성장·지원실</b><span>영어코칭 · 생활 서포트</span></div>
+    <div class="dept-row"><i style="background:#12B76A"></i><b>성장·지원실</b><span>어학 코칭 · 생활 서포트</span></div>
     <div class="rows">
-      <div class="row"><div class="ic">🎙️</div><div class="tx"><b>영어 면접 코칭</b><small>자기소개 1문장 · 다음은 지원 동기</small></div><div class="v dim">계속</div></div>
+      <div class="row"><div class="ic">🎙️</div><div class="tx"><b>어학 코칭</b><small>영어 12주(면접→비즈니스→실전) · 중국어·일본어 기초</small></div><div class="v dim">계속</div></div>
       <div class="row"><div class="ic">🌤️</div><div class="tx"><b>생활·일정</b><small>구름조금 · 강수 0% · 일몰 17:14</small></div><div class="v">15°/2°</div></div>
       <div class="row"><div class="ic">🧥</div><div class="tx"><b>유니클로 감사제</b><small>1탄 ~12/3 · 2탄 12/4~12/10 · 12/3 밤 예약발행 준비</small></div><div class="v">2탄</div></div>
     </div>
   </section>
 
-  <!-- ══ 메모 ══ -->
-  <section class="panel" id="p-memo" role="tabpanel">
+  <!-- ══ 신규사업 TF ══ -->
+  <section class="panel" id="p-tf" role="tabpanel">
     <div class="card">
-      <span class="badge">Memo</span>
-      <h2 class="headline">대표님 메모</h2>
-      <p class="desc">이 폰에만 저장돼요. 체크하면 완료, ×로 지울 수 있어요.<span id="storeNote"></span></p>
+      <span class="badge">New Biz TF</span>
+      <h2 class="headline">떠오른 사업 아이디어는 여기 담아요</h2>
+      <p class="desc">한 줄만 적어 두면 신규사업 TF가 발굴 → 시장 검증 → 수익모델 → 실행 순서로 따져 봐요. 'TF 검토 지시'를 누르면 피클로 바로 넘어가요. 아이디어는 이 폰에만 저장돼요.</p>
     </div>
-
-    <form class="memo-form" id="memoForm" autocomplete="off">
-      <input id="memoInput" type="text" placeholder="할 일을 적어 두세요" maxlength="120" enterkeyhint="done">
-      <button class="add" type="submit" aria-label="메모 추가">+</button>
+    <form id="ideaForm" autocomplete="off">
+      <div class="card">
+        <label class="field"><input id="ideaTitle" type="text" maxlength="80" placeholder="아이디어 한 줄 — 예: 수입차 출고 고객 대상 겨울용품 패키지" enterkeyhint="next"></label>
+        <label class="field"><textarea id="ideaDesc" rows="3" maxlength="600" placeholder="누가 쓰는지, 왜 떠올랐는지 (선택)"></textarea></label>
+        <label class="field"><select id="ideaCat">
+          <option>자동차·모빌리티</option><option>복지몰·커머스</option><option>콘텐츠·미디어</option><option>앱·AI</option><option>기타</option>
+        </select></label>
+        <button class="cta" type="submit">아이디어함에 담기</button>
+      </div>
     </form>
+    <div class="memo-bar" id="ideaBar" style="flex-wrap:wrap"></div>
+    <div class="meet" id="ideaList"></div>
+  </section>
 
-    <div class="memo-bar" id="memoBar">
-      <button class="on" data-filter="all">전체 <span id="cntAll"></span></button>
-      <button data-filter="open">남은 일 <span id="cntOpen"></span></button>
-      <button data-filter="done">완료 <span id="cntDone"></span></button>
+  <!-- ══ 어학 ══ -->
+  <section class="panel" id="p-lang" role="tabpanel">
+    <div class="card">
+      <span class="badge">Language</span>
+      <h2 class="headline">영어 면접·비즈니스 회화, 12주 커리큘럼</h2>
+      <p class="desc">영어는 면접 4주 → 비즈니스 회화 4주 → 실전 4주. 중국어·일본어는 중국·일본 브랜드 고객 응대 기초 회화로 짰어요. 하루 25분, 매주 '연습 피클에 지시'로 롤플레이해요. 진도는 이 폰에 저장돼요.</p>
     </div>
-
-    <div class="memo-list" id="memoList"></div>
+    <div class="brand-scroll" id="langPick"></div>
+    <div id="langBody"></div>
   </section>
 
   <p class="foot-note">Yongbro Office · 찹쌀 본부<br>현황은 2026.11.30 오전 스캔 기준입니다</p>
@@ -955,12 +980,12 @@
       ]
     },
     english: {
-      emoji:"🐶", name:"성장·지원실", role:"영어코칭 + 생활·차량·일정", tag:"다음 문장 대기", tagClass:"blue",
-      sum:"해외 기업 면접을 목표로 짧게 끊어 말하는 연습을 하고, 생활·차량·일정도 같이 챙겨요.",
+      emoji:"🐶", name:"성장·지원실", role:"어학 코칭(영·중·일) + 생활·차량·일정", tag:"12주 과정", tagClass:"blue",
+      sum:"영어 면접·비즈니스 회화 12주 과정과 중국어·일본어 기초 회화를 어학 탭에서 관리하고, 생활·차량·일정도 같이 챙겨요.",
       items:[
-        {s:"done", t:"자기소개 첫 문장 완성", d:"17년 자동차 B2B·B2C 세일즈 경력"},
-        {s:"done", t:"끊어 읽기 3덩어리로 나누기", d:"경력 / 산업 / 담당 영역"},
-        {s:"now",  t:"'왜 그 회사인지' 한 문장 붙이기", d:"준비되면 말 걸어 주세요"},
+        {s:"done", t:"영어 자기소개 첫 문장 완성", d:"17년 자동차 B2B·B2C 세일즈 경력"},
+        {s:"now",  t:"영어 1주차 · 자기소개 30초·60초 버전", d:"어학 탭 → 이번 주 연습 피클에 지시"},
+        {s:"todo", t:"중국어·일본어 1주차 시작", d:"병음·성조 / 히라가나·가타카나"},
         {s:"todo", t:"12월 캠핑장 철수·겨울 차량 점검", d:"생활·차량·일정 서포트에서 함께 봐요"}
       ]
     },
@@ -970,7 +995,7 @@
       items:[
         {s:"done", t:"11월 신차 할인표 반영", d:"GLE 450 쿠페 19% · X1·320i 1,000만 · 연비·전비 표시"},
         {s:"done", t:"엔카 11월 시세 반영", d:"2023년식 6만km · 평균 −0.89% · XC90 −4.34%"},
-        {s:"now",  t:"엔카 자동 스캔 준비", d:"GitHub Actions · car-market.json"},
+        {s:"now",  t:"중고 시세는 업데이트 지시로 갱신", d:"엔카 자동 수집은 해외 서버 차단으로 중단"},
         {s:"todo", t:"12월 연말 프로모션 갱신", d:"브랜드 카드의 '업데이트 지시'로 요청"}
       ]
     },
@@ -1055,95 +1080,11 @@
     });
   });
 
-  /* ── 메모 ─────────────────────────────── */
-  var KEY = "yongbro-office.memos.v1";
-  var SEED = [
-    "북해도 겨울 온천·료칸 가이드 발행",
-    "KBO 외국인 선수 글 발행 (사진 9장 완료)",
-    "유니클로 감사제 2탄 글 12/3 밤 예약발행",
-    "겨울 타이어·모델Y 겨울 관리 글 12/4~5 발행",
-    "티스토리 애드센스 승인용 글 3편 준비"
-  ];
-  var memos = [], filter = "all";
-
-  var storageOK = true;
-  function probeStorage(){
-    try { localStorage.setItem(KEY + ".probe", "1"); localStorage.removeItem(KEY + ".probe"); }
-    catch(e){ storageOK = false; }
-  }
-
-  function load(){
-    try {
-      var raw = localStorage.getItem(KEY);
-      if(raw){ memos = JSON.parse(raw); return; }
-    } catch(e){}
-    memos = SEED.map(function(t){ return {id:Date.now() + Math.random(), text:t, done:false}; });
-    save();
-  }
-  function save(){
-    try { localStorage.setItem(KEY, JSON.stringify(memos)); } catch(e){}
-  }
-  var list = document.getElementById("memoList");
-  var cnt = {all:document.getElementById("cntAll"), open:document.getElementById("cntOpen"), done:document.getElementById("cntDone")};
-
-  function draw(){
-    var openN = memos.filter(function(m){ return !m.done; }).length;
-    cnt.all.textContent = memos.length;
-    cnt.open.textContent = openN;
-    cnt.done.textContent = memos.length - openN;
-
-    var shown = memos.filter(function(m){
-      return filter === "all" || (filter === "open" ? !m.done : m.done);
-    });
-    if(!shown.length){
-      list.innerHTML = '<div class="empty">' + (memos.length ? "여기엔 아직 없어요" : "메모를 하나 추가해 보세요") + '</div>';
-      return;
-    }
-    list.innerHTML = shown.map(function(m){
-      return '<div class="memo' + (m.done ? " done" : "") + '" data-id="' + m.id + '">' +
-        '<button class="ck" data-act="toggle" aria-label="완료 표시">✓</button>' +
-        '<div class="tx">' + escapeHtml(m.text) + '</div>' +
-        '<button class="del" data-act="del" aria-label="삭제">×</button>' +
-      '</div>';
-    }).join("");
-  }
   function escapeHtml(s){
     return String(s).replace(/[&<>"']/g, function(c){
       return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
     });
   }
-
-  list.addEventListener("click", function(e){
-    var btn = e.target.closest("[data-act]");
-    if(!btn) return;
-    var row = btn.closest(".memo");
-    var id = Number(row.getAttribute("data-id"));
-    var i = memos.findIndex(function(m){ return m.id === id; });
-    if(i < 0) return;
-    if(btn.getAttribute("data-act") === "toggle") memos[i].done = !memos[i].done;
-    else memos.splice(i, 1);
-    save(); draw();
-  });
-
-  document.getElementById("memoForm").addEventListener("submit", function(e){
-    e.preventDefault();
-    var input = document.getElementById("memoInput");
-    var text = input.value.trim();
-    if(!text) return;
-    memos.unshift({id:Date.now() + Math.random(), text:text, done:false});
-    input.value = "";
-    filter = "all";
-    document.querySelectorAll("#memoBar button").forEach(function(b){ b.classList.toggle("on", b.getAttribute("data-filter") === "all"); });
-    save(); draw();
-  });
-
-  document.getElementById("memoBar").addEventListener("click", function(e){
-    var b = e.target.closest("button");
-    if(!b) return;
-    filter = b.getAttribute("data-filter");
-    Array.prototype.forEach.call(this.querySelectorAll("button"), function(x){ x.classList.toggle("on", x === b); });
-    draw();
-  });
 
   /* ── 회의실: 찹쌀 본부장 자동 부서 분류 ─────── */
   var OKEY = "yongbro-office.orders.v1";
@@ -1165,11 +1106,11 @@
      kw:["차사이","견적","자동차","차량","렌터카","렌트","중고차","신차","창업지원","지원금",
          "PSST","초기창업패키지","사업계획서","업종","간이과세","일반과세","사업자등록","MVP"]},
     {dept:"신사업부", team:"신규사업 TF", cls:"nb",
-     kw:["신규사업","신사업","사업아이디어","사업 발굴","발굴","시장검증","시장 검증","시장조사",
+     kw:["신규사업","신사업","사업아이디어","사업 아이디어","아이디어","사업 발굴","발굴","시장검증","시장 검증","시장조사",
          "수익모델","수익 모델","비즈니스 모델","사업성","아이템","사업 분야","런칭","파일럿","검증"]},
-    {dept:"성장·지원실", team:"영어코칭", cls:"gr",
+    {dept:"성장·지원실", team:"어학코칭", cls:"gr", ci:true,
      kw:["영어","면접","회화","발음","프리토킹","스피킹","자기소개","코칭","영문","이력서",
-         "커버레터","토익","오픽"]},
+         "커버레터","토익","오픽","중국어","일본어","일어","hsk","jlpt","병음","히라가나","어학"]},
     {dept:"성장·지원실", team:"생활·차량·일정", cls:"gr",
      kw:["날씨","캘린더","스케줄","타이어","정비","병원","예약","청소","장보기","캠핑","여행",
          "가족","재서","아들","학교","준비물","집안일","생활","휴가","항공","숙소"]}
@@ -1880,11 +1821,234 @@
     }).then(function(j){ desk = j; renderDesk(); }).catch(function(){});
   }
 
-  probeStorage();
-  if(!storageOK){
-    document.getElementById("storeNote").textContent = " (이 화면에선 새로고침하면 사라질 수 있어요)";
+
+  /* ── 어학: 영어(면접·비즈니스) 메인 + 중국어·일본어 ──────── */
+  var LANGS = {
+    en: {name:"영어", flag:"🇺🇸", goal:"영어 면접 통과 + 비즈니스 회화", level:"중급 가정 · 12주",
+      routine:["5분 · 이번 주 표현 소리 내어 3번", "10분 · 피클과 롤플레이(면접관/고객 역할)", "5분 · 내 답변 녹음해서 다시 듣기", "5분 · 교정받은 문장을 '내 문장'에 저장"],
+      phases:[
+        {n:"1단계 · 면접 핵심", w:[
+          {t:"자기소개 완성", g:"30초·60초 버전 자기소개", ex:["I have seventeen years of experience in the automotive industry, covering both B2B and B2C sales.", "Currently, I work in certified pre-owned sales for a premium imported brand.", "What I enjoy most is building long-term relationships with clients."], m:"60초 자기소개 녹음 3회, 막히는 구간 표시"},
+          {t:"지원 동기", g:"Why this company / Why this role에 2문장으로 답하기", ex:["I'm drawn to your company because of its focus on the customer experience.", "This role is a natural next step for me because it combines sales and strategy."], m:"지원할 회사별 지원 동기 2문장씩"},
+          {t:"성과를 숫자로 말하기", g:"STAR(상황·과제·행동·결과)로 성과 3개", ex:["The situation was that our showroom traffic had dropped.", "So I started a referral program for existing clients.", "As a result, monthly sales went up by __ percent."], m:"내 성과 사례 3개를 STAR로 작성·녹음"},
+          {t:"강점·약점·이직 사유", g:"까다로운 질문에 침착하게 답하기", ex:["My greatest strength is that clients trust me for the long term.", "One area I'm working on is delegating more to my team.", "I'm looking for a role where I can grow into a bigger market."], m:"꼬리질문 10개에 1분씩 답하기"}
+        ]},
+        {n:"2단계 · 비즈니스 회화", w:[
+          {t:"고객 응대·상담", g:"매장 상담을 영어로 처음부터 끝까지", ex:["How can I help you today?", "Let me walk you through the options.", "Would you like to schedule a test drive?"], m:"시승 상담 롤플레이 2회"},
+          {t:"가격·조건 협상", g:"할인·리스·금융 조건을 영어로 설명하고 조율", ex:["This is the best price we can offer today.", "If you can decide this week, I can include the service package.", "Let me check with my manager and get back to you."], m:"할인·리스 조건 협상 롤플레이"},
+          {t:"회의·보고", g:"1분 보고와 질문하기", ex:["Let me give you a quick update on this month's numbers.", "Our key takeaway is that SUVs are driving growth.", "Could you clarify what you mean by that?"], m:"월간 실적 1분 영어 보고"},
+          {t:"이메일·전화", g:"견적·후속 연락을 영어로", ex:["I'm following up on our conversation about the X5.", "Please find the quote attached.", "Could we set up a call on Thursday?"], m:"견적 메일 3통 쓰고 교정받기"}
+        ]},
+        {n:"3단계 · 실전", w:[
+          {t:"스몰토크·네트워킹", g:"처음 만난 사람과 5분 대화", ex:["How's your week going so far?", "What brings you to this event?", "It was great talking to you. Let's keep in touch."], m:"5분 프리토킹 2회"},
+          {t:"프레젠테이션", g:"3분 발표 구조 익히기", ex:["Today I'd like to talk about...", "As you can see from this chart, ...", "To wrap up, there are three key points."], m:"내 사업 아이디어 1개로 3분 발표"},
+          {t:"모의 면접 ①", g:"일반 질문 20개 실전", ex:["That's a great question. Let me think for a moment.", "Could you repeat the question, please?"], m:"20문항 녹음 후 피드백 받기"},
+          {t:"모의 면접 ② · 정리", g:"압박 질문 + 역질문으로 마무리", ex:["To sum up, I bring both client trust and measurable results.", "What does success look like in this role after six months?"], m:"최종 모의 면접 1회 + 답변집 완성"}
+        ]}
+      ]},
+    zh: {name:"중국어", flag:"🇨🇳", goal:"중국 브랜드(BYD·지커) 대응 기초 비즈니스 회화", level:"입문 가정 · 12주",
+      routine:["5분 · 병음·성조 따라 읽기", "10분 · 이번 주 표현 반복", "5분 · 피클과 짧은 롤플레이", "5분 · 단어 10개 복습"],
+      phases:[
+        {n:"1단계 · 기초", w:[
+          {t:"병음·성조", g:"4성 구분하며 읽기", ex:["你好 nǐ hǎo (안녕하세요)", "谢谢 xièxie (감사합니다)"], m:"성조 연습 매일 5분"},
+          {t:"자기소개", g:"이름·직업·경력 말하기", ex:["我在汽车行业工作了十七年。Wǒ zài qìchē hángyè gōngzuò le shíqī nián. (자동차 업계에서 17년 일했어요)"], m:"자기소개 3문장 녹음"},
+          {t:"숫자·가격·날짜", g:"가격과 날짜 듣고 말하기", ex:["这辆车多少钱？Zhè liàng chē duōshao qián? (이 차 얼마예요?)"], m:"차량 가격 10개 읽기"},
+          {t:"기본 응대", g:"인사·안내·대기 요청", ex:["欢迎光临！Huānyíng guānglín! (어서 오세요)", "请稍等。Qǐng shāo děng. (잠시만 기다려 주세요)"], m:"매장 응대 5문장 외우기"}
+        ]},
+        {n:"2단계 · 영업 회화", w:[
+          {t:"차량 소개", g:"전기차·주행거리 설명", ex:["这是电动车。Zhè shì diàndòngchē. (전기차예요)", "续航五百公里。Xùháng wǔbǎi gōnglǐ. (주행거리 500km)"], m:"차량 1대 30초 소개"},
+          {t:"시승·예약", g:"시승 권유와 예약 잡기", ex:["您想试驾吗？Nín xiǎng shìjià ma? (시승해 보시겠어요?)"], m:"예약 롤플레이"},
+          {t:"가격 협상", g:"할인 조건 말하기", ex:["这是最优惠的价格。Zhè shì zuì yōuhuì de jiàgé. (가장 좋은 가격이에요)"], m:"협상 롤플레이"},
+          {t:"전화·메신저", g:"다시 연락드리기", ex:["我稍后给您回电话。Wǒ shāohòu gěi nín huí diànhuà. (잠시 후 다시 전화드릴게요)"], m:"위챗 메시지 3개 써보기"}
+        ]},
+        {n:"3단계 · 정리", w:[
+          {t:"비즈니스 미팅", g:"첫 만남 인사·명함", ex:["很高兴认识您。Hěn gāoxìng rènshi nín. (만나서 반갑습니다)"], m:"미팅 인사 롤플레이"},
+          {t:"HSK 3급 어휘", g:"핵심 어휘 300개", ex:["每天 měitiān (매일)", "已经 yǐjīng (이미)"], m:"하루 단어 20개"},
+          {t:"롤플레이 종합", g:"상담 처음부터 끝까지", ex:["您还有什么问题吗？Nín hái yǒu shénme wèntí ma? (더 궁금한 점 있으세요?)"], m:"5분 상담 롤플레이"},
+          {t:"1분 자기PR", g:"12주 결과 점검", ex:["我很擅长和客户沟通。Wǒ hěn shàncháng hé kèhù gōutōng. (고객 소통에 강해요)"], m:"1분 자기PR 녹음"}
+        ]}
+      ]},
+    ja: {name:"일본어", flag:"🇯🇵", goal:"일본 브랜드(렉서스·토요타) 대응 기초 비즈니스 회화", level:"입문 가정 · 12주",
+      routine:["5분 · 가나 읽기", "10분 · 이번 주 표현 반복", "5분 · 피클과 짧은 롤플레이", "5분 · 단어 10개 복습"],
+      phases:[
+        {n:"1단계 · 기초", w:[
+          {t:"히라가나·가타카나", g:"가나 읽고 쓰기", ex:["こんにちは (곤니치와 · 안녕하세요)", "ありがとうございます (아리가토 고자이마스)"], m:"가나표 하루 1행"},
+          {t:"자기소개", g:"이름·직업·경력", ex:["自動車業界で17年働いています。(지도샤 교카이데 쥬나나넨 하타라이테 이마스)"], m:"자기소개 3문장 녹음"},
+          {t:"숫자·가격·날짜", g:"가격 묻고 답하기", ex:["この車はいくらですか。(코노 쿠루마와 이쿠라데스카 · 이 차 얼마예요?)"], m:"차량 가격 10개 읽기"},
+          {t:"경어·기본 응대", g:"매장 응대 경어", ex:["いらっしゃいませ。(이랏샤이마세)", "少々お待ちください。(쇼쇼 오마치 쿠다사이)"], m:"응대 5문장 외우기"}
+        ]},
+        {n:"2단계 · 영업 회화", w:[
+          {t:"차량 소개", g:"하이브리드·연비 설명", ex:["ハイブリッド車です。(하이브릿도샤 데스 · 하이브리드 차예요)", "燃費がとてもいいです。(넨피가 토테모 이이데스 · 연비가 아주 좋아요)"], m:"차량 1대 30초 소개"},
+          {t:"시승·예약", g:"시승 권유와 예약", ex:["試乗はいかがですか。(시죠와 이카가데스카 · 시승해 보시겠어요?)"], m:"예약 롤플레이"},
+          {t:"가격·조건", g:"조건 설명", ex:["こちらが最善の条件です。(코치라가 사이젠노 죠켄데스 · 이게 최선의 조건이에요)"], m:"협상 롤플레이"},
+          {t:"전화·메일", g:"다시 연락드리기", ex:["折り返しお電話いたします。(오리카에시 오뎅와 이타시마스 · 다시 전화드리겠습니다)"], m:"메일 3통 써보기"}
+        ]},
+        {n:"3단계 · 정리", w:[
+          {t:"비즈니스 미팅·명함", g:"첫 만남 인사", ex:["初めまして、よろしくお願いいたします。(하지메마시테, 요로시쿠 오네가이 이타시마스)"], m:"명함 교환 롤플레이"},
+          {t:"JLPT N4 어휘", g:"핵심 어휘 300개", ex:["毎日 (마이니치 · 매일)", "もう (모오 · 이미)"], m:"하루 단어 20개"},
+          {t:"롤플레이 종합", g:"상담 처음부터 끝까지", ex:["ほかにご質問はありますか。(호카니 고시츠몬와 아리마스카 · 다른 질문 있으세요?)"], m:"5분 상담 롤플레이"},
+          {t:"1분 자기PR", g:"12주 결과 점검", ex:["お客様との信頼関係を大切にしています。(오캬쿠사마토노 신라이칸케이오 타이세츠니 시테이마스)"], m:"1분 자기PR 녹음"}
+        ]}
+      ]}
+  };
+
+  /* ── 신규사업 TF 아이디어함 ───────────────── */
+  var IKEY = "yongbro-office.tf.ideas.v1";
+  var STAGES = [{k:"find", n:"발굴"}, {k:"verify", n:"시장 검증"}, {k:"model", n:"수익모델"}, {k:"go", n:"실행"}, {k:"hold", n:"보류"}];
+  var ideas = [], ideaFilter = "all";
+  try { ideas = JSON.parse(localStorage.getItem(IKEY) || "[]") || []; } catch(e){ ideas = []; }
+  function saveIdeas(){ try { localStorage.setItem(IKEY, JSON.stringify(ideas)); } catch(e){} }
+  function stageName(k){ for(var i = 0; i < STAGES.length; i++){ if(STAGES[i].k === k) return STAGES[i].n; } return k; }
+  var ideaList = document.getElementById("ideaList");
+  var ideaBar = document.getElementById("ideaBar");
+
+  function drawIdeas(){
+    ideaBar.innerHTML = [{k:"all", n:"전체"}].concat(STAGES).map(function(s){
+      var n = s.k === "all" ? ideas.length : ideas.filter(function(x){ return x.stage === s.k; }).length;
+      return '<button type="button" data-f="' + s.k + '" class="' + (ideaFilter === s.k ? "on" : "") + '">' + s.n + ' ' + n + '</button>';
+    }).join("");
+    var shown = ideas.filter(function(x){ return ideaFilter === "all" || x.stage === ideaFilter; });
+    if(!shown.length){
+      ideaList.innerHTML = '<div class="empty">' + (ideas.length ? "이 단계엔 아직 없어요" : "떠오른 아이디어를 한 줄로 적어 보세요") + '</div>';
+      return;
+    }
+    ideaList.innerHTML = shown.map(function(x){
+      var last = x.stage === "go" || x.stage === "hold";
+      return '<div class="order idea" data-id="' + x.id + '">' +
+        '<div class="top"><b>' + escapeHtml(x.title) + '</b><span class="st st-' + x.stage + '">' + stageName(x.stage) + '</span></div>' +
+        '<div class="parts"><span class="mini nb">' + escapeHtml(x.cat) + '</span><span class="mini">' + stamp(x.at) + '</span></div>' +
+        (x.desc ? '<p class="body">' + escapeHtml(x.desc) + '</p>' : '') +
+        '<div class="acts">' +
+          '<button type="button" class="primary" data-ia="ask">TF 검토 지시</button>' +
+          (last ? '' : '<button type="button" data-ia="next">다음 단계 →</button>') +
+          (x.stage === "hold" ? '<button type="button" data-ia="revive">다시 검토</button>' : '<button type="button" data-ia="hold">보류</button>') +
+          '<button type="button" data-ia="del">삭제</button>' +
+        '</div></div>';
+    }).join("");
   }
-  load(); draw();
+  ideaBar.addEventListener("click", function(e){
+    var b = e.target.closest("[data-f]"); if(!b) return;
+    ideaFilter = b.getAttribute("data-f"); drawIdeas();
+  });
+  document.getElementById("ideaForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var t = document.getElementById("ideaTitle"), d = document.getElementById("ideaDesc"), c = document.getElementById("ideaCat");
+    if(!t.value.trim()){ showToast("아이디어 한 줄을 적어 주세요"); t.focus(); return; }
+    ideas.unshift({id:Date.now(), title:t.value.trim(), desc:d.value.trim(), cat:c.value, stage:"find", at:Date.now()});
+    t.value = ""; d.value = ""; ideaFilter = "all";
+    saveIdeas(); drawIdeas(); showToast("아이디어함에 담았어요");
+  });
+  ideaList.addEventListener("click", function(e){
+    var b = e.target.closest("[data-ia]"); if(!b) return;
+    var id = Number(b.closest(".idea").getAttribute("data-id"));
+    var i = -1; for(var k = 0; k < ideas.length; k++){ if(ideas[k].id === id) i = k; }
+    if(i < 0) return;
+    var x = ideas[i], act = b.getAttribute("data-ia");
+    if(act === "ask"){
+      var next = {find:"시장 검증", verify:"수익모델", model:"실행 계획", go:"실행 점검", hold:"재검토"}[x.stage];
+      var body = "신규사업 TF로 아래 아이디어를 검토해줘. 지금 단계: " + stageName(x.stage) + " → 다음: " + next + "\n" +
+        "   · 아이디어: " + x.title + "\n" + (x.desc ? "   · 설명: " + x.desc + "\n" : "") + "   · 분야: " + x.cat + "\n" +
+        "1) 누가 돈을 내는지(고객)와 지금 어떻게 해결하고 있는지\n2) 시장 규모와 경쟁 서비스 3곳(출처 링크)\n" +
+        "3) 내 강점(17년 자동차 영업·복지몰·콘텐츠 채널)과 연결되는 지점\n4) 수익모델 2~3안과 예상 단가\n" +
+        "5) 이번 주에 돈 안 들이고 해볼 검증 실험 1개\n결론은 '진행 / 보류 / 추가 확인 필요' 중 하나로 알려줘.";
+      var o = addOrder("신규사업 TF · " + x.title, body, "신사업부", "nb", ["신규사업 TF"]);
+      sendToPickle(orderText(o), "회의실에 등록했어요");
+      return;
+    }
+    if(act === "next"){ var order = ["find", "verify", "model", "go"]; x.stage = order[Math.min(order.indexOf(x.stage) + 1, 3)]; }
+    if(act === "hold") x.stage = "hold";
+    if(act === "revive") x.stage = "find";
+    if(act === "del") ideas.splice(i, 1);
+    saveIdeas(); drawIdeas();
+  });
+  drawIdeas();
+
+  /* ── 어학 탭 ───────────────────────────── */
+  var LKEY = "yongbro-office.lang.v1";
+  var lang = {cur:"en", done:{}, phrases:[]};
+  try { var lraw = JSON.parse(localStorage.getItem(LKEY) || "null"); if(lraw) lang = lraw; } catch(e){}
+  if(!lang.done) lang.done = {}; if(!lang.phrases) lang.phrases = [];
+  if(!lang.seeded){
+    lang.phrases.unshift({l:"en", t:"I have seventeen years of experience in the automotive industry, covering both B2B and B2C sales.", at:Date.now()});
+    lang.seeded = true;
+  }
+  function saveLang(){ try { localStorage.setItem(LKEY, JSON.stringify(lang)); } catch(e){} }
+  saveLang();
+  var langPick = document.getElementById("langPick"), langBody = document.getElementById("langBody");
+
+  function weekList(L){
+    var all = [], n = 0;
+    L.phases.forEach(function(p){ p.w.forEach(function(w){ n++; all.push({no:n, phase:p.n, w:w}); }); });
+    return all;
+  }
+  function drawLang(){
+    langPick.innerHTML = Object.keys(LANGS).map(function(k){
+      var L = LANGS[k], wl = weekList(L), d = wl.filter(function(x){ return lang.done[k + x.no]; }).length;
+      return '<button type="button" class="bchip' + (lang.cur === k ? " on" : "") + '" data-lang="' + k + '"><span class="em">' + L.flag + '</span>' + L.name + ' ' + d + '/' + wl.length + '</button>';
+    }).join("");
+    var k = lang.cur, L = LANGS[k], wl = weekList(L);
+    var curNo = 0; for(var i = 0; i < wl.length; i++){ if(!lang.done[k + wl[i].no]){ curNo = wl[i].no; break; } }
+    var cur = wl.filter(function(x){ return x.no === curNo; })[0];
+    var doneN = wl.filter(function(x){ return lang.done[k + x.no]; }).length;
+    var html = '<div class="card"><span class="badge">' + L.flag + ' ' + L.name + ' · ' + L.level + '</span>' +
+      '<h2 class="headline">' + escapeHtml(L.goal) + '</h2>' +
+      '<div class="lang-bar"><i style="width:' + Math.round(doneN / wl.length * 100) + '%"></i></div>' +
+      '<p class="desc">' + doneN + '주 완료 · ' + (cur ? curNo + '주차 진행 중' : '12주 완주! 처음부터 복습해요') + '</p>' +
+      '<div class="bk"><i>⏱️</i><b>하루 25분 루틴</b></div><ul class="tasks">' +
+      L.routine.map(function(r){ return '<li><span class="ts now">●</span><span><b>' + escapeHtml(r) + '</b></span></li>'; }).join("") + '</ul>';
+    if(cur){
+      html += '<div class="bk"><i>🎯</i><b>이번 주 · ' + cur.no + '주차 ' + escapeHtml(cur.w.t) + '</b><span>' + escapeHtml(cur.phase) + '</span></div>' +
+        '<p class="dt-sum">' + escapeHtml(cur.w.g) + '</p><div class="px">' +
+        cur.w.ex.map(function(e){ return '<div class="pr"><div class="tx"><b>' + escapeHtml(e) + '</b></div></div>'; }).join("") +
+        '</div><p class="dt-sum" style="margin-top:9px">📝 미션: ' + escapeHtml(cur.w.m) + '</p>' +
+        '<div class="bt-row"><button type="button" class="primary" data-lp="go">이번 주 연습 피클에 지시</button><button type="button" data-lp="done" data-no="' + cur.no + '">이번 주 완료</button></div>';
+    }
+    html += '</div>';
+    html += L.phases.map(function(p){
+      return '<div class="sec"><h3>' + escapeHtml(p.n) + '</h3><span>4주</span></div><div class="rows">' +
+        p.w.map(function(w){
+          var no = wl.filter(function(x){ return x.w === w; })[0].no, d = !!lang.done[k + no];
+          return '<div class="row' + (no === curNo ? " cur" : "") + '"><button type="button" class="wk' + (d ? " on" : "") + '" data-wk="' + no + '" aria-label="' + no + '주차 완료 표시">' + (d ? "✓" : no) + '</button>' +
+            '<div class="tx"><b>' + escapeHtml(w.t) + '</b><small>' + escapeHtml(w.g) + '</small></div></div>';
+        }).join("") + '</div>';
+    }).join("");
+    var ph = lang.phrases.filter(function(x){ return x.l === k; });
+    html += '<div class="sec"><h3>내 문장</h3><span>교정받은 문장 저장 · 이 폰에만</span></div>' +
+      '<form class="note-form" id="phraseForm" autocomplete="off"><input type="text" maxlength="200" placeholder="피클이 고쳐 준 문장을 저장해 두세요" enterkeyhint="done"><button type="submit">저장</button></form>' +
+      (ph.length ? '<ul class="notes">' + ph.map(function(x){ return '<li><em>' + stamp(x.at) + '</em><span>' + escapeHtml(x.t) + '</span><button type="button" data-ph="' + lang.phrases.indexOf(x) + '" aria-label="삭제">×</button></li>'; }).join("") + '</ul>' : '');
+    langBody.innerHTML = html;
+  }
+  langPick.addEventListener("click", function(e){
+    var b = e.target.closest("[data-lang]"); if(!b) return;
+    lang.cur = b.getAttribute("data-lang"); saveLang(); drawLang();
+  });
+  langBody.addEventListener("click", function(e){
+    var wk = e.target.closest("[data-wk]");
+    if(wk){ var key = lang.cur + wk.getAttribute("data-wk"); lang.done[key] = !lang.done[key]; saveLang(); drawLang(); return; }
+    var del = e.target.closest("[data-ph]");
+    if(del){ lang.phrases.splice(Number(del.getAttribute("data-ph")), 1); saveLang(); drawLang(); return; }
+    var lp = e.target.closest("[data-lp]"); if(!lp) return;
+    var k = lang.cur, L = LANGS[k], wl = weekList(L);
+    if(lp.getAttribute("data-lp") === "done"){ lang.done[k + lp.getAttribute("data-no")] = true; saveLang(); drawLang(); showToast("이번 주 완료! 다음 주차로 넘어가요"); return; }
+    var cur = null; for(var i = 0; i < wl.length; i++){ if(!lang.done[k + wl[i].no]){ cur = wl[i]; break; } }
+    if(!cur) return;
+    var mine = lang.phrases.filter(function(x){ return x.l === k; }).slice(0, 3).map(function(x){ return x.t; });
+    var body = L.name + " " + cur.no + "주차 '" + cur.w.t + "' 연습을 같이 해줘. 목표: " + cur.w.g + "\n" +
+      "   · 이번 주 표현: " + cur.w.ex.join(" / ") + "\n" +
+      (mine.length ? "   · 내가 저장한 문장: " + mine.join(" / ") + "\n" : "") +
+      "1) 표현 3개를 내 상황(자동차 영업 17년)에 맞게 예문으로 바꿔줘\n" +
+      "2) " + (k === "en" ? "면접관 또는 고객" : "고객") + " 역할로 롤플레이 5턴, 내 답이 어색하면 자연스러운 문장으로 고쳐줘\n" +
+      "3) 마지막에 오늘 외울 문장 3개와 미션(" + cur.w.m + ") 정리";
+    var o = addOrder(L.name + " " + cur.no + "주차 · " + cur.w.t, body, "성장·지원실", "gr", ["어학코칭"]);
+    sendToPickle(orderText(o), "회의실에 등록했어요");
+  });
+  langBody.addEventListener("submit", function(e){
+    if(e.target.id !== "phraseForm") return;
+    e.preventDefault();
+    var inp = e.target.querySelector("input"), t = inp.value.trim(); if(!t) return;
+    lang.phrases.unshift({l:lang.cur, t:t, at:Date.now()}); saveLang(); drawLang(); showToast("내 문장에 저장했어요");
+  });
+  drawLang();
 })();
 </script>
 </body>
