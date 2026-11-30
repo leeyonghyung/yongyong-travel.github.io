@@ -362,6 +362,13 @@
   .px .pr .nv{text-align:right;flex:0 0 auto}
   .px .pr .nv b{display:block;font-size:13.5px;font-weight:850;letter-spacing:-.03em}
   .px .pr .nv small{display:block;font-size:10.5px;font-weight:800;margin-top:1px}
+  .fe{display:inline-flex;flex-wrap:wrap;align-items:center;gap:3px 6px;margin-top:5px;padding:3px 8px;border-radius:8px;background:#F4F5F7;font-size:10.5px;line-height:1.4}
+  .fe i{font-style:normal;font-size:11px}
+  .fe b{font-weight:850;color:var(--ink);letter-spacing:-.02em}
+  .fe em{font-style:normal;font-weight:700;color:var(--sub)}
+  .fe u{text-decoration:none;font-weight:650;color:var(--sub-2)}
+  .fe.ev{background:#EAF7EF}
+  .fe.ev b{color:var(--green-d)}
   .dn{color:#D92D20}.up{color:var(--green-d)}.fl{color:var(--sub-2)}
   .dc{color:var(--blue)}
   .src{display:flex;flex-wrap:wrap;gap:5px;margin-top:12px}
@@ -1330,11 +1337,11 @@
     bmw: {brand:"BMW", emoji:"🐯", part:"eu", tag:"가동 중", tagClass:"",
       sum:"11월은 엔트리 라인 할인이 커요. X1·320i가 1,000만원, 520i M 스포츠는 최대 950만원. 중고는 독일 세단 약세 흐름이에요.",
       newcar:[
-        {t:"520i M 스포츠", d:"출고가 7,610만 · 할인 후 6,660만 (11/13)", v:"−950만", s:"12.5%"},
-        {t:"320i P2", d:"출고가 6,080만", v:"−1,000만", s:"16.45%"},
-        {t:"X1 sDrive18d X라인 P2", d:"출고가 6,040만", v:"−1,000만", s:"16.56%"},
-        {t:"X3 xDrive20 P2", d:"출고가 7,040만 · 딜러 제안 평균 476만", v:"최대 −730만", s:"평균 6.8%"},
-        {t:"i7 eDrive50 M 스포츠", d:"출고가 1억 8,250만", v:"−2,900만", s:"15.89%"}
+        {t:"520i M 스포츠", d:"출고가 7,610만 · 할인 후 6,660만 (11/13)", v:"−950만", s:"12.5%", fe:{k:"ice", v:"12.1", f:"휘발유"}},
+        {t:"320i P2", d:"출고가 6,080만", v:"−1,000만", s:"16.45%", fe:{k:"ice", v:"12.2", f:"휘발유"}},
+        {t:"X1 sDrive18d X라인 P2", d:"출고가 6,040만", v:"−1,000만", s:"16.56%", fe:{k:"ice", v:"14.8", f:"경유"}},
+        {t:"X3 xDrive20 P2", d:"출고가 7,040만 · 딜러 제안 평균 476만", v:"최대 −730만", s:"평균 6.8%", fe:{k:"ice", v:"10.9", f:"휘발유"}},
+        {t:"i7 eDrive50 M 스포츠", d:"출고가 1억 8,250만", v:"−2,900만", s:"15.89%", fe:{k:"ev", kwh:"105.7", km:"455", eff:"3.8", n:"배터리 총용량"}}
       ],
       used:[
         {t:"X5 xDrive30d xLine", d:"엔카 · 2023년식 6만km 무사고", v:"6,612만", ch:-1.95},
@@ -1356,7 +1363,7 @@
     mini: {brand:"MINI", emoji:"🐹", part:"eu", tag:"가동 중", tagClass:"",
       sum:"신차는 전기 JCW 할인이 두드러지고, 중고는 컨트리맨이 엔카·헤이딜러 양쪽에서 내렸어요. 쿠퍼는 보합.",
       newcar:[
-        {t:"일렉트릭 쿠퍼 JCW", d:"출고가 6,050만 · 할인액은 할인율로 계산한 값", v:"약 −855만", s:"14.13%"},
+        {t:"일렉트릭 쿠퍼 JCW", d:"출고가 6,050만 · 할인액은 할인율로 계산한 값", v:"약 −855만", s:"14.13%", fe:{k:"ev", kwh:"54.2", km:"291", eff:"", n:""}},
         {t:"쿠퍼 S · 컨트리맨 (내연)", d:"11월 공개 할인표에 없음", v:"확인 필요", s:""}
       ],
       used:[
@@ -1376,10 +1383,10 @@
     benz: {brand:"벤츠", emoji:"🦁", part:"eu", tag:"가동 중", tagClass:"",
       sum:"SUV 할인이 커요. GLE 450 쿠페가 19%로 벤츠 최대. E200은 12월까지 현재 출고가 유지, 2027년 1월 약 2% 인상 예정이에요.",
       newcar:[
-        {t:"GLE 450 4MATIC 쿠페 AMG 라인", d:"출고가 1억 4,250만", v:"−2,707만", s:"19%"},
-        {t:"GLB 250 4MATIC", d:"출고가 7,200만", v:"−1,224만", s:"17%"},
-        {t:"GLC 300 4MATIC AMG 라인", d:"출고가 9,250만", v:"−1,480만", s:"16%"},
-        {t:"E200 익스클루시브", d:"10월 −1,550만(20%)은 10/31 마감 · 12월까지 7,750만 유지", v:"1월 +2%", s:"27년 인상 예정"}
+        {t:"GLE 450 4MATIC 쿠페 AMG 라인", d:"출고가 1억 4,250만", v:"−2,707만", s:"19%", fe:{k:"ice", v:"8.2", f:"휘발유"}},
+        {t:"GLB 250 4MATIC", d:"출고가 7,200만", v:"−1,224만", s:"17%", fe:{k:"ice", v:"10.5", f:"휘발유"}},
+        {t:"GLC 300 4MATIC AMG 라인", d:"출고가 9,250만", v:"−1,480만", s:"16%", fe:{k:"ice", v:"10.6", f:"휘발유"}},
+        {t:"E200 익스클루시브", d:"10월 −1,550만(20%)은 10/31 마감 · 12월까지 7,750만 유지", v:"1월 +2%", s:"27년 인상 예정", fe:{k:"ice", v:"12.3", f:"휘발유"}}
       ],
       used:[
         {t:"GLE 450 4MATIC", d:"엔카 · 2023년식 6만km 무사고", v:"6,872만", ch:-3.26},
@@ -1400,10 +1407,10 @@
     audi: {brand:"아우디", emoji:"🐺", part:"eu", tag:"가동 중", tagClass:"",
       sum:"A6·Q5 주력이 13%대, 2025년형 재고(Q5 스포트백·A6 e-트론)는 15~17%로 더 커요. 중고 Q5는 −1.58%로 완만해요.",
       newcar:[
-        {t:"A6 45 TFSI 콰트로 S-라인", d:"출고가 8,690만", v:"−1,151만", s:"13.25%"},
-        {t:"Q5 45 TFSI 콰트로 S-라인", d:"출고가 8,590만", v:"−1,150만", s:"13.39%"},
-        {t:"Q5 스포트백 45 (2025년형)", d:"출고가 8,440만", v:"−1,300만", s:"15.40%"},
-        {t:"A6 e-트론 퍼포먼스 S-라인 (2025년형)", d:"출고가 1억 210만 · 보조금 별도", v:"−1,700만", s:"16.65%"},
+        {t:"A6 45 TFSI 콰트로 S-라인", d:"출고가 8,690만", v:"−1,151만", s:"13.25%", fe:{k:"ice", v:"10.4", f:"휘발유"}},
+        {t:"Q5 45 TFSI 콰트로 S-라인", d:"출고가 8,590만", v:"−1,150만", s:"13.39%", fe:{k:"ice", v:"9.4", f:"휘발유 · 25년형 인증"}},
+        {t:"Q5 스포트백 45 (2025년형)", d:"출고가 8,440만", v:"−1,300만", s:"15.40%", fe:{k:"ice", v:"9.3", f:"휘발유"}},
+        {t:"A6 e-트론 퍼포먼스 S-라인 (2025년형)", d:"출고가 1억 210만 · 보조금 별도", v:"−1,700만", s:"16.65%", fe:{k:"ev", kwh:"100", km:"469", eff:"4.5", n:""}},
         {t:"S8 L TFSI", d:"출고가 2억 2,490만", v:"−4,202만", s:"18.68%"}
       ],
       used:[
@@ -1420,9 +1427,9 @@
     vw: {brand:"폭스바겐", emoji:"🐨", part:"eu", tag:"가동 중", tagClass:"",
       sum:"11월 수입차 할인 1·2위가 모두 폭스바겐(투아렉 25%·아틀라스 20%)이에요. 중고 공개 시세에는 아직 없어요.",
       newcar:[
-        {t:"투아렉 3.0 TDI 프레스티지", d:"출고가 1억 835만 · 11월 수입차 최대 할인", v:"−2,709만", s:"25%"},
-        {t:"아틀라스 2.0 TSI 7인승", d:"출고가 6,904만", v:"−1,381만", s:"20%"},
-        {t:"ID.5 프로 라이트", d:"출고가 5,299만 · 보조금 별도", v:"−983만", s:"18.54%"},
+        {t:"투아렉 3.0 TDI 프레스티지", d:"출고가 1억 835만 · 11월 수입차 최대 할인", v:"−2,709만", s:"25%", fe:{k:"ice", v:"10.8", f:"경유"}},
+        {t:"아틀라스 2.0 TSI 7인승", d:"출고가 6,904만", v:"−1,381만", s:"20%", fe:{k:"ice", v:"8.5", f:"휘발유 · 6인승 인증"}},
+        {t:"ID.5 프로 라이트", d:"출고가 5,299만 · 보조금 별도", v:"−983만", s:"18.54%", fe:{k:"ev", kwh:"82.8", km:"451", eff:"5.2", n:"주행거리는 프로 트림 인증"}},
         {t:"골프 2.0 TDI 프레스티지", d:"출고가 4,640만", v:"−557만", s:"12%"}
       ],
       used:[],
@@ -1435,7 +1442,7 @@
     volvo: {brand:"볼보", emoji:"🦌", part:"eu", tag:"보강 중", tagClass:"amber",
       sum:"신차 할인 여지는 작은 브랜드예요. 대신 중고는 XC90 B6가 엔카 11월 분석 대상 중 가장 많이 내렸어요.",
       newcar:[
-        {t:"XC60 B5 AWD 울트라 브라이트", d:"정가 7,330만 · 7월 집계 6개월 평균 할인 43만", v:"−43만", s:"0.6%"},
+        {t:"XC60 B5 AWD 울트라 브라이트", d:"정가 7,330만 · 7월 집계 6개월 평균 할인 43만", v:"−43만", s:"0.6%", fe:{k:"ice", v:"10.7", f:"휘발유"}},
         {t:"11월 공식 프로모션", d:"11월 할인표에 볼보 없음", v:"확인 필요", s:""}
       ],
       used:[
@@ -1452,8 +1459,8 @@
     lexus: {brand:"렉서스", emoji:"🐼", part:"jp", tag:"가동 중", tagClass:"",
       sum:"할인 폭은 작고 가격 방어가 강해요. 하이브리드 개별소비세 감면이 12/31 출고분까지라 연말 출고 일정이 관건이에요.",
       newcar:[
-        {t:"NX 350h 프리미엄", d:"출고가 6,783만 · 할인액은 할인율로 계산한 값", v:"약 −250만", s:"3.69%"},
-        {t:"ES 300h (2026년형)", d:"럭셔리+ 6,725만 · 이그제큐티브 7,188만", v:"출고가", s:""},
+        {t:"NX 350h 프리미엄", d:"출고가 6,783만 · 할인액은 할인율로 계산한 값", v:"약 −250만", s:"3.69%", fe:{k:"ice", v:"14.0", f:"하이브리드"}},
+        {t:"ES 300h (2026년형)", d:"럭셔리+ 6,725만 · 이그제큐티브 7,188만", v:"출고가", s:"", fe:{k:"ice", v:"17.2", f:"하이브리드"}},
         {t:"하이브리드 개소세 감면", d:"2026.12.31 출고분까지 · 최대 70만원", v:"12/31", s:"마감"}
       ],
       used:[],
@@ -1466,26 +1473,28 @@
            ["ES300h 트림 가이드","https://web.getcha.kr/blog/lexus-es300h-2026-trim-price-comparison-guide"]]},
 
     tesla: {brand:"테슬라", emoji:"🦅", part:"jp", tag:"가동 중", tagClass:"",
-      sum:"할인 대신 정가 인하로 움직이는 브랜드예요. 2026년 초 인하로 모델Y가 4,999만원, 보조금 전액 구간(5,300만 미만)이에요.",
+      sum:"할인 대신 정가로 움직이는 브랜드예요. 10월 기준 모델Y 프리미엄 RWD 4,999만원(보조금 전액 구간), 모델3 RWD 4,699만원이에요. 주행거리는 모델3 롱레인지 538km가 최장이에요.",
       newcar:[
-        {t:"모델Y 프리미엄 RWD", d:"2026년 초 인하가 · 국고보조금 전액 구간", v:"4,999만", s:"−300만"},
-        {t:"모델3 스탠다드 RWD", d:"2026년 초 인하가", v:"4,199만", s:"−1,000만"},
-        {t:"모델3 퍼포먼스 AWD", d:"2026년 초 인하가", v:"5,999만", s:"−940만"}
+        {t:"모델Y 프리미엄 RWD", d:"10월 국내 주문 페이지 기준 · 국고보조금 전액 구간", v:"4,999만", s:"정가", fe:{k:"ev", kwh:"62.1", km:"400", eff:"5.6", n:"345V×180Ah 계산"}},
+        {t:"모델Y 프리미엄 롱레인지 AWD", d:"10월 국내 주문 페이지 기준", v:"6,699만", s:"정가", fe:{k:"ev", kwh:"84.8", km:"505", eff:"5.4", n:"355V×239Ah 계산"}},
+        {t:"모델3 RWD", d:"10월 국내 주문 페이지 기준", v:"4,699만", s:"정가", fe:{k:"ev", kwh:"62.1", km:"382", eff:"5.4", n:"345V×180Ah 계산"}},
+        {t:"모델3 프리미엄 롱레인지 RWD", d:"10월 국내 주문 페이지 기준", v:"5,999만", s:"정가", fe:{k:"ev", kwh:"84.8", km:"538", eff:"5.8", n:"355V×239Ah 계산"}},
+        {t:"모델3 퍼포먼스 AWD", d:"10월 국내 주문 페이지 기준", v:"6,999만", s:"정가", fe:{k:"ev", kwh:"84.8", km:"450", eff:"4.8", n:"355V×239Ah 계산"}}
       ],
       used:[],
       next:[
-        {s:"now", t:"현재 판매가 재확인", d:"인하 이후 변동 여부 · 테슬라 공식 주문 페이지"},
+        {s:"now", t:"12월 판매가 재확인", d:"테슬라 공식 주문 페이지 · 10월 가격 기준"},
         {s:"todo", t:"모델Y 2023~24년식 중고 시세", d:"엔카 스캐너 대상"}
       ],
       kw:["테슬라","tesla","모델y","모델 y","모델3","모델 3","model y","model 3","사이버트럭"],
-      src:[["가격 인하 보도","https://news.tf.co.kr/read/economy/2296465.htm"]]},
+      src:[["테슬라 국내 공인 전비표","https://www.tesla.com/ko_KR/support/range-calculator-ref"],["모델Y 10월 가격","https://view.nate.com/auto/view/417161/"],["모델3 10월 가격","https://view.nate.com/auto/view/416959/"]]},
 
     zeekr: {brand:"지커", emoji:"🐙", part:"jp", tag:"신규", tagClass:"blue",
       sum:"7X 하나로 들어온 신규 브랜드예요. 지금은 울트라만 판매 중이고 프로·맥스는 11월 출시 예정이었어요. 중고 시세는 아직 형성 전이에요.",
       newcar:[
-        {t:"7X 프로", d:"국고보조금 전액 구간(5,300만 미만)", v:"5,299만", s:""},
-        {t:"7X 맥스", d:"보조금 50% 구간", v:"5,999만", s:""},
-        {t:"7X 울트라", d:"현재 판매 중인 트림", v:"6,999만", s:""}
+        {t:"7X 프로", d:"국고보조금 전액 구간(5,300만 미만)", v:"5,299만", s:"", fe:{k:"ev", kwh:"75", km:"375", eff:"", n:"LFP"}},
+        {t:"7X 맥스", d:"보조금 50% 구간", v:"5,999만", s:"", fe:{k:"ev", kwh:"100", km:"483", eff:"", n:"NCM"}},
+        {t:"7X 울트라", d:"현재 판매 중인 트림", v:"6,999만", s:"", fe:{k:"ev", kwh:"100", km:"440", eff:"", n:"NCM · 듀얼모터"}}
       ],
       used:[],
       next:[
@@ -1493,7 +1502,7 @@
         {s:"todo", t:"전시장 14곳 확대 진행", d:"현재 9개 거점 → 연내 14곳 목표"}
       ],
       kw:["지커","zeekr","7x","9x"],
-      src:[["지커 7X 가격","https://news.tf.co.kr/read/economy/2331373.htm"],
+      src:[["지커 7X 가격","https://news.tf.co.kr/read/economy/2331373.htm"],["7X 배터리·인증","https://www.wikitree.co.kr/articles/1138979"],
            ["7X 시승기(11/2)","https://web.getcha.kr/blog/zeekr-7x-test-drive-review-20261102"]]}
   };
 
@@ -1522,6 +1531,15 @@
     if(ch === 0) return '<small class="fl">보합</small>';
     return '<small class="' + (ch < 0 ? "dn" : "up") + '">' + (ch > 0 ? "+" : "−") + Math.abs(ch).toFixed(2).replace(/0$/, "") + '%</small>';
   }
+  function feTxt(fe){
+    if(!fe) return "";
+    if(fe.k === "ev"){
+      return '<span class="fe ev"><i>🔋</i><b>' + escapeHtml(fe.kwh) + 'kWh</b><em>완충 ' + escapeHtml(fe.km) + 'km</em>' +
+        (fe.eff ? '<em>' + escapeHtml(fe.eff) + 'km/kWh</em>' : '') +
+        (fe.n ? '<u>' + escapeHtml(fe.n) + '</u>' : '') + '</span>';
+    }
+    return '<span class="fe"><i>⛽</i><b>' + escapeHtml(fe.v) + 'km/L</b><em>' + escapeHtml(fe.f) + ' · 복합</em></span>';
+  }
   function won(n){ return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
 
   function renderImportParts(){
@@ -1547,7 +1565,7 @@
     var k = curBrand, b = BRANDS[k];
     var part = IMPORT_PARTS.filter(function(p){ return p.key === b.part; })[0];
     var nc = b.newcar.map(function(r){
-      return '<div class="pr"><div class="tx"><b>' + escapeHtml(r.t) + '</b><small>' + escapeHtml(r.d) + '</small></div>' +
+      return '<div class="pr"><div class="tx"><b>' + escapeHtml(r.t) + '</b><small>' + escapeHtml(r.d) + '</small>' + feTxt(r.fe) + '</div>' +
         '<div class="nv"><b class="dc">' + escapeHtml(r.v) + '</b>' + (r.s ? '<small class="fl">' + escapeHtml(r.s) + '</small>' : '') + '</div></div>';
     }).join("");
     var auto = marketRows(k);
@@ -1573,7 +1591,7 @@
         '<span class="tag ' + (b.tagClass || '') + '">' + escapeHtml(b.tag) + '</span>' +
       '</div>' +
       '<p class="dt-sum">' + escapeHtml(b.sum) + '</p>' +
-      '<div class="bk"><i>🏷️</i><b>신차 조건</b><span>11월 · 브랜드 금융 기준</span></div>' +
+      '<div class="bk"><i>🏷️</i><b>신차 조건</b><span>11월 할인 · 연비·전비는 국내 공인 복합</span></div>' +
       '<div class="px">' + nc + '</div>' +
       '<div class="bk"><i>📉</i><b>중고 시세</b><span>' + (auto ? "자동 스캔 포함" : "전월 대비") + '</span></div>' +
       '<div class="px">' + us + '</div>' +
