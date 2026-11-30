@@ -1,9 +1,8 @@
 name: 수입차실 · 엔카 시세 스캔
 
 on:
-  schedule:
-    - cron: "10 22 * * *"   # 매일 07:10 KST
-  workflow_dispatch: {}      # Actions 탭에서 수동 실행
+  # 매일 자동 실행은 중단: GitHub(해외) 서버에서 엔카 조회가 404로 막힘 (2026-11-30 확인)
+  workflow_dispatch: {}      # Actions 탭에서 수동 실행만
 
 permissions:
   contents: write

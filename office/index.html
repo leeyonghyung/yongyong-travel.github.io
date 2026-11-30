@@ -502,7 +502,7 @@
     <div class="card">
       <span class="badge">Meeting Room</span>
       <h2 class="headline">지시만 적으면, 찹쌀이 부서를 정해요</h2>
-      <p class="desc">안건 제목과 지시 내용만 적어 주세요. 찹쌀 본부장이 키워드를 읽고 담당 부서·팀을 자동으로 정해 배정합니다.</p>
+      <p class="desc">안건 제목과 지시 내용만 적어 주세요. 찹쌀 본부장이 담당 부서·팀을 자동으로 정하고, 휴대폰 공유창이 열리면 <b>피클</b>을 누르면 바로 전달돼요.</p>
     </div>
 
     <form id="orderForm" autocomplete="off">
@@ -512,7 +512,7 @@
         <div class="assign-live idle" id="assignLive" aria-live="polite">
           <span class="adot"></span><span id="assignLiveTxt">제목이나 내용을 적으면 배정 부서를 미리 보여드려요</span>
         </div>
-        <button class="cta" type="submit">찹쌀 본부장에게 지시 (등록 · 복사)</button>
+        <button class="cta" type="submit">찹쌀 본부장에게 지시 (등록 · 피클로 보내기)</button>
       </div>
     </form>
 
@@ -741,8 +741,8 @@
 
     <div class="card">
       <span class="badge">GitHub Build-up</span>
-      <h2 class="headline">시세는 GitHub이 매일 자동으로 긁어와요</h2>
-      <p class="desc">엔카 매물 검색 JSON(엔카 사이트가 쓰는 공개 검색 API)을 GitHub Actions가 매일 아침 조회해 <b>car-market.json</b>으로 저장해요. 파일이 생기면 브랜드 카드에 '엔카 매물 중위가'가 자동으로 붙어요.</p>
+      <h2 class="headline">중고 시세 자동 수집은 잠시 멈췄어요</h2>
+      <p class="desc">GitHub 서버(해외)에서는 엔카 조회가 막혀 매일 자동 수집이 동작하지 않아요. 지금은 브랜드 카드의 <b>업데이트 지시</b>로 피클에게 시세 확인을 맡기고, 현장에서 본 숫자는 <b>현장 시세 메모</b>에 남겨 주세요. 수집 스크립트는 저장소에 남겨 두어 나중에 다시 켤 수 있어요.</p>
       <ol class="pipe">
         <li><b>스캐너</b> — <code>office/scripts/encar_scan.py</code>가 담당 모델별 매물을 모아 연식·주행거리 조건으로 중위가를 계산</li>
         <li><b>자동 실행</b> — <code>.github/workflows/car-market.yml</code>이 매일 07:10(KST) 실행 후 결과를 커밋</li>
@@ -1242,6 +1242,24 @@
     if(ok) done();
     else showToast("복사가 막혔어요. 지시문을 길게 눌러 복사해 주세요");
   }
+  /* 피클로 바로 보내기: 휴대폰 공유창(피클 앱 선택) → 안 되면 복사 */
+  function sendToPickle(text, prefix){
+    var head = prefix ? prefix + " · " : "";
+    if(navigator.share){
+      navigator.share({title:"용브로 오피스 지시", text:text}).then(function(){
+        showToast(head + "피클로 보냈어요");
+      }).catch(function(err){
+        if(err && err.name === "AbortError"){
+          copyText(text, function(){ showToast(head + "공유를 닫아서 복사만 해뒀어요"); });
+        } else {
+          copyText(text, function(){ showToast(head + "복사됐어요! 피클 채팅에 붙여넣어 주세요"); });
+        }
+      });
+      return;
+    }
+    copyText(text, function(){ showToast(head + "복사됐어요! 피클 채팅에 붙여넣어 주세요"); });
+  }
+
   function copyText(text, done){
     if(navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext){
       navigator.clipboard.writeText(text).then(done, function(){ legacyCopy(text, done); });
@@ -1292,7 +1310,7 @@
         '</div>' +
         (o.body ? '<p class="body">' + escapeHtml(o.body) + '</p>' : '') +
         '<div class="acts">' +
-          '<button type="button" class="primary" data-act="copy">지시 복사</button>' +
+          '<button type="button" class="primary" data-act="copy">피클로 보내기</button>' +
           '<button type="button" data-act="state">' + (done ? "대기로" : "완료") + '</button>' +
           '<button type="button" data-act="del">삭제</button>' +
         '</div></div>';
@@ -1309,7 +1327,7 @@
     if(i < 0) return;
     var act = btn.getAttribute("data-act");
     if(act === "copy"){
-      copyText(orderText(orders[i]), function(){ showToast("복사됐어요! 피클 채팅에 붙여넣어 주세요"); });
+      sendToPickle(orderText(orders[i]));
       return;
     }
     if(act === "state") orders[i].state = orders[i].state === "done" ? "open" : "done";
@@ -1332,7 +1350,7 @@
     titleEl.value = "";
     bodyEl.value = "";
     updateLive();
-    copyText(orderText(o), function(){ showToast("복사됐어요! 피클 채팅에 붙여넣어 주세요"); });
+    sendToPickle(orderText(o));
   });
 
 
@@ -1661,7 +1679,7 @@
     orders.unshift(o);
     saveOrders();
     renderOrders();
-    copyText(orderText(o), function(){ showToast("회의실에 등록하고 복사했어요! 피클에 붙여넣어 주세요"); });
+    sendToPickle(orderText(o), "회의실에 등록했어요");
   });
 
   /* GitHub Actions가 만든 car-market.json이 있으면 반영 */
@@ -1679,7 +1697,7 @@
       renderImportDetail();
     }).catch(function(){
       impLiveEl.classList.add("on");
-      impLiveEl.textContent = "아직 자동 스캔 파일(car-market.json)이 없어요. 워크플로를 한 번 실행하면 연결돼요.";
+      impLiveEl.textContent = "자동 수집 꺼짐 · 시세는 담당자 업데이트 지시로 갱신해요";
     });
   }
 
