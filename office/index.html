@@ -478,7 +478,7 @@
     <div class="card" id="desk">
       <span class="badge">Daily Desk · 1일 1포스팅</span>
       <h2 class="headline" id="deskHead">오늘의 발행 데스크</h2>
-      <p class="desc">매일 아침 6시 전에 검색 수요가 높은 주제 3개와 밤사이 미국증시 정리가 올라와요. 주제를 고르면 피클이 네이버 글·클립 대본을, 경제 파트는 티스토리 글을 임시저장해요. 발행은 대표님이 검수 후 직접.</p>
+      <p class="desc">매일 아침 6시 전에 검색 수요가 높은 주제 3개와 자영업·소상공인 지원 이슈가 올라와요. 주제를 고르면 피클이 네이버 글·클립 대본을, 경제 파트는 티스토리 글을 임시저장해요. 발행은 대표님이 검수 후 직접.</p>
       <div class="desk-ch" id="deskCh"></div>
       <div id="deskBody"></div>
     </div>
@@ -503,7 +503,7 @@
           <div class="org-dept">
             <div class="dh"><i style="background:#E4579A"></i>마케팅부<span>4개 팀</span></div>
             <div class="tm"><b>블로그팀</b><small>네이버 '용브로' 125개 · 이웃 160 · 1일 1포스팅</small></div>
-            <div class="tm"><b>티스토리·경제팀</b><small>yongbro.tistory · 미국증시 데일리 · 애드센스</small></div>
+            <div class="tm"><b>티스토리·경제팀</b><small>yongbro.tistory · 자영업·소상공인 지원 · 애드센스</small></div>
             <div class="tm"><b>클립팀</b><small>'용브로' 클립 8편 · 팔로워 88</small></div>
             <div class="tm"><b>체험단·리뷰팀</b><small>레뷰 14 · 카카오 6 · 무신사 · 쿠팡 90건/495,502등</small></div>
           </div>
@@ -685,8 +685,8 @@
           <div class="who"><b>티스토리·경제팀</b><small>마케팅부 · yongbro.tistory.com</small></div>
           <span class="tag">가동 중</span>
         </div>
-        <p class="w-task">매일 아침 <b>밤사이 미국증시 마감</b>을 정리해 티스토리에 <b>1일 1포스팅</b> 임시저장. 애드센스 승인·수익화를 위한 꾸준한 정보성 글이 목표예요.</p>
-        <div class="w-foot"><span class="mini g">매일 06시 전 초안</span><span class="mini">투자 권유 문구 금지</span><span class="mini b">애드센스</span></div>
+        <p class="w-task">매일 아침 <b>자영업·소상공인 지원 이슈</b>(정책자금·폐업지원·재창업·지원금·폐업 통계)를 골라 티스토리에 <b>1일 1포스팅</b> 임시저장. 애드센스 승인·수익화를 위한 꾸준한 정보성 글이 목표예요.</p>
+        <div class="w-foot"><span class="mini g">매일 06시 전 초안</span><span class="mini">대출 권유 문구 금지</span><span class="mini b">애드센스</span></div>
       </div>
 
       <div class="worker">
@@ -1101,7 +1101,7 @@
      kw:["블로그","포스팅","임시저장","발행","키워드","상위노출","검색량","애드포스트",
          "이웃","댓글","서로이웃","카테고리","원고","스마트에디터","글감","맞춤법","노출","글쓰기","네이버"]},
     {dept:"마케팅부", team:"티스토리·경제팀", cls:"mk", ci:true,
-     kw:["티스토리","애드센스","미국증시","미국 증시","미국장","나스닥","s&p","다우","증시","주식","환율","금리","연준","fomc","경제"]},
+     kw:["티스토리","애드센스","소상공인","자영업","폐업","정책자금","지원금","희망리턴","재창업","미국증시","미국 증시","미국장","나스닥","s&p","다우","증시","주식","환율","금리","연준","fomc","경제"]},
     {dept:"마케팅부", team:"클립팀", cls:"mk",
      kw:["클립","영상","숏폼","쇼츠","릴스","편집","자막","커버","하이퍼랩스","필름톤","팔로워",
          "브이로그","세로영상","유튜브","업로드"]},
@@ -1710,7 +1710,7 @@
   var DKEY = "yongbro-office.desk.v1";
   var CHANNELS = [
     {k:"naver", n:"네이버 블로그", s:"주제 1개"},
-    {k:"tistory", n:"티스토리", s:"미국증시"},
+    {k:"tistory", n:"티스토리", s:"소상공인 지원"},
     {k:"clip", n:"클립", s:"블로그 연계"}
   ];
   var desk = null;
@@ -1763,15 +1763,29 @@
     return addOrder((desk.date || todayKey()) + " 블로그 · " + t.title, body, "마케팅부", "mk", ["블로그팀", "클립팀"]);
   }
   function ecoOrder(e){
-    var ix = (e.indices || []).map(function(x){ return x.name + " " + x.close + " (" + x.chg + ")"; }).join(" / ");
-    var body = "티스토리 yongbro.tistory.com에 밤사이 미국증시 마감 정리 글을 쓰고 임시저장만 해줘. 발행은 내가 할게.\n" +
-      "   · 제목 제안: " + (e.title || "미국증시 마감 정리") + "\n" +
-      (ix ? "   · 지수: " + ix + "\n" : "") +
-      ((e.points || []).length ? "   · 핵심 이슈: " + e.points.join(" / ") + "\n" : "") +
-      "   · 구성: 3줄 요약 → 지수·섹터 → 주요 이슈 → 오늘 국내장 체크포인트 → 출처\n" +
-      "   · 숫자는 출처 사이트에서 다시 확인, 매수·매도 권유 문구는 쓰지 말 것\n" +
+    if(e.kind !== "smallbiz"){
+      var ix = (e.indices || []).map(function(x){ return x.name + " " + x.close + " (" + x.chg + ")"; }).join(" / ");
+      var b0 = "티스토리 yongbro.tistory.com에 밤사이 미국증시 마감 정리 글을 쓰고 임시저장만 해줘. 발행은 내가 할게.\n" +
+        "   · 제목 제안: " + (e.title || "미국증시 마감 정리") + "\n" +
+        (ix ? "   · 지수: " + ix + "\n" : "") +
+        ((e.points || []).length ? "   · 핵심 이슈: " + e.points.join(" / ") + "\n" : "") +
+        "   · 구성: 3줄 요약 → 지수·섹터 → 주요 이슈 → 오늘 국내장 체크포인트 → 출처\n" +
+        "   · 숫자는 출처 사이트에서 다시 확인, 매수·매도 권유 문구는 쓰지 말 것\n" +
+        "   · 끝나면 임시저장 완료 여부와 제목을 알려줘";
+      return addOrder((desk.date || todayKey()) + " 티스토리 · " + (e.title || "미국증시 마감"), b0, "마케팅부", "mk", ["티스토리·경제팀"]);
+    }
+    var facts = (e.indices || []).map(function(x){ return x.name + " " + x.close + (x.chg ? " (" + x.chg + ")" : ""); }).join(" / ");
+    var srcs = (desk.sources || []).slice(0, 6).map(function(s){ return s.t + " " + s.u; }).join(" / ");
+    var body = "티스토리 yongbro.tistory.com에 자영업·소상공인 지원 정보 글을 쓰고 임시저장만 해줘. 발행은 내가 할게.\n" +
+      "   · 제목 제안: " + (e.title || "소상공인 지원 정리") + "\n" +
+      (facts ? "   · 핵심 정보: " + facts + "\n" : "") +
+      ((e.points || []).length ? "   · 내용 포인트: " + e.points.join(" / ") + "\n" : "") +
+      (srcs ? "   · 참고 출처: " + srcs + "\n" : "") +
+      "   · 구성: 3줄 요약 → 누가 대상인지 → 지원 내용·금액·금리 → 신청 기간·방법(사이트 경로) → 주의할 점·FAQ → 공식 출처 링크\n" +
+      "   · 제목·본문에 연도와 기준일을 넣고, 금액·기간·조건은 중기부·소진공·지자체 공고 원문에서 다시 확인\n" +
+      "   · 정보 전달만, 특정 대출 상품 가입 권유·대출중개처럼 보이는 문구는 쓰지 말 것\n" +
       "   · 끝나면 임시저장 완료 여부와 제목을 알려줘";
-    return addOrder((desk.date || todayKey()) + " 티스토리 · " + (e.title || "미국증시 마감"), body, "마케팅부", "mk", ["티스토리·경제팀"]);
+    return addOrder((desk.date || todayKey()) + " 티스토리 · " + (e.title || "소상공인 지원"), body, "마케팅부", "mk", ["티스토리·경제팀"]);
   }
 
   function renderDesk(){
@@ -1790,7 +1804,9 @@
     }).join("");
     var e = desk.economy, eco = "";
     if(e){
-      eco = '<div class="eco"><h4>📈 경제 파트 · ' + escapeHtml(e.session || "미국증시") + '</h4>' +
+      var sb = e.kind === "smallbiz";
+      eco = '<div class="eco"><h4>' + (sb ? '🏪 자영업·소상공인 · ' : '📈 경제 파트 · ') + escapeHtml(e.session || (sb ? "지원 이슈" : "미국증시")) + '</h4>' +
+        (sb && e.title ? '<p style="margin:6px 0 0;font-size:12.5px;font-weight:800">' + escapeHtml(e.title) + '</p>' : '') +
         ((e.indices || []).length ? '<div class="ix">' + e.indices.map(function(x){
           var dn = String(x.chg || "").indexOf("-") === 0 || String(x.chg || "").indexOf("−") === 0;
           return '<div><small>' + escapeHtml(x.name) + '</small><b>' + escapeHtml(x.close) + '</b><small class="' + (dn ? "dn" : "up") + '">' + escapeHtml(x.chg) + '</small></div>';
