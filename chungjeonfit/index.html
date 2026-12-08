@@ -1,0 +1,2044 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>충전핏 — 아파트 충전기 설치·접수</title>
+<style>
+  :root{
+    --bg:#EDF1EF;
+    --panel:#FFFFFF;
+    --panel2:#F5F9F7;
+    --ink:#0A1B26;
+    --ink2:#546974;
+    --ink3:#8CA0A8;
+    --line:#D5DEDA;
+    --line2:#E7EDEA;
+    --navy:#071C29;
+    --navy2:#0C2E42;
+    --grn:#00A26B;
+    --grnInk:#00734C;
+    --grnSoft:#E2F5EC;
+    --amb:#A96608;
+    --ambSoft:#FBF1DC;
+    --err:#C0392B;
+    --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+    --cond:"Barlow Condensed","JetBrains Mono",sans-serif;
+    --sans:Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo",sans-serif;
+    --r:12px;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --bg:#06131B;
+      --panel:#0C1E29;
+      --panel2:#102735;
+      --ink:#E6F0EC;
+      --ink2:#93A8B0;
+      --ink3:#6E848D;
+      --line:#1E3644;
+      --line2:#182B37;
+      --navy:#04141D;
+      --navy2:#0A2A3C;
+      --grn:#2EE0A0;
+      --grnInk:#5AEBB8;
+      --grnSoft:rgba(46,224,160,.13);
+      --amb:#E8B562;
+      --ambSoft:rgba(232,181,98,.14);
+      --err:#FF7B6B;
+    }
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:var(--sans);font-size:15px;line-height:1.5;
+  }
+  h1,h2,h3,p,dl,dd,dt{margin:0}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+  input,textarea{font:inherit;color:inherit}
+  [hidden]{display:none !important}
+  ul{margin:0;padding:0;list-style:none}
+  .mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+  .wrap{max-width:600px;margin:0 auto;padding:0 16px}
+
+  /* ── header ─────────────────────────────── */
+  .hdr{position:relative;overflow:hidden;background:linear-gradient(158deg,#0A2B3E 0%,#071C29 62%,#061720 100%);color:#E8F3EF;padding:14px 0 18px}
+  .hdr::before{content:"";position:absolute;inset:0;pointer-events:none;
+    background-image:linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px);
+    background-size:22px 22px;opacity:.75;
+    -webkit-mask-image:linear-gradient(#000 30%,transparent);mask-image:linear-gradient(#000 30%,transparent)}
+  .hdr::after{content:"";position:absolute;right:-52px;top:-64px;width:200px;height:200px;border-radius:50%;
+    background:radial-gradient(circle,rgba(0,226,154,.24),transparent 68%);pointer-events:none}
+  .hdr-in{position:relative}
+  .hdr-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .kicker{font-family:var(--cond);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:rgba(232,243,239,.52);font-weight:600}
+  .proto{font-size:9.5px;font-weight:800;letter-spacing:.01em;color:#04241A;background:#2EE0A0;border-radius:999px;padding:4px 9px;white-space:nowrap}
+  .brand{display:flex;align-items:center;gap:11px;margin-top:13px}
+  .mark{width:42px;height:42px;flex:0 0 42px;border-radius:11px;display:grid;place-items:center;
+    background:linear-gradient(150deg,#2EE0A0,#00A26B);color:#04241A;box-shadow:0 8px 20px -10px rgba(46,224,160,.9)}
+  .brand h1{font-size:27px;font-weight:800;letter-spacing:-.035em;line-height:1.05}
+  .brand-sub{margin-top:3px;font-size:11.5px;color:rgba(232,243,239,.62);letter-spacing:-.01em}
+  .hdr-line{margin-top:14px;display:flex;align-items:center;gap:0;font-size:9.5px;color:rgba(232,243,239,.5);white-space:nowrap}
+  .hdr-line span{display:flex;align-items:center;gap:4px;min-width:0}
+  .hdr-line b{font-family:var(--mono);font-size:8.5px;color:#2EE0A0;font-weight:700}
+  .hdr-line i{flex:1;min-width:6px;height:1px;background:rgba(232,243,239,.16);margin:0 6px;font-style:normal}
+
+  /* ── layout ─────────────────────────────── */
+  main{padding:16px 0 calc(100px + env(safe-area-inset-bottom))}
+  .pane{display:none}
+  .pane.on{display:block;animation:fade .22s ease both}
+  @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+  .sechead{display:flex;align-items:baseline;gap:8px;margin:2px 0 10px}
+  .sechead .no{font-family:var(--mono);font-size:10px;font-weight:700;color:var(--grnInk);letter-spacing:.06em}
+  .sechead h2{font-size:16px;font-weight:800;letter-spacing:-.03em}
+  .sechead p{margin-left:auto;font-size:10.5px;color:var(--ink3);text-align:right;line-height:1.35}
+
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin-bottom:10px}
+  .flabel{font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--ink2);text-transform:uppercase;font-family:var(--cond);margin-bottom:9px;display:flex;align-items:center;gap:6px}
+  .flabel .k{font-family:var(--mono);font-size:9px;letter-spacing:0;color:var(--ink3);font-weight:500}
+  .hint{margin-top:9px;font-size:11px;line-height:1.45;color:var(--ink3)}
+  .hint b{color:var(--ink2);font-weight:700}
+
+  /* ── building type options ─────────────── */
+  .opts{display:flex;flex-direction:column;gap:6px}
+  .opt{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:10px 11px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);transition:border-color .15s,background .15s}
+  .opt .oi{width:20px;flex:0 0 20px;height:20px;border-radius:5px;border:1px solid var(--line);display:grid;place-items:center;font-family:var(--mono);font-size:9.5px;color:var(--ink3);background:var(--panel)}
+  .opt .ot{flex:1;min-width:0}
+  .opt .ot b{display:block;font-size:13.5px;font-weight:700;letter-spacing:-.02em}
+  .opt .ot em{font-style:normal;font-size:10.5px;color:var(--ink3)}
+  .opt .op{font-family:var(--mono);font-size:15px;font-weight:700;color:var(--ink2)}
+  .opt.on{border-color:var(--grn);background:var(--grnSoft);box-shadow:inset 0 0 0 1px var(--grn)}
+  .opt.on .oi{background:var(--grn);border-color:var(--grn);color:#03231A}
+  .opt.on .op{color:var(--grnInk)}
+
+  /* ── parking slider ─────────────────────── */
+  .srow{display:flex;align-items:center;gap:12px}
+  input[type=range]{-webkit-appearance:none;appearance:none;flex:1;min-width:0;height:26px;background:none}
+  input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:var(--line)}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-9px;border-radius:50%;background:var(--panel);border:5px solid var(--grn);box-shadow:0 2px 6px rgba(0,0,0,.18)}
+  input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:var(--line)}
+  input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--grn);border:3px solid var(--panel)}
+  .numbox{display:flex;align-items:center;gap:4px;border:1px solid var(--line);border-radius:9px;padding:6px 9px;background:var(--panel2)}
+  .numbox input{width:58px;border:0;background:none;text-align:right;font-family:var(--mono);font-size:17px;font-weight:700;outline:none;padding:0}
+  .numbox span{font-size:11px;color:var(--ink3);font-weight:700}
+  .scale{display:flex;justify-content:space-between;margin-top:2px;padding-right:96px;font-family:var(--mono);font-size:9px;color:var(--ink3)}
+
+  /* ── steppers ───────────────────────────── */
+  .strow{display:flex;gap:8px}
+  .stepper{flex:1;border:1px solid var(--line);border-radius:10px;padding:9px 10px;background:var(--panel2)}
+  .stepper .st{font-size:11.5px;font-weight:700;color:var(--ink2);display:flex;align-items:center;gap:5px}
+  .stepper .st i{width:7px;height:7px;border-radius:2px;background:var(--grn);display:inline-block}
+  .stepper .st i.f{background:var(--amb)}
+  .stctl{display:flex;align-items:center;justify-content:space-between;margin-top:6px}
+  .stctl button{width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:var(--panel);font-size:16px;line-height:1;color:var(--ink2);display:grid;place-items:center}
+  .stctl button:active{background:var(--grnSoft);border-color:var(--grn);color:var(--grnInk)}
+  .stctl .v{font-family:var(--mono);font-size:20px;font-weight:700;letter-spacing:-.02em}
+  .stctl .v em{font-style:normal;font-size:11px;color:var(--ink3);font-weight:700;margin-left:1px}
+
+  /* ── result panel ───────────────────────── */
+  .result{position:relative;overflow:hidden;border-radius:14px;padding:15px 15px 13px;margin:2px 0 10px;
+    background:linear-gradient(160deg,#0C2E42,#071C29 70%);color:#E8F3EF;
+    box-shadow:0 14px 30px -24px rgba(7,28,41,.9)}
+  .result::before{content:"";position:absolute;inset:0;pointer-events:none;
+    background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);
+    background-size:18px 18px;-webkit-mask-image:linear-gradient(#000 20%,transparent 85%);mask-image:linear-gradient(#000 20%,transparent 85%)}
+  .res-in{position:relative}
+  .res-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .res-k{font-family:var(--cond);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:rgba(232,243,239,.55)}
+  .chip{font-size:10px;font-weight:800;border-radius:999px;padding:3px 8px;white-space:nowrap;letter-spacing:-.01em}
+  .chip.ok{background:rgba(46,224,160,.16);color:#4BEAB3}
+  .chip.short{background:rgba(232,181,98,.16);color:#F0C27E}
+  .chip.none{background:rgba(232,243,239,.1);color:rgba(232,243,239,.75)}
+  .bigrow{display:flex;align-items:flex-end;gap:10px;margin-top:6px}
+  .bigrow .big{font-family:var(--mono);font-size:46px;line-height:.94;font-weight:700;letter-spacing:-.05em;color:#2EE0A0}
+  .bigrow .big.zero{color:#8FE9C6}
+  .bigrow .cap{font-size:11.5px;line-height:1.34;color:rgba(232,243,239,.62);padding-bottom:3px}
+  .bigrow .cap b{font-size:23px;font-weight:800;color:#E8F3EF;letter-spacing:-.03em;margin-right:1px}
+  .stats{display:flex;margin-top:13px;border-top:1px solid rgba(255,255,255,.12);padding-top:10px}
+  .stat{flex:1;min-width:0}
+  .stat+.stat{border-left:1px solid rgba(255,255,255,.1);padding-left:10px;margin-left:10px}
+  .stat .sl{font-size:9.5px;color:rgba(232,243,239,.5);letter-spacing:.02em}
+  .stat .sv{font-family:var(--mono);font-size:15px;font-weight:700;margin-top:1px}
+  .stat .sv em{font-style:normal;font-size:10px;color:rgba(232,243,239,.55);font-weight:600;margin-left:1px}
+  .formula{font-family:var(--mono);font-size:10px;color:rgba(232,243,239,.55);margin-top:9px;letter-spacing:-.02em}
+  .units{display:grid;grid-template-columns:repeat(auto-fit,minmax(11px,1fr));gap:3px;margin-top:10px}
+  .unit{height:20px;border-radius:2.5px;border:1px dashed rgba(255,255,255,.3)}
+  .unit.on{background:#2EE0A0;border:1px solid #2EE0A0}
+  .unit.need{border-color:rgba(240,194,126,.6);background:rgba(240,194,126,.09)}
+  .unote{display:flex;justify-content:space-between;margin-top:5px;font-family:var(--mono);font-size:9px;color:rgba(232,243,239,.42)}
+  .sld{width:100%;height:52px;margin-top:10px;color:rgba(232,243,239,.5);display:block}
+  .sld text{font-family:var(--mono);font-size:7.6px;fill:currentColor}
+  .sld .lit{stroke:#2EE0A0;fill:#2EE0A0}
+  .sld .lit-t{fill:#2EE0A0}
+  .res-warn{margin-top:9px;display:flex;gap:6px;font-size:10.5px;line-height:1.4;color:#F0C27E;background:rgba(232,181,98,.1);border:1px solid rgba(232,181,98,.24);border-radius:8px;padding:7px 9px}
+
+  /* ── checklist ──────────────────────────── */
+  .chk{display:flex;align-items:flex-start;gap:10px;width:100%;text-align:left;padding:9px 0;border-top:1px solid var(--line2)}
+  .chk:first-of-type{border-top:0;padding-top:2px}
+  .box{width:20px;height:20px;flex:0 0 20px;margin-top:1px;border-radius:6px;border:1.5px solid var(--line);background:var(--panel2);display:grid;place-items:center;color:transparent}
+  .chk.on .box{background:var(--grn);border-color:var(--grn);color:#03231A}
+  .chk .ct{flex:1;min-width:0}
+  .chk .ct b{display:block;font-size:13px;font-weight:700;letter-spacing:-.02em}
+  .chk .ct em{display:block;font-style:normal;font-size:10.5px;color:var(--ink3);margin-top:1px}
+
+  /* ── buttons ────────────────────────────── */
+  .cta{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:15px 16px;border-radius:12px;
+    background:linear-gradient(150deg,#00B478,#008F5F);color:#fff;font-size:15px;font-weight:800;letter-spacing:-.02em;
+    box-shadow:0 12px 26px -16px rgba(0,162,107,.85)}
+  .cta:active{transform:translateY(1px)}
+  .cta .arw{font-size:16px;opacity:.9}
+  .cta.ghost{background:var(--panel);color:var(--grnInk);border:1.5px solid var(--grn);box-shadow:none}
+  .cta.sm{padding:12px 14px;font-size:13.5px}
+
+  /* ── compare cards ──────────────────────── */
+  .ccard{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px;position:relative;overflow:hidden}
+  .ccard.feature{border-color:var(--grn);box-shadow:inset 0 0 0 1px var(--grn)}
+  .ccard.feature::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--grn)}
+  .chead{display:flex;align-items:flex-start;gap:9px}
+  .tag{font-family:var(--mono);font-size:10px;font-weight:700;color:var(--ink3);border:1px solid var(--line);border-radius:5px;padding:2px 5px;line-height:1.35;flex:0 0 auto;margin-top:1px}
+  .ccard.feature .tag{color:var(--grnInk);border-color:var(--grn);background:var(--grnSoft)}
+  .chead .cn{flex:1;min-width:0}
+  .chead .cn b{display:block;font-size:14.5px;font-weight:800;letter-spacing:-.03em;line-height:1.3}
+  .chead .cn em{display:block;font-style:normal;font-size:10.5px;color:var(--ink3);margin-top:2px}
+  .sample{font-size:8.5px;font-weight:700;color:var(--amb);background:var(--ambSoft);border-radius:4px;padding:2px 5px;white-space:nowrap;flex:0 0 auto;margin-top:1px}
+  .cstats{display:flex;gap:0;margin:11px 0 9px;border:1px solid var(--line2);border-radius:9px;overflow:hidden;background:var(--panel2)}
+  .cstat{flex:1;min-width:0;padding:7px 8px}
+  .cstat+.cstat{border-left:1px solid var(--line2)}
+  .cstat .l{font-size:9px;color:var(--ink3);letter-spacing:.02em}
+  .cstat .v{font-family:var(--mono);font-size:12.5px;font-weight:700;margin-top:1px;letter-spacing:-.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .cstat .v.sm{font-family:var(--sans);font-size:11.5px}
+  .cbul{display:flex;flex-direction:column;gap:4px;margin-bottom:11px}
+  .cbul li{display:flex;gap:6px;font-size:11.5px;line-height:1.45;color:var(--ink2)}
+  .cbul li::before{content:"—";color:var(--grn);font-family:var(--mono);flex:0 0 auto;opacity:.7}
+
+  /* ── brand badges ───────────────────────── */
+  .blabel{display:flex;align-items:center;gap:5px;margin:0 0 6px;font-family:var(--cond);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--ink3)}
+  .blabel b{color:var(--ink2);letter-spacing:0;font-family:var(--sans);font-size:10px}
+  .blist{display:flex;flex-direction:column;gap:3px;margin:0 0 11px;border-top:1px dashed var(--line2);padding-top:8px}
+  .blist li{display:flex;align-items:center;gap:6px;min-width:0;font-size:11px;line-height:1.35}
+  .bdot{width:9px;height:9px;flex:0 0 9px;border-radius:3px;background:var(--bc,var(--ink3));display:inline-block;box-shadow:inset 0 0 0 1px rgba(0,0,0,.1)}
+  .blist b{font-size:11.5px;font-weight:800;letter-spacing:-.02em;flex:0 0 auto}
+  .blist em{font-style:normal;font-size:10px;color:var(--ink3);margin-left:auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right}
+  .bdot.any{background:conic-gradient(#1F5FBF,#009F3D,#E8452C,#E5007E,#00A0C6,#1F5FBF)}
+  .brandnote{margin-top:10px;padding:9px 11px;border:1px dashed var(--line);border-radius:9px;background:var(--panel2);font-size:10.5px;line-height:1.5;color:var(--ink3)}
+  .brandnote b{color:var(--ink2);font-weight:700}
+
+  .ctable{width:100%;border-collapse:collapse;font-size:10.5px;line-height:1.4}
+  .ctable th,.ctable td{padding:7px 5px;border-bottom:1px solid var(--line2);text-align:center;vertical-align:top}
+  .ctable thead th{font-size:9.5px;font-weight:700;color:var(--ink30,var(--ink3));letter-spacing:-.02em;border-bottom:1px solid var(--line)}
+  .ctable tbody th{text-align:left;font-weight:700;color:var(--ink2);width:23%;font-size:10px}
+  .ctable td b{font-family:var(--mono);font-weight:700;letter-spacing:-.04em;font-size:11px}
+  .ctable col.hl{background:var(--grnSoft)}
+  .ctable .em{color:var(--grnInk);font-weight:700}
+
+  .sampnote{display:flex;gap:6px;font-size:10.5px;line-height:1.45;color:var(--ink3);background:var(--panel2);border:1px dashed var(--line);border-radius:9px;padding:8px 10px;margin-bottom:10px}
+
+  /* ── form ───────────────────────────────── */
+  .frow{margin-bottom:11px}
+  .frow:last-child{margin-bottom:0}
+  .fl{display:block;font-size:11.5px;font-weight:700;color:var(--ink2);margin-bottom:5px;letter-spacing:-.01em}
+  .fl em{font-style:normal;color:var(--err);margin-left:2px}
+  .fl span{font-weight:600;color:var(--ink3);font-size:10px;margin-left:4px}
+  .in{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:9px;background:var(--panel2);font-size:14px;outline:none;transition:border-color .15s,background .15s}
+  .in::placeholder{color:var(--ink3)}
+  .in:focus{border-color:var(--grn);background:var(--panel);box-shadow:0 0 0 3px var(--grnSoft)}
+  .in.bad{border-color:var(--err);background:var(--panel)}
+  textarea.in{resize:vertical;min-height:64px;line-height:1.5}
+  .two{display:flex;gap:7px}
+  .two>*{flex:1;min-width:0}
+  .ebad{font-size:10.5px;color:var(--err);margin-top:4px;font-weight:700;display:none}
+  .ebad.on{display:block}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .fchip{padding:8px 11px;border:1px solid var(--line);border-radius:8px;background:var(--panel2);font-size:12px;font-weight:700;color:var(--ink2);letter-spacing:-.02em}
+  .fchip.withdot{display:inline-flex;align-items:center;gap:6px;padding:8px 10px}
+  .fchip.on{border-color:var(--grn);background:var(--grnSoft);color:var(--grnInk);box-shadow:inset 0 0 0 1px var(--grn)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .grid2 .fchip{text-align:center;padding:10px 6px}
+
+  .linkcard{border:1px solid var(--grn);background:var(--grnSoft);border-radius:11px;padding:11px;margin-bottom:10px}
+  .lk-top{display:flex;align-items:center;gap:6px}
+  .lk-tag{font-family:var(--cond);font-size:10px;font-weight:700;letter-spacing:.14em;color:var(--grnInk);text-transform:uppercase}
+  .lk-x{margin-left:auto;width:22px;height:22px;border-radius:6px;display:grid;place-items:center;color:var(--ink2);font-size:12px;background:var(--panel)}
+  .lk-rows{margin-top:7px;display:flex;flex-direction:column;gap:3px}
+  .lk-row{display:flex;gap:8px;font-size:11.5px;line-height:1.4}
+  .lk-row span{color:var(--ink2);flex:0 0 62px}
+  .lk-row b{font-weight:700;letter-spacing:-.02em}
+  .lk-row b.m{font-family:var(--mono);letter-spacing:-.03em}
+
+  /* ── receipt ────────────────────────────── */
+  .receipt{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:13px;margin-bottom:12px;overflow:hidden;animation:pop .3s cubic-bezier(.2,1.3,.5,1) both}
+  @keyframes pop{from{opacity:0;transform:translateY(-6px) scale(.985)}to{opacity:1;transform:none}}
+  .perf{height:8px;background:repeating-linear-gradient(90deg,var(--line) 0 5px,transparent 5px 11px);
+    -webkit-mask-image:repeating-linear-gradient(90deg,#000 0 5px,transparent 5px 11px);mask-image:repeating-linear-gradient(90deg,#000 0 5px,transparent 5px 11px);opacity:.9}
+  .rc-in{padding:12px 14px 14px}
+  .rc-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .rc-k{font-family:var(--cond);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink3);font-weight:700}
+  .rc-no{font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
+  .rc-title{font-size:17px;font-weight:800;letter-spacing:-.035em;margin-top:3px}
+  .stamp{flex:0 0 auto;transform:rotate(-7deg);border:2px solid var(--grn);border-radius:8px;padding:3px 8px;
+    font-size:11px;font-weight:800;letter-spacing:.12em;color:var(--grnInk);opacity:.92;background:var(--panel);align-self:flex-end}
+  .steps{display:flex;margin:13px 0 4px}
+  .step{flex:1;text-align:center;position:relative;padding-top:17px}
+  .step::before{content:"";position:absolute;top:5px;left:0;right:0;height:2px;background:var(--line)}
+  .step:first-child::before{left:50%}
+  .step:last-child::before{right:50%}
+  .step.done::before,.step.now::before{background:var(--grn)}
+  .step i{position:absolute;top:0;left:50%;transform:translateX(-50%);width:12px;height:12px;border-radius:50%;background:var(--panel);border:2px solid var(--line);z-index:1}
+  .step.now i{border-color:var(--grn);background:var(--grn);box-shadow:0 0 0 3px var(--grnSoft)}
+  .step.done i{border-color:var(--grn);background:var(--panel)}
+  .step.done i::after{content:"";position:absolute;inset:2px;border-radius:50%;background:var(--grn)}
+  .step b{font-size:9.5px;font-weight:700;color:var(--ink3);letter-spacing:-.02em;line-height:1.3;display:block}
+  .step.now b,.step.done b{color:var(--ink)}
+  .rc-rows{margin-top:11px;border-top:1px dashed var(--line);padding-top:9px}
+  .rc-r{display:flex;gap:8px;font-size:12px;line-height:1.6}
+  .rc-r span{flex:0 0 68px;color:var(--ink3);font-size:11px}
+  .rc-r b{font-weight:700;letter-spacing:-.02em;min-width:0}
+  .rc-bot{display:flex;align-items:flex-end;gap:10px;margin-top:10px;border-top:1px solid var(--line2);padding-top:9px}
+  .rc-foot{flex:1;min-width:0;font-size:10.5px;line-height:1.45;color:var(--ink3)}
+
+  /* ── list ───────────────────────────────── */
+  .lhead{display:flex;align-items:center;gap:7px;margin:16px 0 8px}
+  .lhead h3{font-size:13px;font-weight:800;letter-spacing:-.03em}
+  .lhead .cnt{font-family:var(--mono);font-size:10px;font-weight:700;color:var(--grnInk);background:var(--grnSoft);border-radius:999px;padding:1.5px 7px}
+  .rec{background:var(--panel);border:1px solid var(--line);border-radius:11px;margin-bottom:7px;overflow:hidden}
+  .rec-h{display:block;width:100%;text-align:left;padding:11px 12px;padding-right:40px;position:relative}
+  .rec-l1{display:flex;align-items:center;gap:6px}
+  .rec-no{font-family:var(--mono);font-size:10px;font-weight:700;color:var(--ink3);letter-spacing:-.02em}
+  .badge{font-size:9px;font-weight:800;border-radius:999px;padding:1.5px 6px;background:var(--grnSoft);color:var(--grnInk);letter-spacing:-.01em}
+  .rec-l2{font-size:13.5px;font-weight:800;letter-spacing:-.03em;margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .rec-l2 em{font-style:normal;font-weight:700;color:var(--ink2);font-size:11.5px}
+  .rec-l3{font-size:10.5px;color:var(--ink3);margin-top:2px;font-family:var(--mono);letter-spacing:-.03em}
+  .rec-del{position:absolute;right:7px;top:8px;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;color:var(--ink3);font-size:12px}
+  .rec-del:active{background:var(--panel2)}
+  .rec-detail{border-top:1px solid var(--line2);padding:10px 12px;background:var(--panel2)}
+  .rec-detail .rc-r{font-size:11.5px}
+  .rec-detail .rc-r span{flex:0 0 62px}
+  .rec-confirm{display:flex;align-items:center;gap:8px;padding:11px 12px;background:var(--ambSoft)}
+  .rec-confirm p{flex:1;font-size:11.5px;color:var(--ink2);line-height:1.4}
+  .rec-confirm button{font-size:11px;font-weight:800;padding:6px 10px;border-radius:7px;border:1px solid var(--line);background:var(--panel);color:var(--ink2)}
+  .rec-confirm .yes{background:var(--err);border-color:var(--err);color:#fff}
+  .empty{border:1px dashed var(--line);border-radius:11px;padding:20px 14px;text-align:center;color:var(--ink3);font-size:11.5px;line-height:1.5}
+  .empty svg{display:block;margin:0 auto 7px;opacity:.4}
+
+  /* ── tabbar ─────────────────────────────── */
+  .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--panel);border-top:1px solid var(--line);
+    padding:5px 8px calc(5px + env(safe-area-inset-bottom));display:flex;gap:4px;
+    box-shadow:0 -10px 26px -20px rgba(7,28,41,.55)}
+  .tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 2px 5px;border-radius:10px;color:var(--ink3);min-width:0}
+  .tab .tno{font-family:var(--mono);font-size:8px;letter-spacing:.12em;font-weight:700;opacity:.7}
+  .tab .ticon{font-size:16px;line-height:1.15}
+  .tab .tlab{font-size:10px;font-weight:800;letter-spacing:-.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+  .tab.on{color:var(--grnInk);background:var(--grnSoft)}
+
+  /* ── toast ──────────────────────────────── */
+  .toast{position:fixed;left:50%;bottom:calc(78px + env(safe-area-inset-bottom));transform:translate(-50%,10px);
+    background:#0A2B3E;color:#E8F3EF;font-size:12px;font-weight:700;padding:9px 15px;border-radius:999px;
+    box-shadow:0 10px 24px -12px rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:40;white-space:nowrap;max-width:calc(100% - 32px)}
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+
+  /* ── 단지 DB ────────────────────────────── */
+  .search{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:10px;margin-bottom:9px}
+  .sin{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:9px;background:var(--panel2);padding:0 9px}
+  .sin>svg{flex:0 0 15px;color:var(--ink3)}
+  .sin input{flex:1;min-width:0;border:0;background:none;outline:none;padding:10px 0;font-size:14px}
+  .sin .clr{flex:0 0 20px;width:20px;height:20px;border-radius:50%;background:var(--line);display:grid;place-items:center;font-size:10px;color:var(--ink2)}
+  .fchips{display:flex;gap:5px;margin-top:8px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;min-width:0}
+  .fchips::-webkit-scrollbar{display:none}
+  .fchip.tiny{padding:5px 9px;font-size:11px;white-space:nowrap;flex:0 0 auto;border-radius:7px}
+  .sumbar{display:flex;gap:6px;margin-bottom:9px}
+  .sumbar>div{flex:1;min-width:0;border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:7px 9px}
+  .sumbar .l{font-size:9px;color:var(--ink3);letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sumbar .v{font-family:var(--mono);font-size:14.5px;font-weight:700;letter-spacing:-.03em;margin-top:1px}
+  .sumbar .v em{font-style:normal;font-size:9px;color:var(--ink3);margin-left:1px;font-weight:600}
+
+  .site{background:var(--panel);border:1px solid var(--line);border-radius:12px;margin-bottom:7px;overflow:hidden}
+  .site.open{border-color:var(--grn);box-shadow:inset 0 0 0 1px var(--grn)}
+  .site-h{display:block;width:100%;text-align:left;padding:10px 11px}
+  .s-l1{display:flex;align-items:center;gap:5px;min-width:0}
+  .skd{font-size:8.5px;font-weight:800;border-radius:4px;padding:1.5px 5px;background:var(--grnSoft);color:var(--grnInk);letter-spacing:-.01em;flex:0 0 auto}
+  .skd.off{background:var(--ambSoft);color:var(--amb)}
+  .skd.ind{background:rgba(31,95,191,.13);color:#2B6FD1}
+  @media (prefers-color-scheme:dark){ .skd.ind{background:rgba(94,152,255,.18);color:#8FB6FF} }
+  .s-dg{margin-left:auto;font-size:9.5px;color:var(--ink3);font-family:var(--mono);letter-spacing:-.03em;white-space:nowrap}
+  .s-nm{font-size:14px;font-weight:800;letter-spacing:-.035em;margin-top:3px;line-height:1.3}
+  .s-ad{font-size:10.5px;color:var(--ink3);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .s-mt{display:flex;gap:11px;margin-top:6px}
+  .s-mt>div{font-size:9.5px;color:var(--ink3);white-space:nowrap}
+  .s-mt b{font-family:var(--mono);font-size:12.5px;color:var(--ink);font-weight:700;margin-right:1px}
+  .sbar{height:5px;border-radius:3px;background:var(--line2);margin-top:7px;overflow:hidden}
+  .sbar>i{display:block;height:100%;background:linear-gradient(90deg,#00B478,#2EE0A0);transition:width .3s}
+  .sbar>i.na{width:100%;background:repeating-linear-gradient(90deg,var(--line) 0 4px,var(--line2) 4px 8px)}
+  .s-foot{display:flex;align-items:baseline;gap:6px;margin-top:5px}
+  .s-foot .po{font-size:10.5px;color:var(--ink3);letter-spacing:-.01em}
+  .s-foot .po b{font-family:var(--mono);font-size:15px;color:var(--grnInk);font-weight:700;margin-left:1px}
+  .s-foot .po b.mut{color:var(--ink2)}
+  .s-foot .tag2{margin-left:auto;font-size:9px;font-weight:700;border-radius:999px;padding:2px 6px;background:var(--panel2);border:1px solid var(--line2);color:var(--ink2);white-space:nowrap;font-family:var(--mono);letter-spacing:-.03em}
+  .s-foot .tag2.hot{border-color:rgba(232,181,98,.5);color:var(--amb);background:var(--ambSoft)}
+
+  .site-d{border-top:1px solid var(--line2);background:var(--panel2);padding:10px 11px 11px}
+  .dgrid{display:flex;border:1px solid var(--line2);border-radius:9px;overflow:hidden;background:var(--panel)}
+  .dg{flex:1;min-width:0;padding:6px 8px}
+  .dg+.dg{border-left:1px solid var(--line2)}
+  .dg .l{font-size:8.5px;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .dg .v{font-family:var(--mono);font-size:15px;font-weight:700;margin-top:1px;letter-spacing:-.04em}
+  .dg .v em{font-style:normal;font-size:9px;color:var(--ink3);margin-left:1px;font-weight:600}
+  .dg.hl{background:var(--grnSoft)}
+  .dg.hl .v{color:var(--grnInk)}
+  .dl{margin-top:8px;display:flex;flex-direction:column;gap:3px}
+  .dl .r{display:flex;gap:8px;font-size:11.5px;line-height:1.45}
+  .dl .r>span{flex:0 0 70px;color:var(--ink3);font-size:10px}
+  .dl .r>b{font-weight:700;min-width:0;letter-spacing:-.02em}
+  .dl .r>b.m{font-family:var(--mono);letter-spacing:-.03em}
+  .lockrow{margin-top:8px;border-radius:9px;padding:8px 10px;font-size:11px;line-height:1.45;display:flex;gap:7px;align-items:flex-start}
+  .lockrow .lk{font-family:var(--mono);font-weight:700;flex:0 0 auto;font-size:11px;letter-spacing:-.03em}
+  .lockrow.on{background:var(--ambSoft);color:var(--amb);border:1px solid rgba(169,102,8,.3)}
+  .lockrow.off{background:var(--grnSoft);color:var(--grnInk);border:1px solid rgba(0,162,107,.3)}
+  .lockrow.unk{background:var(--panel);color:var(--ink2);border:1px dashed var(--line)}
+  .srcnote{margin-top:8px;font-size:9px;line-height:1.45;color:var(--ink3);font-family:var(--mono);letter-spacing:-.03em}
+
+  /* ── 보조금 · 잠금 판정 ──────────────────── */
+  .gtrack{display:flex;gap:2px;height:13px;margin-top:9px;flex-wrap:nowrap}
+  .gcell{flex:1 1 0;min-width:0;border-radius:2px;background:var(--grn);opacity:.95}
+  .gcell.u{background:var(--ink3);opacity:.35}
+  .gcell.o{background:var(--line)}
+  .gnote{display:flex;justify-content:space-between;margin-top:5px;font-family:var(--mono);font-size:9px;color:var(--ink3)}
+  .gnote b{color:var(--ink2)}
+  .subrow{display:block;margin-top:9px;border-top:1px dashed var(--line);padding-top:8px;font-size:10.5px;line-height:1.55;color:var(--ink2)}
+  .subrow b{font-family:var(--mono);font-size:12px;color:var(--ink);letter-spacing:-.03em}
+  .verdict{margin-top:10px;border-radius:10px;padding:10px 11px;border:1px solid var(--line);background:var(--panel2)}
+  .verdict.lock{border-color:rgba(169,102,8,.42);background:var(--ambSoft)}
+  .verdict.free{border-color:rgba(0,162,107,.42);background:var(--grnSoft)}
+  .verdict .vt{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:800;letter-spacing:-.03em}
+  .verdict.lock .vt{color:var(--amb)}
+  .verdict.free .vt{color:var(--grnInk)}
+  .verdict .vm{font-family:var(--mono);font-size:11px;margin-top:3px;letter-spacing:-.03em;color:var(--ink2)}
+  .verdict p{font-size:10.5px;line-height:1.5;margin-top:6px;color:var(--ink2)}
+  .verdict p b{color:var(--ink)}
+  .verdict .cav{font-size:10px;color:var(--ink3);margin-top:5px;line-height:1.45}
+  .evrow{display:flex;gap:6px;margin-top:9px}
+  .evrow>div{flex:1;min-width:0}
+  .evrow .fl{margin-bottom:4px;font-size:10.5px}
+  .mininp{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel2);font-size:13px;font-family:var(--mono);outline:none}
+  .mininp:focus{border-color:var(--grn);background:var(--panel)}
+  .sitebar{display:flex;align-items:center;gap:6px;border:1px solid var(--grn);border-radius:10px;background:var(--grnSoft);padding:7px 10px;margin-bottom:9px}
+  .sitebar .sb-t{font-family:var(--cond);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--grnInk);font-weight:700;flex:0 0 auto}
+  .sitebar b{flex:1;min-width:0;font-size:12px;font-weight:800;letter-spacing:-.03em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .sitebar button{flex:0 0 20px;width:20px;height:20px;border-radius:6px;background:var(--panel);display:grid;place-items:center;font-size:10px;color:var(--ink2)}
+  .lockbtn{margin-top:6px;font-size:10.5px;font-weight:800;border:1px solid var(--line);border-radius:7px;padding:5px 9px;background:var(--panel);color:var(--ink2);letter-spacing:-.02em}
+
+  .brand-tx{min-width:0}
+
+  @media (min-width:700px){
+    .wrap{padding:0 22px}
+    .bigrow .big{font-size:54px}
+  }
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <div class="wrap hdr-in">
+    <div class="hdr-top">
+      <div class="kicker">EV Infra / Site Intake</div>
+      <div class="proto">프로토타입 · 샘플 데이터</div>
+    </div>
+    <div class="brand">
+      <div class="mark">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M13 2 5 13.4h5.3L9.6 22l8.4-11.9h-5.4L13 2Z" fill="currentColor"/>
+        </svg>
+      </div>
+      <div class="brand-tx">
+        <h1>충전핏</h1>
+        <p class="brand-sub" id="brandSub">용인시 단지 충전기 설치·접수</p>
+      </div>
+    </div>
+
+    <div class="hdr-line">
+      <span><b>01</b>단지 DB</span><i></i>
+      <span><b>02</b>보조금·의무</span><i></i>
+      <span><b>03</b>방식 비교</span><i></i>
+      <span><b>04</b>실사 접수</span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- ══════════ TAB 1 · 단지 DB ══════════ -->
+  <section class="pane on" data-pane="find">
+    <div class="wrap">
+      <div class="sechead">
+        <span class="no">01</span>
+        <h2>용인시 단지 검색</h2>
+        <p>K-apt 실측<br>23곳 수록</p>
+      </div>
+
+      <div class="search">
+        <div class="sin">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21" stroke-linecap="round"/></svg>
+          <input type="search" id="q" placeholder="단지명 · 동 · 도로명 검색" autocomplete="off" aria-label="단지 검색">
+          <button type="button" class="clr" id="qClear" aria-label="지우기" hidden>✕</button>
+        </div>
+        <div class="fchips" id="kdChips">
+          <button type="button" class="fchip tiny on" data-kd="전체">전체</button>
+          <button type="button" class="fchip tiny" data-kd="아파트">아파트</button>
+          <button type="button" class="fchip tiny" data-kd="오피스텔">오피스텔</button>
+          <button type="button" class="fchip tiny" data-kd="지산">지산</button>
+        </div>
+        <div class="fchips" id="dongChips"></div>
+      </div>
+
+      <div class="sumbar" id="sumBar"></div>
+      <ul id="siteList"></ul>
+      <p class="hint" style="margin-top:10px">세대수·주차면수·충전기 수는 <b>K-apt 공동주택관리정보시스템</b> 등록값(2026.10~12)입니다. 충전기 수는 보조사업 설치분과 자체 설치분이 섞여 있어 <b>보조금 잔량은 상한</b>으로 보세요. 운영사·보조금 수령일은 확인된 곳만 표기했습니다.</p>
+    </div>
+  </section>
+
+  <!-- ══════════ TAB 2 · 계산기 ══════════ -->
+  <section class="pane" data-pane="calc">
+    <div class="wrap">
+      <div class="sechead">
+        <span class="no">02</span>
+        <h2>보조금·의무 대수 계산</h2>
+        <p>친환경자동차법 + 환경부<br>완속 보조사업 2026</p>
+      </div>
+
+      <div class="sitebar" id="siteBar" hidden>
+        <span class="sb-t">단지 DB</span>
+        <b id="siteBarName"></b>
+        <button type="button" id="siteBarClear" aria-label="불러온 단지 해제">✕</button>
+      </div>
+
+      <div class="card">
+        <div class="flabel">건물 유형 <span class="k">STEP 1</span></div>
+        <div class="opts" id="btype">
+          <button type="button" class="opt on" data-b="old">
+            <span class="oi">A</span>
+            <span class="ot"><b>기축 아파트</b><em>기존 단지 · 500면 이상</em></span>
+            <span class="op">2%</span>
+          </button>
+          <button type="button" class="opt" data-b="new">
+            <span class="oi">B</span>
+            <span class="ot"><b>신축·증축</b><em>사용승인 예정 · 신규 단지</em></span>
+            <span class="op">5%</span>
+          </button>
+          <button type="button" class="opt" data-b="comm">
+            <span class="oi">C</span>
+            <span class="ot"><b>상업·업무시설</b><em>오피스 · 근린생활시설</em></span>
+            <span class="op">5%</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="flabel">총 주차면수 <span class="k">STEP 2</span></div>
+        <div class="srow">
+          <input type="range" id="slider" min="0" max="1500" step="10" value="500" aria-label="총 주차면수">
+          <div class="numbox">
+            <input type="number" id="parking" inputmode="numeric" min="0" max="9999" value="500" aria-label="총 주차면수 직접 입력">
+            <span>면</span>
+          </div>
+        </div>
+        <div class="scale"><span>0</span><span>500</span><span>1,000</span><span>1,500</span></div>
+      </div>
+
+      <div class="card">
+        <div class="flabel">지상·지하 구성 <span class="k">선택</span></div>
+        <div class="evrow">
+          <div><label class="fl" for="parkUp">지상</label><input class="mininp" id="parkUp" type="number" inputmode="numeric" min="0" placeholder="-" aria-label="지상 주차면수"></div>
+          <div><label class="fl" for="parkDn">지하</label><input class="mininp" id="parkDn" type="number" inputmode="numeric" min="0" placeholder="-" aria-label="지하 주차면수"></div>
+        </div>
+        <p class="hint">합계가 다르면 위 STEP 2의 총 주차면수를 기준으로 계산합니다. 지하 주차장은 수전·배관 위치 확인이 필요합니다.</p>
+      </div>
+
+      <div class="card">
+        <div class="flabel">현재 설치 대수 <span class="k">STEP 3</span></div>
+        <div class="strow">
+          <div class="stepper">
+            <div class="st"><i></i>완속</div>
+            <div class="stctl">
+              <button type="button" data-step="slow" data-d="-1" aria-label="완속 감소">−</button>
+              <span class="v" id="slowV">0<em>대</em></span>
+              <button type="button" data-step="slow" data-d="1" aria-label="완속 증가">+</button>
+            </div>
+          </div>
+          <div class="stepper">
+            <div class="st"><i class="f"></i>급속</div>
+            <div class="stctl">
+              <button type="button" data-step="fast" data-d="-1" aria-label="급속 감소">−</button>
+              <span class="v" id="fastV">0<em>대</em></span>
+              <button type="button" data-step="fast" data-d="1" aria-label="급속 증가">+</button>
+            </div>
+          </div>
+        </div>
+        <div class="stepper" style="margin-top:8px">
+          <div class="st"><i style="background:var(--ink3)"></i>3kW 과금형 콘센트</div>
+          <div class="stctl">
+            <button type="button" data-step="socket" data-d="-1" aria-label="콘센트 감소">−</button>
+            <span class="v" id="socketV">0<em>기</em></span>
+            <button type="button" data-step="socket" data-d="1" aria-label="콘센트 증가">+</button>
+          </div>
+        </div>
+        <p class="hint">급속 1기는 <b>완속 2기</b>로 환산해 의무 대수에 넣습니다. 보조사업 수량은 완속·급속 <b>1기 = 1기</b>, 3kW 콘센트는 <b>4기 = 1기</b>입니다.</p>
+      </div>
+
+      <div class="result">
+        <div class="res-in">
+          <div class="res-top">
+            <div class="res-k">Required — 추가로 필요한 충전기</div>
+            <span class="chip short" id="resChip">부족</span>
+          </div>
+          <div class="bigrow">
+            <div class="big" id="deficit">10</div>
+            <div class="cap"><b>대</b>를 더 설치해야<br>법정 기준을 채웁니다</div>
+          </div>
+          <div class="stats">
+            <div class="stat"><div class="sl">법정 의무</div><div class="sv" id="required">10<em>대</em></div></div>
+            <div class="stat"><div class="sl">현재 인정</div><div class="sv" id="recognized">0<em>대</em></div></div>
+            <div class="stat"><div class="sl">충족률</div><div class="sv" id="rate">0<em>%</em></div></div>
+          </div>
+          <div class="formula" id="formula">500면 × 2% = 10.0 → 10대 (올림)</div>
+          <div class="units" id="units"></div>
+          <div class="unote"><span id="unoteL">1칸 = 1대</span><span id="unoteR">■ 설치 · ▨ 부족</span></div>
+
+          <svg class="sld" viewBox="0 0 320 52" aria-hidden="true">
+            <circle cx="24" cy="16" r="3" fill="none" stroke="currentColor" stroke-width="1.2"/>
+            <line x1="27" y1="16" x2="104" y2="16" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3"/>
+            <rect x="104" y="10.5" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.2"/>
+            <line x1="115" y1="16" x2="188" y2="16" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3"/>
+            <rect x="188" y="9" width="14" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.2"/>
+            <line x1="202" y1="16" x2="272" y2="16" stroke="currentColor" stroke-width="1"/>
+            <path d="M269 8 l-4.5 8.5h3.6L266 24l5.5-9h-3.8L269 8Z" class="lit"/>
+            <text x="24" y="34" text-anchor="middle">수전</text>
+            <text x="109" y="34" text-anchor="middle">변압기</text>
+            <text x="195" y="34" text-anchor="middle">분전반</text>
+            <text x="272" y="34" text-anchor="middle" class="lit-t" id="sldN">충전기 0대</text>
+            <text x="24" y="46" text-anchor="middle" opacity=".7">한전 인입</text>
+            <text x="195" y="46" text-anchor="middle" opacity=".7">계량 · 차단</text>
+          </svg>
+
+          <div class="res-warn" id="warn" hidden>
+            <span>⚠</span><span>500면 미만은 의무 대상이 아닐 수 있습니다. 지자체 조례·건축물 용도로 최종 확인이 필요합니다.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="flabel">남은 보조금 수량 <span class="k">완속 보조사업 2026</span></div>
+        <div class="dgrid">
+          <div class="dg"><div class="l">보조금 한도</div><div class="v" id="sbLimit">0<em>대</em></div></div>
+          <div class="dg"><div class="l">기설치 환산</div><div class="v" id="sbInst">0<em>기</em></div></div>
+          <div class="dg hl"><div class="l">남은 수량</div><div class="v" id="sbRemain">0<em>대</em></div></div>
+        </div>
+        <div class="gtrack" id="gTrack"></div>
+        <div class="gnote"><span id="gL">■ 기설치</span><span id="gR">■ 남은 수량</span></div>
+        <div class="subrow" id="sbNote">보조금 단가를 계산합니다.</div>
+        <p class="hint"><b>한도</b> = 총 주차면수 × 5%(올림) · <b>기설치</b> = 완속·급속 각 1기, 3kW 콘센트 4기당 1기. 설치 후 5년이 지난 충전기는 기설치에서 빠져 한도가 회복됩니다.</p>
+      </div>
+
+      <div class="card">
+        <div class="flabel">5년 의무운영 잠금 <span class="k">교체·전환 판정</span></div>
+        <div class="evrow">
+          <div>
+            <label class="fl" for="cEvDate">보조금 수령일 <span>또는 설치 완료일</span></label>
+            <input class="mininp" id="cEvDate" type="date" aria-label="보조금 수령일">
+          </div>
+        </div>
+        <div style="margin-top:9px">
+          <span class="fl">기존 운영사 <span>모르면 미확인</span></span>
+          <div class="fchips" id="opChips"></div>
+        </div>
+        <div class="verdict" id="lockVerdict">
+          <div class="vt">날짜를 입력하면 판정합니다</div>
+          <p>보조금을 받은 충전기는 <b>5년 이상 운영</b> 의무가 있습니다. 준공일과 수령일은 다를 수 있으니 아는 날짜로 넣어 주세요.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="flabel">설치 여유 체크 <span class="k">현장 사전 확인</span></div>
+        <button type="button" class="chk" data-chk="sujeon">
+          <span class="box"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 6.2 4.6 9 10 3.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="ct"><b>수전설비 여유 있음</b><em>계약전력 대비 증설 여유 · 한전 추가 인입 불필요</em></span>
+        </button>
+        <button type="button" class="chk" data-chk="byunap">
+          <span class="box"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 6.2 4.6 9 10 3.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="ct"><b>변압기 지상·옥외</b><em>지하 변압기 아님 · 증설 공간 확보 가능</em></span>
+        </button>
+        <button type="button" class="chk" data-chk="old">
+          <span class="box"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 6.2 4.6 9 10 3.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="ct"><b>노후 충전기 교체 대상</b><em>스마트제어 미적용 · 과충전 차단 없는 기기</em></span>
+        </button>
+        <p class="hint">체크한 항목은 접수 메모에 <b>현장 확인 사항</b>으로 함께 전달됩니다.</p>
+      </div>
+
+      <button type="button" class="cta" id="toRecv">이 조건으로 바로 접수하기 <span class="arw">→</span></button>
+      <p class="hint" style="text-align:center;margin-top:9px">계산 결과는 참고용입니다 · 실제 의무 대수는 지자체 확인 필요</p>
+    </div>
+  </section>
+
+  <!-- ══════════ TAB 2 · 비교 ══════════ -->
+  <section class="pane" data-pane="cmp">
+    <div class="wrap">
+      <div class="sechead">
+        <span class="no">03</span>
+        <h2>설치·교체 방식 비교</h2>
+        <p>입대의 보고용<br>품의서 요약</p>
+      </div>
+
+      <div class="sampnote"><span>ⓘ</span><span>아래 금액·조건은 <b>샘플 데이터</b>입니다. 실제 조건은 업체 견적과 단지 상황(수전 용량·주차장 구조)에 따라 달라집니다.</span></div>
+
+      <div class="ccard feature">
+        <div class="chead">
+          <span class="tag">A</span>
+          <span class="cn"><b>무상 설치형</b><em>스마트제어 완속 · 초기비용 0원</em></span>
+          <span class="sample">샘플</span>
+        </div>
+        <div class="cstats">
+          <div class="cstat"><div class="l">초기 비용</div><div class="v">0원</div></div>
+          <div class="cstat"><div class="l">운영 방식</div><div class="v sm">시공·유지보수 대행</div></div>
+          <div class="cstat"><div class="l">약정</div><div class="v">5년</div></div>
+        </div>
+        <ul class="cbul">
+          <li>설치비·공사비 단지 부담 없이 시공, 유지보수까지 업체 대행</li>
+          <li>스마트제어(과충전 차단) 기본 적용 → 화재예방 기준 충족</li>
+          <li>충전요금은 kWh당 정산, 약정 기간 내 단지 배분율 협의</li>
+        </ul>
+        <div class="blabel">취급 제품군 · <b>주요 브랜드</b></div>
+        <ul class="blist">
+          <li style="--bc:#1F5FBF"><i class="bdot"></i><b>나이스차저</b><em>7kW 스마트제어 완속</em></li>
+          <li style="--bc:#E5007E"><i class="bdot"></i><b>볼트업</b><em>공동주택 완속 · 천장/벽면형</em></li>
+          <li style="--bc:#009F3D"><i class="bdot"></i><b>GS차지비</b><em>완속 운영 · 전국 로밍</em></li>
+        </ul>
+        <button type="button" class="cta sm" data-method="A">이 방식으로 접수하기</button>
+      </div>
+
+      <div class="ccard">
+        <div class="chead">
+          <span class="tag">B</span>
+          <span class="cn"><b>화재예방 교체형</b><em>노후 일반 충전기 → 스마트제어 교체</em></span>
+          <span class="sample">샘플</span>
+        </div>
+        <div class="cstats">
+          <div class="cstat"><div class="l">보조금</div><div class="v">최대 350만/대</div></div>
+          <div class="cstat"><div class="l">자부담</div><div class="v">30% 내외</div></div>
+          <div class="cstat"><div class="l">약정</div><div class="v">3년</div></div>
+        </div>
+        <ul class="cbul">
+          <li>2019년 이전 설치된 일반 충전기가 대상 (지자체 공고 확인)</li>
+          <li>보조금으로 자부담 축소, 교체 후 과충전 차단·원격 모니터링</li>
+          <li>기존 충전기 철거·신규 인증기기 설치를 한 번에 처리</li>
+        </ul>
+        <div class="blabel">취급 제품군 · <b>주요 브랜드</b></div>
+        <ul class="blist">
+          <li style="--bc:#1F5FBF"><i class="bdot"></i><b>나이스차저</b><em>화재예방 교체용 완속</em></li>
+          <li style="--bc:#009F3D"><i class="bdot"></i><b>GS차지비</b><em>노후 기기 교체 · 통합 운영</em></li>
+          <li style="--bc:#E5007E"><i class="bdot"></i><b>볼트업</b><em>공동주택 완속 교체</em></li>
+        </ul>
+        <button type="button" class="cta sm ghost" data-method="B">이 방식으로 접수하기</button>
+      </div>
+
+      <div class="ccard">
+        <div class="chead">
+          <span class="tag">C</span>
+          <span class="cn"><b>수익 배분형 / 직접 매입형</b><em>단지가 투자하고 충전 수익을 가져감</em></span>
+          <span class="sample">샘플</span>
+        </div>
+        <div class="cstats">
+          <div class="cstat"><div class="l">초기 투자</div><div class="v">250~400만/대</div></div>
+          <div class="cstat"><div class="l">수익</div><div class="v">kWh 정산</div></div>
+          <div class="cstat"><div class="l">약정</div><div class="v sm">없음(자유)</div></div>
+        </div>
+        <ul class="cbul">
+          <li>완속 7kW 1기 설치 + 한전 인입 대행 포함 견적 기준</li>
+          <li>충전요금 수익이 단지에 귀속, 장기 운영 시 회수 유리</li>
+          <li>초기 투자·고장 대응 부담은 단지(또는 위탁 운영) 몫</li>
+        </ul>
+        <div class="blabel">취급 제품군 · <b>주요 브랜드</b></div>
+        <ul class="blist">
+          <li style="--bc:#E8452C"><i class="bdot"></i><b>SK일렉링크</b><em>급속·초급속 거점</em></li>
+          <li style="--bc:#00A0C6"><i class="bdot"></i><b>E-pit</b><em>대단지·상업시설 급속</em></li>
+          <li style="--bc:#009F3D"><i class="bdot"></i><b>GS차지비</b><em>완속 매입 · 수익 운영</em></li>
+        </ul>
+        <button type="button" class="cta sm ghost" data-method="C">이 방식으로 접수하기</button>
+      </div>
+
+      <div class="card">
+        <div class="flabel">한눈에 비교 <span class="k">품의서용</span></div>
+        <table class="ctable">
+          <colgroup><col style="width:23%"><col class="hl"><col><col></colgroup>
+          <thead>
+            <tr><th></th><th>A 무상</th><th>B 교체</th><th>C 매입</th></tr>
+          </thead>
+          <tbody>
+            <tr><th>초기비용</th><td><b>0원</b></td><td><b>보조 후<br>30%</b></td><td><b>250~<br>400만</b></td></tr>
+            <tr><th>유지보수</th><td>업체 대행</td><td>업체 대행</td><td>단지/위탁</td></tr>
+            <tr><th>단지 수익</th><td>정산 배분</td><td>비용 절감</td><td><span class="em">수익 100%</span></td></tr>
+            <tr><th>약정</th><td>5년</td><td>3년</td><td>없음</td></tr>
+            <tr><th>추천 단지</th><td>예산 없는<br>단지</td><td>노후 기기<br>보유</td><td>장기 운영<br>단지</td></tr>
+          </tbody>
+        </table>
+        <p class="hint">모든 수치는 상담용 샘플입니다. 확정 견적은 현장 실사 후 안내됩니다.</p>
+      </div>
+
+      <div class="brandnote">
+        표기된 <b>브랜드명·제품군은 설치·비교 대상 예시</b>이며, 실제 설치 가능 브랜드 및 조건은 현장 실사 후 최종 확정됩니다. 브랜드 컬러는 각 사 대표 색을 참고한 표기입니다.
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ TAB 3 · 접수 ══════════ -->
+  <section class="pane" data-pane="recv">
+    <div class="wrap">
+      <div class="sechead">
+        <span class="no">04</span>
+        <h2>현장 실사·설치 접수</h2>
+        <p>무료 방문<br>실사·견적</p>
+      </div>
+
+      <div id="receiptSlot"></div>
+
+      <div class="linkcard" id="linkcard" hidden>
+        <div class="lk-top">
+          <span class="lk-tag">연동된 조건</span>
+          <button type="button" class="lk-x" id="linkClear" aria-label="연동 해제">✕</button>
+        </div>
+        <div class="lk-rows" id="lkRows"></div>
+      </div>
+
+      <form id="form" novalidate>
+        <div class="card">
+          <div class="flabel">단지 정보 <span class="k">01</span></div>
+          <div class="frow">
+            <label class="fl" for="f-name">단지·건물명 <em>*</em></label>
+            <input class="in" id="f-name" type="text" placeholder="예) 동백호수마을 2단지" autocomplete="off">
+            <div class="ebad" id="e-name">단지·건물명을 입력해 주세요.</div>
+          </div>
+          <div class="frow">
+            <label class="fl" for="f-city">지역 <em>*</em><span>시·도 / 시·군·구</span></label>
+            <div class="two">
+              <input class="in" id="f-city" type="text" placeholder="경기도" autocomplete="off">
+              <input class="in" id="f-dist" type="text" placeholder="용인시 기흥구" autocomplete="off">
+            </div>
+            <div class="ebad" id="e-region">지역을 입력해 주세요.</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="flabel">담당자 <span class="k">02</span></div>
+          <div class="frow">
+            <label class="fl" for="f-manager">이름 <em>*</em></label>
+            <input class="in" id="f-manager" type="text" placeholder="예) 홍길동" autocomplete="off">
+            <div class="ebad" id="e-manager">담당자 이름을 입력해 주세요.</div>
+          </div>
+          <div class="frow">
+            <span class="fl">직책</span>
+            <div class="chips" id="roles">
+              <button type="button" class="fchip on" data-role="관리소장">관리소장</button>
+              <button type="button" class="fchip" data-role="입대의">입대의</button>
+              <button type="button" class="fchip" data-role="시설팀장">시설팀장</button>
+              <button type="button" class="fchip" data-role="건물주">건물주</button>
+            </div>
+          </div>
+          <div class="frow">
+            <label class="fl" for="f-phone">연락처 <em>*</em></label>
+            <input class="in" id="f-phone" type="tel" inputmode="tel" placeholder="010-0000-0000" autocomplete="off">
+            <div class="ebad" id="e-phone">연락처를 정확히 입력해 주세요.</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="flabel">희망 브랜드 <span class="k">03</span></div>
+          <div class="chips" id="brands">
+            <button type="button" class="fchip withdot on" data-brand="추천받기(무관)"><i class="bdot any"></i>추천받기(무관)</button>
+            <button type="button" class="fchip withdot" data-brand="나이스차저" style="--bc:#1F5FBF"><i class="bdot"></i>나이스차저</button>
+            <button type="button" class="fchip withdot" data-brand="GS차지비" style="--bc:#009F3D"><i class="bdot"></i>GS차지비</button>
+            <button type="button" class="fchip withdot" data-brand="SK일렉링크" style="--bc:#E8452C"><i class="bdot"></i>SK일렉링크</button>
+            <button type="button" class="fchip withdot" data-brand="볼트업" style="--bc:#E5007E"><i class="bdot"></i>볼트업</button>
+            <button type="button" class="fchip withdot" data-brand="E-pit" style="--bc:#00A0C6"><i class="bdot"></i>E-pit</button>
+          </div>
+          <p class="hint">브랜드를 지정하지 않으면 <b>단지 조건에 맞는 제품·조건을 비교해 추천</b>해 드립니다. 실사 전까지 언제든 바꿀 수 있습니다.</p>
+        </div>
+
+        <div class="card">
+          <div class="flabel">희망 유형 <span class="k">04</span></div>
+          <div class="grid2" id="types">
+            <button type="button" class="fchip on" data-type="신규 무상설치">신규 무상설치</button>
+            <button type="button" class="fchip" data-type="화재예방 교체">화재예방 교체</button>
+            <button type="button" class="fchip" data-type="추가 증설">추가 증설</button>
+            <button type="button" class="fchip" data-type="현장 실사만">현장 실사만</button>
+          </div>
+          <div class="frow" style="margin-top:11px">
+            <label class="fl" for="f-date">희망 실사일 <span>미정이면 비워두세요</span></label>
+            <input class="in" id="f-date" type="date">
+          </div>
+          <div class="frow" style="margin-top:11px">
+            <label class="fl" for="f-memo">특이사항 <span>선택</span></label>
+            <textarea class="in" id="f-memo" placeholder="예) 지하 1층 주차장, 변압기 용량 부족 우려, 입대의 승인 필요"></textarea>
+          </div>
+        </div>
+
+        <button type="submit" class="cta" id="submitBtn">무료 현장 실사·견적 접수하기</button>
+        <p class="hint" style="text-align:center;margin-top:9px">영업일 1일 내 담당자가 연락드립니다 · 비용 없음</p>
+      </form>
+
+      <div class="lhead">
+        <h3>접수 내역</h3>
+        <span class="cnt" id="recvCount">0</span>
+      </div>
+      <ul id="recvList"></ul>
+    </div>
+  </section>
+</main>
+
+<nav class="tabbar" id="tabbar">
+  <button type="button" class="tab on" data-tab="find"><span class="tno">01</span><span class="ticon">🗂️</span><span class="tlab">단지DB</span></button>
+  <button type="button" class="tab" data-tab="calc"><span class="tno">02</span><span class="ticon">⚡</span><span class="tlab">보조금</span></button>
+  <button type="button" class="tab" data-tab="cmp"><span class="tno">03</span><span class="ticon">📊</span><span class="tlab">비교</span></button>
+  <button type="button" class="tab" data-tab="recv"><span class="tno">04</span><span class="ticon">📝</span><span class="tlab">접수</span></button>
+</nav>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  var $ = function(s, r){ return (r || document).querySelector(s); };
+  var $$ = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  /* ── 저장소 ─────────────────────────────── */
+  var P = "cf1:";
+  var mem = {};               // sessionStorage 불가 시 대체
+  function ss(k, v){
+    try {
+      if (v === undefined) return sessionStorage.getItem(k);
+      sessionStorage.setItem(k, v);
+    } catch(e){
+      if (v === undefined) return mem[k] || null;
+      mem[k] = v;
+    }
+    return null;
+  }
+  function ls(k, v){
+    try {
+      if (v === undefined) return localStorage.getItem(k);
+      localStorage.setItem(k, v);
+    } catch(e){ /* 저장 불가 */ }
+    return null;
+  }
+  function ldel(k){ try { localStorage.removeItem(k); } catch(e){} }
+  function lkeys(){
+    var out = [];
+    try {
+      for (var i = 0; i < localStorage.length; i++){
+        var k = localStorage.key(i);
+        if (k && k.indexOf(P + "recv:") === 0) out.push(k);
+      }
+    } catch(e){}
+    return out;
+  }
+
+  /* ── 상태 ───────────────────────────────── */
+  var BTYPES = {
+    old:  { label: "기축 아파트", pct: 2 },
+    new:  { label: "신축·증축", pct: 5 },
+    comm: { label: "상업·업무시설", pct: 5 }
+  };
+  var CHECKS = [
+    { id: "sujeon", label: "수전설비 여유" },
+    { id: "byunap", label: "변압기 지상·옥외" },
+    { id: "old",    label: "노후 충전기 교체 대상" }
+  ];
+  var METHODS = {
+    A: { name: "무상 설치형(스마트제어 완속)", type: "신규 무상설치" },
+    B: { name: "화재예방 교체형(보조금)",     type: "화재예방 교체" },
+    C: { name: "수익 배분형 / 직접 매입형",    type: "추가 증설" }
+  };
+  var STEPS = ["접수완료", "서류검토", "현장실사"];
+
+  /* ── 용인시 단지 DB ───────────────────────
+     세대수·주차면수·충전기 수: K-apt 공동주택관리정보시스템 등록값(2026.10~12)
+     evDate: 보조금 수령일. 확인된 곳만 넣고, 값이 있으면 evSrc에 근거를 적는다.
+  ───────────────────────────────────────── */
+  var SITES = [
+    { id:"s01", nm:"동백 호수공원두산위브더제니스", kd:"아파트", dong:"기흥구 동백동", addr:"동백죽전대로 455-11",
+      hh:378, park:506, up:0, dn:506, apr:"2025-10-30", ev:12, evUp:0, evDn:12, evK:0, op:"",
+      evDate:"2025-10-30", evSrc:"준공일 추정(2025.10 신축)", src:"K-apt 2026.11",
+      note:"2025.10 준공 신축 · 수전 2,400kW · 12기 모두 지하" },
+    { id:"s02", nm:"동백호수공원동문디이스트", kd:"아파트", dong:"기흥구 동백동", addr:"동백죽전대로 455-10",
+      hh:512, park:619, up:107, dn:512, apr:"2007-11-30", ev:13, evUp:0, evDn:13, evK:0, op:"휴맥스이브이",
+      evDate:null, evSrc:null, src:"K-apt 2026.12 / 환경공단",
+      note:"7kW 완속 13기 · 입주민 전용" },
+    { id:"s03", nm:"백현마을 모아미래도1단지", kd:"아파트", dong:"기흥구 동백동", addr:"동백8로 90",
+      hh:838, park:853, up:252, dn:601, apr:"2006-02-27", ev:18, evUp:null, evDn:null, evK:0, op:"",
+      evDate:null, evSrc:null, src:"K-apt 2026.12", note:"" },
+    { id:"s04", nm:"백현마을 경남아너스빌", kd:"아파트", dong:"기흥구 동백동", addr:"동백8로131번길 9",
+      hh:600, park:667, up:null, dn:null, apr:"2006-11-06", ev:13, evUp:null, evDn:null, evK:0, op:"",
+      evDate:null, evSrc:null, src:"K-apt 2026.10", note:"" },
+    { id:"s05", nm:"죽현마을 동원로얄듀크", kd:"아파트", dong:"기흥구 보정동", addr:"죽현로 12",
+      hh:706, park:940, up:null, dn:null, apr:"2006-04-27", ev:27, evUp:0, evDn:27, evK:0, op:"휴맥스이브이",
+      evDate:null, evSrc:null, src:"K-apt 2026.12 / 환경공단",
+      note:"7kW 완속 27기 · 입주민 전용" },
+    { id:"s06", nm:"행원마을 동아솔레시티", kd:"아파트", dong:"기흥구 보정동", addr:"보정로 30",
+      hh:1701, park:3777, up:490, dn:3287, apr:"2003-03-05", ev:4, evUp:null, evDn:null, evK:0, op:"",
+      evDate:null, evSrc:null, src:"K-apt 2026.07",
+      note:"1,701세대에 충전기 4기 — 425세대/1기" },
+    { id:"s07", nm:"죽현마을 아이파크", kd:"아파트", dong:"기흥구 보정동", addr:"보정로 87",
+      hh:1466, park:1550, up:464, dn:1086, apr:"2004-07-26", ev:40, evUp:12, evDn:28, evK:0, op:"",
+      evDate:null, evSrc:null, src:"K-apt 2026.10", note:"" },
+    { id:"s08", nm:"기흥역 센트럴푸르지오", kd:"아파트", dong:"기흥구 구갈동", addr:"기흥역로58번길 10",
+      hh:1316, park:1676, up:null, dn:null, apr:"2018-06-22", ev:34, evUp:null, evDn:null, evK:0, op:"",
+      evDate:null, evSrc:null, src:"K-apt 2026.11", note:"주상복합 · 아파트 1,316세대" },
+    { id:"s09", nm:"기흥역 더샵", kd:"아파트", dong:"기흥구 구갈동", addr:"기흥역로58번길 78",
+      hh:1219, park:1587, up:0, dn:1587, apr:"2018-11-01", ev:32, evUp:0, evDn:32, evK:0, op:"",
+      evDate:null, evSrc:null, src:"K-apt 2026.12", note:"주상복합 · 주차 전량 지하" },
+    { id:"s10", nm:"새터마을 죽전힐스테이트", kd:"아파트", dong:"수지구 죽전동", addr:"현암로125번길 11",
+      hh:1998, park:2032, up:422, dn:1610, apr:"2004-06-29", ev:41, evUp:null, evDn:null, evK:0, op:"",
+      evDate:null, evSrc:null, src:"K-apt 2026.12", note:"" },
+    { id:"s11", nm:"내대지마을 건영캐스빌", kd:"아파트", dong:"수지구 죽전동", addr:"죽전로 267",
+      hh:1254, park:2035, up:259, dn:1776, apr:"2004-11-25", ev:41, evUp:null, evDn:null, evK:0, op:"",
+      evDate:null, evSrc:null, src:"K-apt 2026.12", note:"" },
+    { id:"s12", nm:"성현마을 반도유보라", kd:"아파트", dong:"수지구 죽전동", addr:"죽전로193번길 35",
+      hh:637, park:1090, up:null, dn:null, apr:"2004-06-30", ev:30, evS:10, evUp:10, evDn:20, evK:20, op:"스타코프·채비",
+      evDate:null, evSrc:null, src:"K-apt 2026.12 / 환경공단",
+      note:"3kW 콘센트 20기(스타코프) + 7kW 완속 10기(채비) · 보조사업 환산 15기" },
+    { id:"s13", nm:"e편한세상 수지", kd:"아파트", dong:"수지구 풍덕천동", addr:"포은대로313번길 7-10",
+      hh:1237, park:1388, up:96, dn:1292, apr:"2017-08-25", ev:14, evUp:0, evDn:14, evK:0, op:"",
+      evDate:null, evSrc:null, src:"K-apt 2026.12", note:"수전 4,750kW" },
+    { id:"s14", nm:"진산마을 삼성5차", kd:"아파트", dong:"수지구 풍덕천동", addr:"진산로 90",
+      hh:1828, park:2644, up:null, dn:null, apr:"2003-07-28", ev:60, evUp:30, evDn:30, evK:0, op:"",
+      evDate:null, evSrc:null, src:"K-apt 2026.10", note:"" },
+    { id:"s15", nm:"성복역 롯데캐슬 골드타운", kd:"아파트", dong:"수지구 성복동", addr:"성복2로 10",
+      hh:2356, park:2817, up:0, dn:2817, apr:"2019-06-28", ev:7, evUp:0, evDn:7, evK:0, op:"",
+      evDate:null, evSrc:null, src:"K-apt 2026.10",
+      note:"2,356세대에 7기 — 337세대/1기" },
+    { id:"s16", nm:"성복역 롯데캐슬 클라시엘", kd:"아파트", dong:"수지구 성복동", addr:"성복1로 35",
+      hh:1094, park:1530, up:null, dn:null, apr:"2021-01-29", ev:38, evUp:null, evDn:null, evK:0, op:"",
+      evDate:null, evSrc:null, src:"K-apt 2026.10", note:"" },
+    { id:"s17", nm:"역북 푸르지오", kd:"아파트", dong:"처인구 역북동", addr:"명지로40번길 35-16",
+      hh:1260, park:1463, up:8, dn:1455, apr:"2017-11-24", ev:14, evUp:0, evDn:14, evK:0, op:"",
+      evDate:null, evSrc:null, src:"K-apt 2026.10", note:"" },
+    { id:"s18", nm:"우미린센트럴파크", kd:"아파트", dong:"처인구 역북동", addr:"명지로16번길 25",
+      hh:1260, park:1475, up:null, dn:null, apr:"2017-11-01", ev:30, evUp:null, evDn:null, evK:0, op:"",
+      evDate:null, evSrc:null, src:"K-apt 2026.09 / 환경공단",
+      note:"충전소 2곳 20기·10기(거주자 제한)" },
+    { id:"s19", nm:"힐스테이트용인고진역1단지", kd:"아파트", dong:"처인구 고림동", addr:"고림로162번길 15",
+      hh:1345, park:1732, up:0, dn:1732, apr:"2024-08-28", ev:36, evUp:0, evDn:36, evK:0, op:"",
+      evDate:"2024-08-28", evSrc:"준공일 추정(2024.08 신축)", src:"K-apt 2026.12",
+      note:"2024.08 준공 신축 · 주차 전량 지하" },
+    { id:"s20", nm:"기흥역 롯데캐슬 레이시티 (오피스텔)", kd:"오피스텔", dong:"기흥구 구갈동", addr:"기흥역로 9",
+      hh:403, park:313, up:null, dn:null, apr:"2017-11-01", ev:null, evUp:null, evDn:null, evK:0, op:"",
+      evDate:null, evSrc:null, src:"분양·건축물대장 자료",
+      note:"오피스텔 403실 · 주차 313대(오피스텔분) · 충전기 수 미확인" },
+    { id:"s21", nm:"기흥역 지웰 푸르지오 (오피스텔)", kd:"오피스텔", dong:"기흥구 구갈동", addr:"기흥역로 16",
+      hh:162, park:180, up:null, dn:null, apr:"2017-11-29", ev:null, evUp:null, evDn:null, evK:0, op:"",
+      evDate:null, evSrc:null, src:"분양·건축물대장 자료",
+      note:"오피스텔 162실 · 주차 180대(오피스텔분) · 충전기 수 미확인" },
+    { id:"s22", nm:"기흥 테라타워 지식산업센터", kd:"지산", dong:"기흥구 농서동", addr:"서천로201번길 11",
+      hh:1074, park:1080, up:null, dn:null, apr:"2020-05-27", ev:null, evUp:null, evDn:null, evK:0, op:"",
+      evDate:null, evSrc:null, src:"건축물대장·분양 자료",
+      note:"지산 680호실 + 기숙사 258호실 · 충전기 수 미확인" },
+    { id:"s23", nm:"시그니처 광교 2차 (지식산업센터)", kd:"지산", dong:"수지구 상현동", addr:"포은대로59번길 40",
+      hh:136, park:255, up:null, dn:null, apr:null, ev:null, evUp:null, evDn:null, evK:0, op:"",
+      evDate:null, evSrc:null, src:"분양 자료",
+      note:"지산 136실 + 기숙사 57실 · 주차 255대 · 충전기 수 미확인" }
+  ];
+
+  var OPS = ["미확인", "휴맥스이브이", "GS차지비", "에버온", "파워큐브", "플러그링크", "SK일렉링크", "LG유플러스볼트업", "스타코프", "채비", "기타"];
+
+  /* 보조사업 2026: 설치가능 = 주차면수×5%(올림), 기설치 차감, 콘센트 4기=1기 */
+  function subLimit(park){ return Math.ceil((Number(park) || 0) * 5 / 100); }
+  function subInstalled(slow, fast, socket){ return (slow || 0) + (fast || 0) + Math.ceil((socket || 0) / 4); }
+  function subRemain(park, slow, fast, socket){
+    var lim = subLimit(park), inst = subInstalled(slow, fast, socket);
+    return { limit: lim, installed: inst, remain: Math.max(0, lim - inst) };
+  }
+  function unitPrice(n){ if (n <= 0) return 0; if (n === 1) return 220; if (n <= 5) return 200; return 180; }
+  function pad2(v){ return (v < 10 ? "0" : "") + v; }
+  function ymd(d){ return d.getFullYear() + "." + pad2(d.getMonth() + 1) + "." + pad2(d.getDate()); }
+  function refundRate(m){
+    if (m < 6) return 70; if (m < 12) return 65; if (m < 18) return 60; if (m < 24) return 55;
+    if (m < 36) return 40; if (m < 42) return 30; if (m < 48) return 20; if (m < 60) return 10;
+    return 0;
+  }
+  function lockInfo(dateStr){
+    if (!dateStr) return null;
+    var p = String(dateStr).split("-");
+    if (p.length !== 3) return null;
+    var start = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+    if (isNaN(start.getTime())) return null;
+    var end = new Date(start.getTime());
+    end.setFullYear(end.getFullYear() + 5);
+    var now = new Date();
+    var months = (now.getFullYear() - start.getFullYear()) * 12 + (now.getMonth() - start.getMonth());
+    if (now.getDate() < start.getDate()) months -= 1;
+    if (months < 0) months = 0;
+    return { start: start, end: end, locked: now < end, months: months, refund: refundRate(months) };
+  }
+  function siteInstalled(s){
+    if (s.ev == null) return null;
+    var slow = (s.evS == null ? s.ev : s.evS);
+    return subInstalled(slow, s.evF || 0, s.evK || 0);
+  }
+  function siteCalc(s){
+    var lim = subLimit(s.park);
+    var inst = siteInstalled(s);
+    return { limit: lim, installed: inst, remain: inst == null ? null : Math.max(0, lim - inst) };
+  }
+
+  var calc = { btype: "old", parking: 500, slow: 0, fast: 0, socket: 0, up: null, dn: null, evdate: "", op: "미확인", site: "", siteAddr: "", evEst: false };
+  var link = null;            // { btype, parking, required, deficit, checks:[], method, type }
+  var role = "관리소장";
+  var type = "신규 무상설치";
+  var brand = "추천받기(무관)";
+  var openId = null;
+  var pendingDel = null;
+
+  /* 초기값 복원 (세션) */
+  try {
+    var raw = ss(P + "calc");
+    if (raw){
+      var o = JSON.parse(raw);
+      if (o && BTYPES[o.btype]){
+        calc.btype = o.btype;
+        calc.parking = Math.max(0, Math.min(9999, Number(o.parking) || 0));
+        calc.slow = Math.max(0, Math.min(99, Number(o.slow) || 0));
+        calc.fast = Math.max(0, Math.min(99, Number(o.fast) || 0));
+        calc.socket = Math.max(0, Math.min(99, Number(o.socket) || 0));
+        calc.up = (o.up === null || o.up === undefined || o.up === "") ? null : Math.max(0, Number(o.up) || 0);
+        calc.dn = (o.dn === null || o.dn === undefined || o.dn === "") ? null : Math.max(0, Number(o.dn) || 0);
+        calc.evdate = typeof o.evdate === "string" ? o.evdate : "";
+        calc.op = (typeof o.op === "string" && o.op) ? o.op : "미확인";
+        calc.site = typeof o.site === "string" ? o.site : "";
+        calc.siteAddr = typeof o.siteAddr === "string" ? o.siteAddr : "";
+        calc.evEst = !!o.evEst;
+      }
+    }
+    var rawL = ss(P + "link");
+    if (rawL){
+      var l = JSON.parse(rawL);
+      if (l && typeof l === "object") link = l;
+    }
+    var rawR = ss(P + "role"); if (rawR) role = rawR;
+    var rawT = ss(P + "type"); if (rawT) type = rawT;
+    var rawB = ss(P + "brand"); if (rawB) brand = rawB;
+  } catch(e){}
+
+  function saveCalc(){ ss(P + "calc", JSON.stringify(calc)); }
+
+  /* ── 계산 ───────────────────────────────── */
+  function compute(){
+    var b = BTYPES[calc.btype];
+    var required = Math.ceil(calc.parking * b.pct / 100);
+    var recognized = calc.slow + calc.fast * 2;
+    var deficit = Math.max(0, required - recognized);
+    var rate = required > 0 ? Math.min(100, Math.round(recognized / required * 100)) : 100;
+    return { required: required, recognized: recognized, deficit: deficit, rate: rate, pct: b.pct, label: b.label };
+  }
+
+  function renderCalc(){
+    var r = compute();
+
+    $$("#btype .opt").forEach(function(el){
+      el.classList.toggle("on", el.getAttribute("data-b") === calc.btype);
+    });
+    $("#slowV").innerHTML = calc.slow + "<em>대</em>";
+    $("#fastV").innerHTML = calc.fast + "<em>대</em>";
+    $("#socketV").innerHTML = calc.socket + "<em>기</em>";
+    var pu = $("#parkUp"), pd = $("#parkDn");
+    if (pu && document.activeElement !== pu) pu.value = (calc.up == null ? "" : calc.up);
+    if (pd && document.activeElement !== pd) pd.value = (calc.dn == null ? "" : calc.dn);
+    var sbar = $("#siteBar");
+    if (sbar){
+      sbar.hidden = !calc.site;
+      if (calc.site) $("#siteBarName").textContent = calc.site;
+    }
+    var pi = $("#parking");
+    if (document.activeElement !== pi && pi.value !== String(calc.parking)) pi.value = calc.parking;
+    $("#slider").value = Math.min(1500, calc.parking);
+
+    $("#required").innerHTML = r.required + "<em>대</em>";
+    $("#recognized").innerHTML = r.recognized + "<em>대</em>";
+    $("#rate").innerHTML = r.rate + "<em>%</em>";
+    $("#sldN").textContent = "충전기 " + r.recognized + "대";
+
+    var d = $("#deficit");
+    d.textContent = r.deficit;
+    d.classList.toggle("zero", r.deficit === 0);
+
+    var chip = $("#resChip");
+    chip.classList.remove("ok", "short", "none");
+    if (r.required === 0){
+      chip.textContent = "의무 없음";
+      chip.classList.add("none");
+      d.textContent = "0";
+    } else if (r.deficit === 0){
+      chip.textContent = "의무 충족";
+      chip.classList.add("ok");
+    } else {
+      chip.textContent = r.deficit + "대 부족";
+      chip.classList.add("short");
+    }
+
+    var cap = $(".bigrow .cap");
+    if (r.required === 0){
+      cap.innerHTML = "<b>대</b> 의무 없음<br>건물 용도를 확인하세요";
+    } else if (r.deficit === 0){
+      cap.innerHTML = "<b>대</b> 부족 없음<br>현재 기준을 채웠습니다";
+    } else {
+      cap.innerHTML = "<b>대</b>를 더 설치해야<br>법정 기준을 채웁니다";
+    }
+
+    var exact = (calc.parking * r.pct / 100);
+    $("#formula").textContent = calc.parking.toLocaleString("ko-KR") + "면 × " + r.pct + "% = " +
+      (Number.isInteger(exact) ? exact.toFixed(1) : exact.toFixed(2)) + " → " + r.required + "대 (올림)";
+
+    $("#warn").hidden = !(calc.parking > 0 && calc.parking < 500);
+
+    /* 설치 단위 칸 */
+    var box = $("#units");
+    box.innerHTML = "";
+    var total = r.required;
+    if (total > 0){
+      var cells = Math.min(total, 30);
+      var per = Math.ceil(total / cells);
+      var filled = Math.min(cells, Math.round(r.recognized / per));
+      for (var i = 0; i < cells; i++){
+        var c = document.createElement("span");
+        c.className = "unit" + (i < filled ? " on" : (i < filled + Math.round((r.deficit) / per) ? " need" : ""));
+        box.appendChild(c);
+      }
+      $("#unoteL").textContent = per > 1 ? "1칸 ≈ " + per + "대" : "1칸 = 1대";
+    } else {
+      $("#unoteL").textContent = "계산 대상 없음";
+    }
+
+    /* 현장 체크 표시 */
+    CHECKS.forEach(function(c){
+      var el = $('[data-chk="' + c.id + '"]');
+      if (el) el.classList.toggle("on", ls(P + "chk:" + c.id) === "1");
+    });
+
+    renderSubsidy();
+    renderLock();
+  }
+
+  /* ── 보조금 잔량 ─────────────────────────── */
+  function renderSubsidy(){
+    var s = subRemain(calc.parking, calc.slow, calc.fast, calc.socket);
+    var elL = $("#sbLimit"), elI = $("#sbInst"), elR = $("#sbRemain");
+    if (!elL) return;
+    elL.innerHTML = s.limit + "<em>대</em>";
+    elI.innerHTML = s.installed + "<em>기</em>";
+    elR.innerHTML = s.remain + "<em>대</em>";
+
+    var total = Math.max(s.limit, 1);
+    var cells = Math.min(Math.max(total, 6), 40);
+    var used = Math.round(s.installed / total * cells);
+    var left = Math.round(s.remain / total * cells);
+    var html = "";
+    for (var i = 0; i < cells; i++){
+      html += '<span class="gcell' + (i < used ? " u" : (i < used + left ? "" : " o")) + '"></span>';
+    }
+    $("#gTrack").innerHTML = html;
+    $("#gL").textContent = "■ 기설치 " + s.installed + "기";
+    $("#gR").textContent = "■ 남은 " + s.remain + "대";
+
+    var up = unitPrice(s.remain);
+    $("#sbNote").innerHTML = s.remain > 0
+      ? "지원단가 7kW 신규 <b>" + up + "만원</b>/기 · 최대 지원 <b>" + (up * s.remain).toLocaleString("ko-KR") + "만원</b> (설치비 50% 이내)"
+      : "한도를 모두 썼습니다. 5년 지난 충전기 교체분은 교체 한도로 봅니다.";
+  }
+
+  /* ── 5년 의무운영 판정 ──────────────────── */
+  function renderLock(){
+    var box = $("#lockVerdict");
+    if (!box) return;
+    var li = lockInfo(calc.evdate);
+    var s = subRemain(calc.parking, calc.slow, calc.fast, calc.socket);
+    var opTxt = (calc.op && calc.op !== "미확인") ? calc.op : "운영사 미확인";
+
+    if (!li){
+      box.className = "verdict";
+      box.innerHTML = '<div class="vt">날짜를 입력하면 판정합니다</div>'
+        + '<p>보조금을 받은 충전기는 <b>5년 이상 운영</b> 의무가 있습니다. 준공일과 수령일은 다를 수 있으니 아는 날짜로 넣어 주세요.</p>';
+      return;
+    }
+    if (li.locked){
+      box.className = "verdict lock";
+      box.innerHTML = '<div class="vt">🔒 ' + ymd(li.end) + ' 까지 의무운영</div>'
+        + '<div class="vm">' + esc(opTxt) + ' · ' + li.months + '개월 경과' + (calc.evEst ? ' · 준공일 추정' : '') + '</div>'
+        + '<p>보조금을 받은 충전기는 <b>5년 의무운영</b> 중입니다. 기간 안에 철거하면 보조금의 <b>' + li.refund + '%</b>를 환수합니다. 한도 내 남은 설치 수량은 <b>' + s.remain + '대</b>입니다.</p>';
+      return;
+    }
+    box.className = "verdict free";
+    box.innerHTML = '<div class="vt">🔓 ' + ymd(li.end) + ' 만료 · 교체 가능</div>'
+      + '<div class="vm">' + esc(opTxt) + ' · 의무운영 ' + li.months + '개월' + (calc.evEst ? ' · 준공일 추정' : '') + '</div>'
+      + '<p>5년 의무운영이 끝났습니다. 이 충전기는 보조사업 <b>교체 지원</b>(7kW 1기 110만원) 대상입니다.</p>'
+      + ((calc.evEst && calc.evdate && calc.evdate < "2022-01-28") ? '<p class="cav">기축 단지는 의무설치분을 최근에 넣었을 수 있습니다. 관리사무소에서 실제 설치 연도를 확인하세요.</p>' : '');;
+  }
+
+  /* ── 단지 DB 화면 ───────────────────────── */
+  var findState = { q: "", kd: "전체", dong: "전체", open: null };
+
+  function buildDongChips(){
+    var dongs = [];
+    SITES.forEach(function(s){ if (dongs.indexOf(s.dong) < 0) dongs.push(s.dong); });
+    var html = '<button type="button" class="fchip tiny on" data-dong="전체">전체 지역</button>';
+    dongs.forEach(function(d){
+      html += '<button type="button" class="fchip tiny" data-dong="' + esc(d) + '">' + esc(d) + '</button>';
+    });
+    $("#dongChips").innerHTML = html;
+  }
+
+  function buildOps(){
+    $("#opChips").innerHTML = OPS.map(function(o){
+      return '<button type="button" class="fchip tiny' + (calc.op === o ? " on" : "") + '" data-op="' + esc(o) + '">' + esc(o) + '</button>';
+    }).join("");
+  }
+
+  function setOp(o){
+    calc.op = o;
+    saveCalc();
+    $$("#opChips .fchip").forEach(function(b){ b.classList.toggle("on", b.getAttribute("data-op") === o); });
+    renderLock();
+  }
+
+  function dlRow(l, v, mono){
+    return '<div class="r"><span>' + l + '</span><b class="' + (mono ? "m" : "") + '">' + esc(v) + '</b></div>';
+  }
+
+  function siteDetail(s){
+    var c = siteCalc(s);
+    var li = lockInfo(s.evDate);
+    var parkTxt = (s.up != null && s.dn != null)
+      ? "지상 " + s.up.toLocaleString("ko-KR") + "면 · 지하 " + s.dn.toLocaleString("ko-KR") + "면"
+      : "지상·지하 구성 미확인";
+    var evTxt;
+    if (s.ev == null){
+      evTxt = "미확인";
+    } else {
+      evTxt = s.ev + "기 등록";
+      if (s.evK) evTxt += " · 3kW " + s.evK + "기 포함";
+      if (s.evUp != null || s.evDn != null) evTxt += " (지상 " + (s.evUp || 0) + " · 지하 " + (s.evDn || 0) + ")";
+      if (c.installed != null && c.installed !== s.ev) evTxt += " / 보조사업 환산 " + c.installed + "기";
+    }
+    var lockHtml;
+    if (li){
+      lockHtml = li.locked
+        ? '<div class="lockrow on"><span class="lk">🔒 ~' + ymd(li.end) + '</span><span>의무운영 중 · 지금 철거 시 보조금 <b>' + li.refund + '%</b> 환수</span></div>'
+        : '<div class="lockrow off"><span class="lk">🔓 ' + ymd(li.end) + ' 만료</span><span>보조사업 교체(7kW 1기 110만원) 대상</span></div>';
+      if (s.evSrc) lockHtml += '<div class="srcnote">날짜 근거: ' + esc(s.evSrc) + '</div>';
+    } else {
+      lockHtml = '<div class="lockrow unk"><span class="lk">? 미확인</span><span>보조금 수령일을 모릅니다. 현장 확인이 필요합니다.</span></div>';
+      if (s.apr){
+        lockHtml += '<button type="button" class="lockbtn" data-apr="' + s.id + '">준공일(' + s.apr.replace(/-/g, ".") + ') 기준 추정 →</button>';
+      }
+    }
+    return '<div class="site-d">'
+      + '<div class="dgrid">'
+      +   '<div class="dg"><div class="l">보조금 한도</div><div class="v">' + c.limit + '<em>대</em></div></div>'
+      +   '<div class="dg"><div class="l">기설치 환산</div><div class="v">' + (c.installed == null ? "—" : c.installed) + '<em>기</em></div></div>'
+      +   '<div class="dg hl"><div class="l">남은 수량</div><div class="v">' + (c.remain == null ? "≤" + c.limit : c.remain) + '<em>대</em></div></div>'
+      + '</div>'
+      + '<div class="dl">'
+      +   dlRow("주차면수", s.park.toLocaleString("ko-KR") + "면 (" + parkTxt + ")", true)
+      +   dlRow("사용승인", s.apr ? s.apr.replace(/-/g, ".") : "미확인", true)
+      +   dlRow("기설치 충전기", evTxt, false)
+      +   dlRow("기존 운영사", s.op || "미확인", false)
+      +   dlRow("충전 밀도", s.ev ? Math.round(s.hh / s.ev) + "세대 / 1기" : "미확인", false)
+      + '</div>'
+      + lockHtml
+      + (s.note ? '<div class="srcnote">' + esc(s.note) + '</div>' : '')
+      + '<button type="button" class="cta sm" data-load="' + s.id + '" style="margin-top:10px">이 단지 계산기·접수로 불러오기 →</button>'
+      + '<div class="srcnote">출처 ' + esc(s.src) + '</div>'
+      + '</div>';
+  }
+
+  function siteCard(s){
+    var c = siteCalc(s);
+    var open = findState.open === s.id;
+    var kdCls = s.kd === "아파트" ? "" : (s.kd === "지산" ? " ind" : " off");
+    var unit = s.kd === "아파트" ? "세대" : "실";
+    var dens = (s.ev && s.ev > 0) ? Math.round(s.hh / s.ev) : null;
+    var po = c.remain != null
+      ? '잔여 보조금 <b>' + c.remain + '</b>대'
+      : '보조금 한도 <b class="mut">≤' + c.limit + '</b>대';
+    var tag = dens != null ? dens + "세대/기" : "충전기 미확인";
+    var pct = (c.remain != null && c.limit > 0) ? Math.round(c.remain / c.limit * 100) : 0;
+    return '<li class="site' + (open ? " open" : "") + '" data-id="' + s.id + '">'
+      + '<button type="button" class="site-h" data-open="' + s.id + '" aria-expanded="' + (open ? "true" : "false") + '">'
+      +   '<div class="s-l1"><span class="skd' + kdCls + '">' + s.kd + '</span><span class="s-dg">' + esc(s.dong) + '</span></div>'
+      +   '<div class="s-nm">' + esc(s.nm) + '</div>'
+      +   '<div class="s-ad">' + esc(s.addr) + '</div>'
+      +   '<div class="s-mt"><div><b>' + s.hh.toLocaleString("ko-KR") + '</b>' + unit + '</div>'
+      +     '<div><b>' + s.park.toLocaleString("ko-KR") + '</b>면</div>'
+      +     '<div><b>' + (s.ev == null ? "—" : s.ev) + '</b>기</div></div>'
+      +   '<div class="sbar">' + (c.remain == null
+              ? '<i class="na"></i>'
+              : '<i style="width:' + Math.max(3, Math.min(100, pct)) + '%"></i>') + '</div>'
+      +   '<div class="s-foot"><span class="po">' + po + '</span><span class="tag2">' + tag + '</span></div>'
+      + '</button>'
+      + (open ? siteDetail(s) : '')
+      + '</li>';
+  }
+
+  function renderSites(){
+    var box = $("#siteList");
+    if (!box) return;
+    var q = findState.q.trim().toLowerCase();
+    var list = SITES.filter(function(s){
+      if (findState.kd !== "전체" && s.kd !== findState.kd) return false;
+      if (findState.dong !== "전체" && s.dong !== findState.dong) return false;
+      if (!q) return true;
+      return (s.nm + " " + s.addr + " " + s.dong).toLowerCase().indexOf(q) >= 0;
+    });
+    list.sort(function(a, b){
+      var ca = siteCalc(a), cb = siteCalc(b);
+      var ra = ca.remain == null ? -1 : ca.remain, rb = cb.remain == null ? -1 : cb.remain;
+      if (rb !== ra) return rb - ra;
+      return b.park - a.park;
+    });
+    box.innerHTML = list.length
+      ? list.map(siteCard).join("")
+      : '<li class="empty">검색 결과가 없습니다.<br>단지명·동 이름으로 다시 찾아보세요.</li>';
+
+    var tot = 0, evs = 0;
+    list.forEach(function(s){
+      var c = siteCalc(s);
+      if (c.remain != null) tot += c.remain;
+      if (s.ev) evs += s.ev;
+    });
+    $("#sumBar").innerHTML =
+      '<div><div class="l">검색 결과</div><div class="v">' + list.length + '<em>곳</em></div></div>'
+      + '<div><div class="l">잔여 보조금 합계</div><div class="v">' + tot.toLocaleString("ko-KR") + '<em>대</em></div></div>'
+      + '<div><div class="l">등록 충전기</div><div class="v">' + evs.toLocaleString("ko-KR") + '<em>기</em></div></div>';
+    $("#qClear").hidden = !findState.q;
+  }
+
+  function loadSite(id){
+    var s = SITES.filter(function(x){ return x.id === id; })[0];
+    if (!s) return;
+    calc.site = s.nm;
+    calc.siteAddr = s.addr;
+    calc.parking = s.park;
+    calc.up = s.up;
+    calc.dn = s.dn;
+    calc.slow = (s.evS != null ? s.evS : (s.ev || 0));
+    calc.fast = s.evF || 0;
+    calc.socket = s.evK || 0;
+    calc.evdate = s.evDate || "";
+    calc.evEst = !!s.evSrc;
+    calc.op = s.op || "미확인";
+    calc.btype = s.kd !== "아파트" ? "comm" : ((s.apr && s.apr >= "2022-01-28") ? "new" : "old");
+    saveCalc();
+    $("#cEvDate").value = calc.evdate;
+    buildOps();
+    /* 접수 폼도 같이 채움 */
+    setVal("f-name", s.nm);
+    setVal("f-city", "경기도");
+    setVal("f-dist", "용인시 " + String(s.dong).split(" ")[0]);
+    err("e-name", false); mark("f-name", false);
+    err("e-region", false); mark("f-city", false); mark("f-dist", false);
+    saveDraft();
+    link = Object.assign({}, link || {}, { site: s.id, siteName: s.nm, evdate: calc.evdate || null, op: calc.op });
+    ss(P + "link", JSON.stringify(link));
+    renderCalc();
+    renderLink();
+    setTab("calc");
+    toast(s.nm + " 조건을 불러왔습니다");
+  }
+
+  function loadSiteApr(id){
+    var s = SITES.filter(function(x){ return x.id === id; })[0];
+    if (!s || !s.apr) return;
+    loadSite(id);
+    calc.evdate = s.apr;
+    calc.evEst = true;
+    saveCalc();
+    $("#cEvDate").value = calc.evdate;
+    renderLock();
+    toast("준공일(" + s.apr.replace(/-/g, ".") + ")로 추정했습니다");
+  }
+
+  function checkedList(){
+    return CHECKS.filter(function(c){ return ls(P + "chk:" + c.id) === "1"; })
+                 .map(function(c){ return c.label; });
+  }
+
+  /* ── 탭 ─────────────────────────────────── */
+  function setTab(name, keepScroll){
+    $$(".pane").forEach(function(p){ p.classList.toggle("on", p.getAttribute("data-pane") === name); });
+    $$(".tabbar .tab").forEach(function(t){ t.classList.toggle("on", t.getAttribute("data-tab") === name); });
+    ss(P + "tab", name);
+    if (!keepScroll) window.scrollTo(0, 0);
+  }
+
+  /* ── 접수 폼 ─────────────────────────────── */
+  function val(id){ var el = $("#" + id); return el ? el.value.trim() : ""; }
+  function setVal(id, v){ var el = $("#" + id); if (el) el.value = v; }
+
+  function renderLink(){
+    var card = $("#linkcard");
+    if (!link){ card.hidden = true; return; }
+    card.hidden = false;
+    var rows = [];
+    if (link.siteName) rows.push(["단지 DB", link.siteName, false]);
+    if (link.siteAddr) rows.push(["단지 주소", link.siteAddr, false]);
+    if (link.btype && BTYPES[link.btype]){
+      rows.push(["건물 유형", BTYPES[link.btype].label + " · " + BTYPES[link.btype].pct + "%", false]);
+    }
+    if (link.parking != null){
+      rows.push(["주차면수", Number(link.parking).toLocaleString("ko-KR") + "면", true]);
+    }
+    if (link.required != null){
+      rows.push(["법정 의무", link.required + "대 · 부족 " + link.deficit + "대", false]);
+    }
+    if (link.subRemain != null){
+      rows.push(["남은 보조금", link.subRemain + "대 (한도 " + link.subLimit + "대 · 기설치 " + link.subInstalled + "기)", true]);
+    }
+    if (link.evdate){
+      rows.push(["보조금 수령일", String(link.evdate).replace(/-/g, "."), true]);
+    }
+    if (link.lock){
+      rows.push(["5년 잠금", link.lock, false]);
+    }
+    if (link.op && link.op !== "미확인"){
+      rows.push(["기존 운영사", link.op, false]);
+    }
+    if (link.method && METHODS[link.method]){
+      rows.push(["선택 방식", METHODS[link.method].name, false]);
+    }
+    if (link.checks && link.checks.length){
+      rows.push(["현장 확인", link.checks.join(" · "), false]);
+    }
+    if (!rows.length){ card.hidden = true; return; }
+    $("#lkRows").innerHTML = rows.map(function(r){
+      return '<div class="lk-row"><span>' + r[0] + '</span><b class="' + (r[2] ? "m" : "") + '">' + esc(r[1]) + '</b></div>';
+    }).join("");
+  }
+
+  function esc(s){
+    return String(s).replace(/[&<>"']/g, function(c){
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  function setRole(r){
+    role = r;
+    ss(P + "role", r);
+    $$("#roles .fchip").forEach(function(b){ b.classList.toggle("on", b.getAttribute("data-role") === r); });
+  }
+  function setType(t){
+    type = t;
+    ss(P + "type", t);
+    $$("#types .fchip").forEach(function(b){ b.classList.toggle("on", b.getAttribute("data-type") === t); });
+  }
+  function setBrand(b){
+    brand = b;
+    ss(P + "brand", b);
+    $$("#brands .fchip").forEach(function(x){ x.classList.toggle("on", x.getAttribute("data-brand") === b); });
+  }
+
+  function saveDraft(){
+    var d = {};
+    ["f-name", "f-city", "f-dist", "f-manager", "f-phone", "f-date", "f-memo"].forEach(function(id){
+      d[id] = val(id);
+    });
+    ss(P + "draft", JSON.stringify(d));
+  }
+  function loadDraft(){
+    try {
+      var raw = ss(P + "draft");
+      if (!raw) return;
+      var d = JSON.parse(raw);
+      Object.keys(d).forEach(function(k){ if ($("#" + k)) $("#" + k).value = d[k] || ""; });
+    } catch(e){}
+  }
+
+  function fmtPhone(v){
+    var d = String(v).replace(/\D/g, "").slice(0, 11);
+    if (d.length < 4) return d;
+    if (d.length < 7) return d.slice(0, 3) + "-" + d.slice(3);
+    if (d.length < 11) return d.slice(0, 3) + "-" + d.slice(3, 6) + "-" + d.slice(6);
+    return d.slice(0, 3) + "-" + d.slice(3, 7) + "-" + d.slice(7);
+  }
+
+  function err(id, on){
+    var e = $("#" + id);
+    if (e) e.classList.toggle("on", !!on);
+  }
+  function mark(id, bad){
+    var el = $("#" + id);
+    if (el) el.classList.toggle("bad", !!bad);
+  }
+
+  function todayStr(offset){
+    var d = new Date();
+    d.setDate(d.getDate() + (offset || 0));
+    var m = String(d.getMonth() + 1).padStart(2, "0");
+    var dd = String(d.getDate()).padStart(2, "0");
+    return d.getFullYear() + "-" + m + "-" + dd;
+  }
+
+  /* ── 접수 저장/목록 ─────────────────────── */
+  function allRecv(){
+    var out = [];
+    lkeys().forEach(function(k){
+      try {
+        var o = JSON.parse(ls(k));
+        if (o && o.id) out.push(o);
+      } catch(e){}
+    });
+    out.sort(function(a, b){ return (b.createdAt || 0) - (a.createdAt || 0); });
+    return out;
+  }
+
+  function nextNo(){
+    var d = new Date();
+    var ymd = String(d.getFullYear()).slice(2) + String(d.getMonth() + 1).padStart(2, "0") + String(d.getDate()).padStart(2, "0");
+    var prefix = "CF-" + ymd + "-";
+    var max = 0;
+    allRecv().forEach(function(r){
+      if (r.no && r.no.indexOf(prefix) === 0){
+        var n = parseInt(r.no.slice(prefix.length), 10);
+        if (!isNaN(n) && n > max) max = n;
+      }
+    });
+    return prefix + String(max + 1).padStart(2, "0");
+  }
+
+  function recvId(){
+    return Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  }
+
+  function stepHTML(idx){
+    return '<div class="steps">' + STEPS.map(function(s, i){
+      var cls = i < idx ? "done" : (i === idx ? "now" : "");
+      return '<div class="step ' + cls + '"><i></i><b>' + s + '</b></div>';
+    }).join("") + '</div>';
+  }
+
+  function rowsHTML(r){
+    var rows = [];
+    rows.push(["단지", r.name]);
+    if (r.siteName) rows.push(["단지 DB", r.siteName]);
+    if (r.siteAddr) rows.push(["단지 주소", r.siteAddr]);
+    rows.push(["지역", r.region]);
+    rows.push(["담당자", r.manager + " · " + r.role]);
+    rows.push(["연락처", r.phone]);
+    rows.push(["희망 유형", r.type]);
+    if (r.brand) rows.push(["희망 브랜드", r.brand]);
+    if (r.date) rows.push(["희망 실사", r.date.replace(/-/g, ".")]);
+    if (r.methodName) rows.push(["선택 방식", r.methodName]);
+    if (r.calcText) rows.push(["계산 조건", r.calcText]);
+    if (r.subsidyText) rows.push(["보조금", r.subsidyText]);
+    if (r.lockText) rows.push(["5년 잠금", r.lockText]);
+    if (r.memo) rows.push(["특이사항", r.memo]);
+    return rows.map(function(x){
+      return '<div class="rc-r"><span>' + x[0] + '</span><b>' + esc(x[1]) + '</b></div>';
+    }).join("");
+  }
+
+  function receiptHTML(r){
+    return '<div class="receipt">' +
+      '<div class="perf"></div>' +
+      '<div class="rc-in">' +
+        '<div class="rc-top"><span class="rc-k">Site Visit Intake</span><span class="rc-no">' + esc(r.no) + '</span></div>' +
+        '<div class="rc-title">현장 실사 접수가 완료되었습니다</div>' +
+        stepHTML(0) +
+        '<div class="rc-rows">' + rowsHTML(r) + '</div>' +
+        '<div class="rc-bot">' +
+          '<div class="rc-foot">접수번호 <b class="mono">' + esc(r.no) + '</b> · 담당자가 영업일 1일 내 연락드립니다. 실사·견적 비용은 없습니다. (프로토타입 저장값)</div>' +
+          '<div class="stamp">접수완료</div>' +
+        '</div>' +
+      '</div>' +
+    '</div>';
+  }
+
+  function renderList(){
+    var list = allRecv();
+    $("#recvCount").textContent = list.length;
+    var box = $("#recvList");
+
+    if (!list.length){
+      box.innerHTML = '<li class="empty">' +
+        '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M7 13h6"/></svg>' +
+        '아직 접수 내역이 없습니다.<br>계산기에서 조건을 만들고 바로 접수해 보세요.</li>';
+      return;
+    }
+
+    box.innerHTML = list.map(function(r){
+      if (pendingDel === r.id){
+        return '<li class="rec" data-id="' + r.id + '">' +
+          '<div class="rec-confirm"><p><b>' + esc(r.name) + '</b><br>이 접수 내역을 삭제할까요?</p>' +
+          '<button type="button" data-act="cancel">취소</button>' +
+          '<button type="button" class="yes" data-act="doDel">삭제</button></div></li>';
+      }
+      var open = openId === r.id;
+      return '<li class="rec" data-id="' + r.id + '">' +
+        '<div style="position:relative">' +
+          '<button type="button" class="rec-h" data-act="open" aria-expanded="' + (open ? "true" : "false") + '">' +
+            '<div class="rec-l1"><span class="rec-no">' + esc(r.no) + '</span><span class="badge">' + STEPS[r.status || 0] + '</span></div>' +
+            '<div class="rec-l2">' + esc(r.name) + ' <em>· ' + esc(r.type) + '</em></div>' +
+            '<div class="rec-l3">' + (r.date || "-") + ' · ' + esc(r.region) + '</div>' +
+          '</button>' +
+          '<button type="button" class="rec-del" data-act="del" aria-label="삭제">✕</button>' +
+        '</div>' +
+        (open ? '<div class="rec-detail">' + stepHTML(r.status || 0) + '<div class="rc-rows" style="border-top:0;padding-top:2px">' + rowsHTML(r) + '</div></div>' : "") +
+      '</li>';
+    }).join("");
+  }
+
+  /* ── 제출 ───────────────────────────────── */
+  function submit(e){
+    if (e) e.preventDefault();
+
+    var name = val("f-name"), city = val("f-city"), dist = val("f-dist"),
+        manager = val("f-manager"), phone = val("f-phone"), date = val("f-date"),
+        memo = val("f-memo");
+
+    var bad = false, firstBad = null;
+    if (!name){ err("e-name", true); mark("f-name", true); bad = true; firstBad = firstBad || $("#f-name"); }
+    else { err("e-name", false); mark("f-name", false); }
+
+    if (!city && !dist){ err("e-region", true); mark("f-city", true); mark("f-dist", true); bad = true; firstBad = firstBad || $("#f-city"); }
+    else { err("e-region", false); mark("f-city", false); mark("f-dist", false); }
+
+    if (!manager){ err("e-manager", true); mark("f-manager", true); bad = true; firstBad = firstBad || $("#f-manager"); }
+    else { err("e-manager", false); mark("f-manager", false); }
+
+    var digits = phone.replace(/\D/g, "");
+    if (digits.length < 9){ err("e-phone", true); mark("f-phone", true); bad = true; firstBad = firstBad || $("#f-phone"); }
+    else { err("e-phone", false); mark("f-phone", false); }
+
+    if (bad){
+      if (firstBad) firstBad.focus();
+      toast("입력하지 않은 항목이 있습니다");
+      return;
+    }
+
+    var r = compute();
+    var calcText = null;
+    if (link && (link.required != null)){
+      calcText = (link.btype && BTYPES[link.btype] ? BTYPES[link.btype].label + " " : "") +
+                 (link.parking != null ? Number(link.parking).toLocaleString("ko-KR") + "면 · " : "") +
+                 "의무 " + link.required + "대 / 부족 " + link.deficit + "대";
+    }
+
+    var memoFull = memo;
+    var checks = checkedList();
+    if (checks.length){
+      memoFull = (memo ? memo + " / " : "") + "현장 확인: " + checks.join(", ");
+    }
+
+    var rec = {
+      id: recvId(),
+      no: nextNo(),
+      createdAt: Date.now(),
+      name: name,
+      region: [city, dist].filter(Boolean).join(" "),
+      manager: manager,
+      role: role,
+      phone: fmtPhone(phone),
+      type: type,
+      brand: brand,
+      date: date || "",
+      memo: memoFull,
+      method: link && link.method ? link.method : null,
+      methodName: link && link.method && METHODS[link.method] ? METHODS[link.method].name : null,
+      calcText: calcText,
+      siteName: link && link.siteName ? link.siteName : null,
+      siteAddr: link && link.siteAddr ? link.siteAddr : null,
+      subsidyText: (link && link.subRemain != null) ? ("한도 " + link.subLimit + "대 · 기설치 " + link.subInstalled + "기 · 남은 " + link.subRemain + "대") : null,
+      lockText: link && link.lock ? link.lock : null,
+      status: 0
+    };
+
+    ls(P + "recv:" + rec.id, JSON.stringify(rec));
+
+    $("#receiptSlot").innerHTML = receiptHTML(rec);
+    $("#receiptSlot").scrollIntoView({ behavior: "smooth", block: "start" });
+
+    /* 폼 초기화 */
+    ["f-name", "f-city", "f-dist", "f-manager", "f-phone", "f-date", "f-memo"].forEach(function(id){ setVal(id, ""); });
+    setType("신규 무상설치");
+    setRole("관리소장");
+    setBrand("추천받기(무관)");
+    link = null;
+    try { sessionStorage.removeItem(P + "link"); } catch(e){ ss(P + "link", ""); }
+    try { sessionStorage.removeItem(P + "draft"); } catch(e){}
+    renderLink();
+    renderList();
+    toast(rec.no + " 접수 완료");
+  }
+
+  /* ── 토스트 ─────────────────────────────── */
+  var toastTimer = null;
+  function toast(msg){
+    var t = $("#toast");
+    t.textContent = msg;
+    t.classList.add("on");
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.classList.remove("on"); }, 2200);
+  }
+
+  /* ── 이벤트 ─────────────────────────────── */
+  $$("#tabbar .tab").forEach(function(t){
+    t.addEventListener("click", function(){ setTab(t.getAttribute("data-tab")); });
+  });
+
+  $$("#btype .opt").forEach(function(b){
+    b.addEventListener("click", function(){
+      calc.btype = b.getAttribute("data-b");
+      saveCalc();
+      renderCalc();
+    });
+  });
+
+  $("#slider").addEventListener("input", function(){
+    calc.parking = Number(this.value) || 0;
+    saveCalc();
+    renderCalc();
+  });
+  $("#parking").addEventListener("input", function(){
+    var v = parseInt(this.value, 10);
+    if (isNaN(v)) v = 0;
+    v = Math.max(0, Math.min(9999, v));
+    calc.parking = (this.value === "" ? 0 : v);
+    saveCalc();
+    renderCalc();
+  });
+  $("#parking").addEventListener("blur", function(){
+    this.value = calc.parking;
+  });
+
+  $$("[data-step]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var key = b.getAttribute("data-step");
+      var d = Number(b.getAttribute("data-d"));
+      calc[key] = Math.max(0, Math.min(99, calc[key] + d));
+      saveCalc();
+      renderCalc();
+    });
+  });
+
+  $$("[data-chk]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var id = b.getAttribute("data-chk");
+      var on = ls(P + "chk:" + id) === "1";
+      if (on) ldel(P + "chk:" + id); else ls(P + "chk:" + id, "1");
+      b.classList.toggle("on", !on);
+    });
+  });
+
+  function linkConditions(extra){
+    var r = compute();
+    var sb = subRemain(calc.parking, calc.slow, calc.fast, calc.socket);
+    var li = lockInfo(calc.evdate);
+    var lockTxt = li ? ((li.locked ? "🔒~" + ymd(li.end) : "교체 가능(" + ymd(li.end) + " 만료)") + (calc.evEst ? " (준공일 추정)" : "")) : "미확인";
+    return Object.assign({}, link || {}, {
+      btype: calc.btype,
+      parking: calc.parking,
+      required: r.required,
+      deficit: r.deficit,
+      checks: checkedList(),
+      siteName: calc.site || null,
+      siteAddr: calc.siteAddr || null,
+      subLimit: sb.limit,
+      subInstalled: sb.installed,
+      subRemain: sb.remain,
+      evdate: calc.evdate || null,
+      op: calc.op,
+      lock: lockTxt
+    }, extra || {});
+  }
+
+  $("#toRecv").addEventListener("click", function(){
+    link = linkConditions();
+    if (!link.method){ link.type = null; }
+    ss(P + "link", JSON.stringify(link));
+    renderLink();
+    saveDraft();
+    setTab("recv");
+    toast("계산 조건이 접수 폼에 담겼습니다");
+  });
+
+  $$("[data-method]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var m = b.getAttribute("data-method");
+      var meta = METHODS[m];
+      if (!meta) return;
+      link = linkConditions({ method: m, type: meta.type });
+      ss(P + "link", JSON.stringify(link));
+      setType(meta.type);
+      renderLink();
+      setTab("recv");
+      toast("‘" + meta.name + "’ 방식으로 접수합니다");
+    });
+  });
+
+  $("#linkClear").addEventListener("click", function(){
+    link = null;
+    try { sessionStorage.removeItem(P + "link"); } catch(e){}
+    renderLink();
+    toast("연동 조건을 해제했습니다");
+  });
+
+  /* ── 단지 DB 이벤트 ─────────────────────── */
+  $("#q").addEventListener("input", function(){
+    findState.q = this.value;
+    findState.open = null;
+    renderSites();
+  });
+  $("#qClear").addEventListener("click", function(){
+    findState.q = "";
+    $("#q").value = "";
+    renderSites();
+    $("#q").focus();
+  });
+  $$("#kdChips .fchip").forEach(function(b){
+    b.addEventListener("click", function(){
+      findState.kd = b.getAttribute("data-kd");
+      findState.open = null;
+      $$("#kdChips .fchip").forEach(function(x){ x.classList.toggle("on", x === b); });
+      renderSites();
+    });
+  });
+  $("#dongChips").addEventListener("click", function(e){
+    var b = e.target.closest ? e.target.closest("[data-dong]") : null;
+    if (!b) return;
+    findState.dong = b.getAttribute("data-dong");
+    findState.open = null;
+    $$("#dongChips .fchip").forEach(function(x){ x.classList.toggle("on", x === b); });
+    renderSites();
+  });
+  $("#siteList").addEventListener("click", function(e){
+    var t = e.target.closest ? e.target.closest("[data-load],[data-open],[data-apr]") : null;
+    if (!t) return;
+    var lid = t.getAttribute("data-load");
+    if (lid){ loadSite(lid); return; }
+    var ap = t.getAttribute("data-apr");
+    if (ap){ loadSiteApr(ap); return; }
+    var oid = t.getAttribute("data-open");
+    findState.open = (findState.open === oid ? null : oid);
+    renderSites();
+  });
+  $("#siteBarClear").addEventListener("click", function(){
+    calc.site = "";
+    calc.siteAddr = "";
+    saveCalc();
+    renderCalc();
+    if (link && link.siteName){
+      delete link.siteName;
+      ss(P + "link", JSON.stringify(link));
+      renderLink();
+    }
+    toast("단지 연동을 해제했습니다");
+  });
+
+  /* ── 계산기 추가 입력 ───────────────────── */
+  ["parkUp", "parkDn"].forEach(function(id){
+    var el = $("#" + id);
+    el.addEventListener("input", function(){
+      var v = parseInt(this.value, 10);
+      calc[id === "parkUp" ? "up" : "dn"] = isNaN(v) ? null : Math.max(0, Math.min(9999, v));
+      if (calc.up != null || calc.dn != null) calc.parking = (calc.up || 0) + (calc.dn || 0);
+      saveCalc();
+      renderCalc();
+    });
+  });
+  $("#cEvDate").addEventListener("change", function(){
+    calc.evdate = this.value || "";
+    calc.evEst = false;
+    saveCalc();
+    renderLock();
+  });
+  $("#opChips").addEventListener("click", function(e){
+    var b = e.target.closest ? e.target.closest("[data-op]") : null;
+    if (b) setOp(b.getAttribute("data-op"));
+  });
+
+  $$("#roles .fchip").forEach(function(b){
+    b.addEventListener("click", function(){ setRole(b.getAttribute("data-role")); });
+  });
+  $$("#types .fchip").forEach(function(b){
+    b.addEventListener("click", function(){ setType(b.getAttribute("data-type")); });
+  });
+  $$("#brands .fchip").forEach(function(b){
+    b.addEventListener("click", function(){ setBrand(b.getAttribute("data-brand")); });
+  });
+
+  $("#f-phone").addEventListener("input", function(){
+    var v = fmtPhone(this.value);
+    if (v !== this.value) this.value = v;
+    if (this.value.replace(/\D/g, "").length >= 9){ err("e-phone", false); mark("f-phone", false); }
+  });
+
+  ["f-name", "f-city", "f-dist", "f-manager", "f-phone", "f-date", "f-memo"].forEach(function(id){
+    var el = $("#" + id);
+    if (!el) return;
+    el.addEventListener("input", function(){
+      saveDraft();
+      if (id === "f-name" && el.value.trim()){ err("e-name", false); mark("f-name", false); }
+      if ((id === "f-city" || id === "f-dist") && (val("f-city") || val("f-dist"))){
+        err("e-region", false); mark("f-city", false); mark("f-dist", false);
+      }
+      if (id === "f-manager" && el.value.trim()){ err("e-manager", false); mark("f-manager", false); }
+    });
+  });
+
+  $("#form").addEventListener("submit", submit);
+
+  $("#recvList").addEventListener("click", function(e){
+    var btn = e.target.closest ? e.target.closest("[data-act]") : null;
+    if (!btn) return;
+    var li = btn.closest(".rec");
+    if (!li) return;
+    var id = li.getAttribute("data-id");
+    var act = btn.getAttribute("data-act");
+
+    if (act === "open"){
+      openId = (openId === id ? null : id);
+      pendingDel = null;
+      renderList();
+    } else if (act === "del"){
+      pendingDel = id;
+      openId = null;
+      renderList();
+    } else if (act === "cancel"){
+      pendingDel = null;
+      renderList();
+    } else if (act === "doDel"){
+      var rec = null;
+      try { rec = JSON.parse(ls(P + "recv:" + id)); } catch(err2){}
+      ldel(P + "recv:" + id);
+      pendingDel = null;
+      if (rec && $("#receiptSlot").innerHTML.indexOf(rec.no) >= 0) $("#receiptSlot").innerHTML = "";
+      renderList();
+      toast("접수 내역을 삭제했습니다");
+    }
+  });
+
+  /* ── 시작 ───────────────────────────────── */
+  $("#f-date").min = todayStr(0);
+  loadDraft();
+  setRole(role);
+  setType(type);
+  setBrand(brand);
+  buildDongChips();
+  buildOps();
+  renderSites();
+  $("#cEvDate").value = calc.evdate || "";
+  renderCalc();
+  renderLink();
+  renderList();
+
+  var savedTab = ss(P + "tab");
+  if (savedTab && document.querySelector('.pane[data-pane="' + savedTab + '"]')) setTab(savedTab, true);
+})();
+</script>
+</body>
+</html>
