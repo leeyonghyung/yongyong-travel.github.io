@@ -1,0 +1,1261 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>승계핏 — 렌트·리스 승계</title>
+<style>
+  :root{
+    --paper:#F1EDE3;
+    --paper-2:#FBF8F1;
+    --ink:#16181C;
+    --ink-2:#5C6066;
+    --line:rgba(22,24,28,.14);
+    --amber:#FF5A1F;
+    --amber-ink:#C23C08;
+    --amber-soft:rgba(255,90,31,.11);
+    --mint:#0B6B4E;
+    --mint-soft:rgba(11,107,78,.10);
+    --teal:#0D5A6B;
+    --teal-ink:#0A4A58;
+    --teal-soft:rgba(13,90,107,.10);
+    --disp:"Black Han Sans",Pretendard,sans-serif;
+    --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+    --shadow:0 1px 0 rgba(22,24,28,.05),0 10px 26px -20px rgba(22,24,28,.7);
+    --radius:16px;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --paper:#0F1012;
+      --paper-2:#18191D;
+      --ink:#EFEBE1;
+      --ink-2:#9C9EA4;
+      --line:rgba(239,235,225,.16);
+      --amber:#FF7B49;
+      --amber-ink:#FFA585;
+      --amber-soft:rgba(255,123,73,.15);
+      --mint:#4ED2A4;
+      --mint-soft:rgba(78,210,164,.13);
+      --teal:#5FC8DC;
+      --teal-ink:#8FDCEB;
+      --teal-soft:rgba(95,200,220,.13);
+      --shadow:0 1px 0 rgba(0,0,0,.5),0 12px 30px -22px #000;
+    }
+  }
+
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo",sans-serif;
+    font-size:15px;line-height:1.5;
+    padding-bottom:calc(30px + env(safe-area-inset-bottom));
+  }
+  h1,h2,h3,h4,p{margin:0}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  .wrap{max-width:560px;margin:0 auto;padding:0 16px}
+
+  /* ── header ─────────────────────────────── */
+  .hdr{position:relative;overflow:hidden;background:#121317;color:#F3EFE6;padding:16px 0 0}
+  .hdr::before{content:"";position:absolute;inset:0;
+    background:repeating-linear-gradient(115deg,rgba(255,255,255,.03) 0 1px,transparent 1px 9px);
+    pointer-events:none}
+  .hdr-gauge{position:absolute;right:-52px;top:-26px;width:196px;height:196px;opacity:.42;pointer-events:none}
+  .hdr-in{position:relative;padding-bottom:14px}
+  .hdr-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .kicker{font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.18em;color:rgba(243,239,230,.55)}
+  .proto{font-size:10px;font-weight:800;letter-spacing:.01em;color:#121317;background:#FFD8A8;border-radius:999px;padding:4px 9px;white-space:nowrap}
+  .brand{display:flex;align-items:flex-end;gap:8px;margin-top:12px}
+  .brand-name{font-family:var(--disp);font-size:34px;line-height:1;letter-spacing:.01em}
+  .brand-name i{font-style:normal;color:var(--amber)}
+  .brand-sub{font-size:11.5px;font-weight:700;color:rgba(243,239,230,.62);padding-bottom:4px}
+  .hdr-desc{font-size:12.5px;color:rgba(243,239,230,.72);margin-top:8px;line-height:1.45;max-width:24em}
+  .hdr-stats{display:flex;gap:0;margin-top:14px;border-top:1px solid rgba(243,239,230,.14);padding-top:10px}
+  .hdr-stats div{flex:1;min-width:0;padding-right:8px}
+  .hdr-stats div+div{border-left:1px solid rgba(243,239,230,.14);padding-left:10px}
+  .hdr-stats b{display:block;font-family:var(--mono);font-size:14px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .hdr-stats span{display:block;font-size:9.5px;font-weight:700;color:rgba(243,239,230,.5);margin-top:1px}
+
+  /* ── tabs ───────────────────────────────── */
+  .tabs{position:sticky;top:0;z-index:30;background:var(--paper);border-bottom:1px solid var(--line)}
+  .tabs-in{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px;scrollbar-width:none}
+  .tabs-in::-webkit-scrollbar{display:none}
+  .tab{flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;padding:9px 12px;border-radius:999px;
+    font-size:13px;font-weight:800;color:var(--ink-2);border:1px solid var(--line);white-space:nowrap;transition:.16s}
+  .tab .ti{font-size:13px}
+  .tab.is-on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .tab .cnt{font-family:var(--mono);font-size:11px;opacity:.7}
+
+  /* ── panes ──────────────────────────────── */
+  .pane{display:none;padding-top:18px}
+  .pane.is-on{display:block;animation:fade .25s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+  .sec-kicker{font-family:var(--mono);font-size:10px;font-weight:800;letter-spacing:.16em;color:var(--amber-ink)}
+  .sec-head h1,.sec-head h2{font-family:var(--disp);font-size:23px;line-height:1.2;letter-spacing:-.01em;margin:6px 0 6px}
+  .sec-head p{font-size:13px;color:var(--ink-2);line-height:1.55}
+
+  /* ── form ───────────────────────────────── */
+  .card{background:var(--paper-2);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
+  .fld{display:block;margin-bottom:17px}
+  .fld:last-child{margin-bottom:0}
+  .fld-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+  .fld-l{display:block;font-size:12.5px;font-weight:800;color:var(--ink-2)}
+  .fld-v{font-size:11.5px;font-weight:700;color:var(--ink-2);white-space:nowrap}
+  .fld-v b{font-family:var(--mono);font-size:15px;font-weight:800;color:var(--ink);letter-spacing:-.02em}
+  input[type=text],input[type=number]{
+    display:block;width:100%;margin-top:7px;padding:12px 13px;border-radius:12px;
+    border:1px solid var(--line);background:var(--paper);color:var(--ink);
+    font-family:Pretendard,sans-serif;font-size:15px;font-weight:700;
+  }
+  input[type=text]:focus,input[type=number]:focus{outline:2px solid var(--amber);outline-offset:-1px}
+  input.inp-sm{margin-top:8px;font-family:var(--mono)}
+  input[type=range]{
+    -webkit-appearance:none;appearance:none;width:100%;height:30px;margin-top:6px;background:transparent;
+  }
+  input[type=range]::-webkit-slider-runnable-track{
+    height:6px;border-radius:99px;
+    background:linear-gradient(90deg,var(--amber) var(--fill,50%),var(--line) var(--fill,50%));
+  }
+  input[type=range]::-webkit-slider-thumb{
+    -webkit-appearance:none;width:22px;height:22px;border-radius:50%;margin-top:-8px;
+    background:var(--paper-2);border:3px solid var(--amber);box-shadow:0 2px 6px rgba(0,0,0,.22);
+  }
+  input[type=range]::-moz-range-track{height:6px;border-radius:99px;background:var(--line)}
+  input[type=range]::-moz-range-thumb{width:18px;height:18px;border:3px solid var(--amber);border-radius:50%;background:var(--paper-2)}
+  .seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px;padding:4px;background:var(--paper);border:1px solid var(--line);border-radius:12px}
+  .seg-b{padding:10px;border-radius:9px;font-size:13.5px;font-weight:800;color:var(--ink-2);transition:.15s}
+  .seg-b.is-on{background:var(--ink);color:var(--paper)}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .chips button{padding:7px 11px;border-radius:9px;border:1px solid var(--line);background:var(--paper);
+    font-size:12.5px;font-weight:800;color:var(--ink-2);font-family:var(--mono)}
+  .chips button.is-on{background:var(--amber-soft);border-color:var(--amber);color:var(--amber-ink)}
+
+  /* ── result slip ────────────────────────── */
+  .result{margin-top:20px}
+  .slipwrap{filter:drop-shadow(0 10px 22px rgba(20,20,20,.10))}
+  .slip{background:var(--paper-2);border:1px solid var(--line);border-bottom:0;border-radius:18px 18px 0 0;padding:16px 16px 0}
+  .teeth{height:10px;background:var(--paper-2);border-left:1px solid var(--line);border-right:1px solid var(--line);
+    -webkit-mask-image:radial-gradient(circle at 6px 10px,#0000 5.3px,#000 5.6px);
+    -webkit-mask-size:12px 10px;-webkit-mask-repeat:repeat-x;-webkit-mask-position:0 0;
+    mask-image:radial-gradient(circle at 6px 10px,#0000 5.3px,#000 5.6px);
+    mask-size:12px 10px;mask-repeat:repeat-x;mask-position:0 0}
+  .slip-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .slip-tag{font-family:var(--mono);font-size:10px;font-weight:800;letter-spacing:.16em;color:var(--ink-2)}
+  .slip-no{font-family:var(--mono);font-size:10px;font-weight:700;color:var(--ink-2);opacity:.7}
+  .slip-cond{font-size:12px;font-weight:700;color:var(--ink-2);margin-top:6px;padding-bottom:12px;border-bottom:1px dashed var(--line);line-height:1.45}
+  .hero{padding:14px 0 14px;border-bottom:1px dashed var(--line)}
+  .hero-k{font-family:var(--mono);font-size:10px;font-weight:800;letter-spacing:.14em;color:var(--ink-2)}
+  .hero-n{font-family:var(--disp);font-size:50px;line-height:1;letter-spacing:-.02em;margin-top:4px;color:var(--ink);
+    transition:color .2s}
+  .hero-n em{font-style:normal;font-family:Pretendard,sans-serif;font-size:15px;font-weight:900;letter-spacing:0;margin-left:5px}
+  .hero-n.loss{color:var(--amber-ink)}
+  .hero-c{font-size:11.5px;color:var(--ink-2);margin-top:6px;line-height:1.45}
+  .rows{padding:8px 0 2px}
+  .row{display:flex;align-items:baseline;gap:6px;padding:6px 0;font-size:12.5px}
+  .row .lbl{color:var(--ink-2);flex:0 0 auto;max-width:70%}
+  .row .dots{flex:1 1 auto;min-width:8px;border-bottom:1px dotted var(--line);transform:translateY(-3px)}
+  .row .val{font-family:var(--mono);font-size:13px;font-weight:800;white-space:nowrap;letter-spacing:-.02em}
+  .row .val.neg{color:var(--ink-2)}
+  .row.total{margin-top:4px;padding-top:9px;border-top:1px solid var(--line)}
+  .row.total .lbl{color:var(--ink);font-weight:800;font-size:13px}
+  .row.total .val{font-size:14px}
+  .row.save .val{color:var(--mint)}
+  .fine{font-size:10.5px;color:var(--ink-2);opacity:.85;line-height:1.5;margin-top:6px}
+  .duo{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px 0 4px;border-top:1px dashed var(--line);margin-top:8px}
+  .tile{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px;min-width:0}
+  .tile-l{display:block;font-size:10.5px;font-weight:800;color:var(--ink-2)}
+  .tile b{display:block;font-family:var(--mono);font-size:18px;font-weight:800;letter-spacing:-.03em;margin-top:3px;white-space:nowrap}
+  .tile b em{font-style:normal;font-size:10.5px;font-weight:800;margin-left:1px}
+  .tile-h{display:block;font-size:10px;color:var(--ink-2);margin-top:2px;line-height:1.35}
+  .meter{padding:12px 0 18px}
+  .meter-top{display:flex;align-items:baseline;justify-content:space-between;font-size:11px;font-weight:800;color:var(--ink-2)}
+  .meter-top b{font-family:var(--mono);font-size:12px;color:var(--ink)}
+  .meter-bar{height:8px;border-radius:99px;background:var(--line);margin-top:6px;overflow:hidden}
+  .meter-bar i{display:block;height:100%;width:20%;border-radius:99px;
+    background:linear-gradient(90deg,var(--teal),var(--mint));transition:width .4s cubic-bezier(.2,.8,.2,1)}
+  .meter-ends{display:flex;justify-content:space-between;font-family:var(--mono);font-size:9px;color:var(--ink-2);opacity:.7;margin-top:3px}
+
+  /* ── buttons ────────────────────────────── */
+  .btn-main{display:block;width:100%;margin-top:18px;padding:16px;border-radius:14px;
+    background:var(--amber);color:#1B1008;font-size:15px;font-weight:900;letter-spacing:-.01em;
+    box-shadow:0 10px 24px -14px rgba(255,90,31,.9);transition:transform .12s}
+  .btn-main:active{transform:scale(.985)}
+  .btn-ghost{display:block;width:100%;margin-top:8px;padding:13px;border-radius:12px;
+    border:1px solid var(--line);background:var(--paper);color:var(--ink-2);font-size:13px;font-weight:800}
+  .btn-ghost.sm{padding:11px;font-size:12.5px}
+  .cta-note{font-size:11.5px;color:var(--ink-2);text-align:center;margin-top:8px;line-height:1.45}
+
+  /* ── listing list ───────────────────────── */
+  .filters{display:flex;gap:6px;overflow-x:auto;margin:14px -16px 12px;padding:2px 16px 4px;scrollbar-width:none}
+  .filters::-webkit-scrollbar{display:none}
+  .chip{flex:0 0 auto;padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:var(--paper-2);
+    font-size:12.5px;font-weight:800;color:var(--ink-2);white-space:nowrap}
+  .chip.is-on{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+  .chip b{font-family:var(--mono);font-size:11px;opacity:.65;margin-left:3px}
+  .list{min-width:0}
+  .car{position:relative;overflow:hidden;background:var(--paper-2);border:1px solid var(--line);border-radius:16px;
+    padding:14px 14px 12px 18px;margin-bottom:12px;box-shadow:var(--shadow);transition:transform .12s}
+  .car:active{transform:scale(.993)}
+  .car::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--amber)}
+  .car[data-type="lease"]::before{background:var(--teal)}
+  .car-tags{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+  .ttype{font-size:10.5px;font-weight:900;padding:3px 8px;border-radius:6px;letter-spacing:.01em}
+  .ttype.rent{background:var(--amber-soft);color:var(--amber-ink)}
+  .ttype.lease{background:var(--teal-soft);color:var(--teal-ink)}
+  .badge-sample{font-size:9.5px;font-weight:800;color:var(--ink-2);border:1px dashed var(--line);padding:3px 7px;border-radius:6px}
+  .badge-mine{font-size:9.5px;font-weight:900;color:var(--paper);background:var(--ink);padding:3px 7px;border-radius:6px}
+  .car-x{position:absolute;right:8px;top:8px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;
+    font-size:11px;color:var(--ink-2);background:var(--paper);border:1px solid var(--line);z-index:2}
+  .car h3{font-size:15.5px;font-weight:900;letter-spacing:-.02em;margin-top:8px;line-height:1.3}
+  .car-meta{font-size:11.5px;color:var(--ink-2);margin-top:2px}
+  .car-price{display:flex;align-items:baseline;gap:7px;margin-top:11px;flex-wrap:wrap}
+  .was{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--ink-2);text-decoration:line-through;text-decoration-thickness:1.5px}
+  .arrow{font-size:11px;color:var(--ink-2);opacity:.7}
+  .now{display:inline-flex;align-items:baseline;gap:3px}
+  .now span{font-size:10px;font-weight:900;color:var(--ink-2);letter-spacing:.04em;margin-right:1px}
+  .now b{font-family:var(--mono);font-size:27px;font-weight:800;letter-spacing:-.04em;line-height:1;color:var(--ink)}
+  .now em{font-style:normal;font-size:11px;font-weight:800;color:var(--ink-2)}
+  .car-chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+  .car-chips span{font-size:10.5px;font-weight:800;color:var(--ink-2);background:var(--paper);border:1px solid var(--line);border-radius:7px;padding:4px 7px;white-space:nowrap}
+  .car-chips .sup{color:var(--amber-ink);border-color:rgba(255,90,31,.35);background:var(--amber-soft)}
+  .car-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:11px;padding-top:10px;border-top:1px dashed var(--line)}
+  .esc-badge{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:900;color:var(--mint)}
+  .esc-badge svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .more{font-size:11px;font-weight:800;color:var(--ink-2)}
+  .empty{padding:26px 14px;text-align:center;color:var(--ink-2);font-size:13px;border:1px dashed var(--line);border-radius:14px}
+
+  /* ── escrow ─────────────────────────────── */
+  .esc-head{position:relative;overflow:hidden;background:var(--paper-2);border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:var(--shadow);transition:padding-right .3s}
+  .esc-head.done{padding-right:104px}
+  .esc-watermark{position:absolute;right:-6px;bottom:-14px;width:96px;height:96px;stroke:var(--line);fill:none;stroke-width:1.4;pointer-events:none}
+  .esc-k{font-family:var(--mono);font-size:9.5px;font-weight:800;letter-spacing:.16em;color:var(--ink-2)}
+  .esc-head h3{font-size:16px;font-weight:900;letter-spacing:-.02em;margin-top:5px;line-height:1.3;max-width:80%}
+  .esc-meta{font-size:11.5px;color:var(--ink-2);margin-top:3px}
+  .esc-prog{display:flex;align-items:center;gap:10px;margin-top:13px}
+  .esc-track{flex:1;height:7px;border-radius:99px;background:var(--line);overflow:hidden}
+  .esc-track i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--mint));transition:width .45s cubic-bezier(.2,.8,.2,1)}
+  .esc-step{font-family:var(--mono);font-size:10.5px;font-weight:800;color:var(--ink-2);white-space:nowrap}
+  .stamp{position:absolute;right:12px;top:12px;width:84px;height:84px;border-radius:50%;border:2px dashed var(--mint);
+    color:var(--mint);display:grid;place-content:center;text-align:center;
+    font-family:var(--disp);font-size:16px;line-height:1.1;transform:rotate(-12deg) scale(1.7);opacity:0;
+    transition:transform .55s cubic-bezier(.2,1.5,.4,1),opacity .35s;pointer-events:none;
+    background:var(--paper-2);background:color-mix(in srgb,var(--paper-2) 90%,transparent)}
+  .stamp span{display:block;font-family:var(--mono);font-size:7.5px;letter-spacing:.16em;margin-top:3px}
+  .stamp.on{transform:rotate(-12deg) scale(1);opacity:1}
+  .steps{margin-top:18px}
+  .step{display:flex;gap:12px;position:relative;padding-bottom:18px}
+  .step:last-child{padding-bottom:0}
+  .rail{position:relative;flex:0 0 26px;display:flex;justify-content:center}
+  .dot{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;z-index:1;
+    font-family:var(--mono);font-size:11px;font-weight:800;background:var(--paper-2);
+    border:1px solid var(--line);color:var(--ink-2)}
+  .step.done .dot{background:var(--mint);border-color:var(--mint);color:#04160F}
+  .step.now .dot{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+  .step:not(:last-child) .rail::after{content:"";position:absolute;top:26px;bottom:-18px;left:50%;width:1px;background:var(--line);transform:translateX(-50%)}
+  .step.done:not(:last-child) .rail::after{background:var(--mint)}
+  .step-body{flex:1;min-width:0;padding-top:2px}
+  .step.wait .step-body{opacity:.45}
+  .step-top{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+  .step-top h4{font-size:14px;font-weight:900;letter-spacing:-.01em}
+  .tag{font-size:9px;font-weight:900;padding:2px 6px;border-radius:5px;letter-spacing:.02em}
+  .tag.done{background:var(--mint-soft);color:var(--mint)}
+  .tag.now{background:var(--amber-soft);color:var(--amber-ink)}
+  .tag.wait{background:var(--paper-2);color:var(--ink-2);border:1px solid var(--line)}
+  .step-d{font-size:12px;color:var(--ink-2);margin-top:3px;line-height:1.5}
+  .btn-step{display:block;width:100%;margin-top:10px;padding:13px;border-radius:11px;background:var(--ink);color:var(--paper);font-size:13.5px;font-weight:900;transition:transform .12s}
+  .btn-step:active{transform:scale(.99)}
+  .amount{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--amber-soft);font-size:12px;font-weight:700;color:var(--amber-ink);
+    display:flex;justify-content:space-between;align-items:baseline}
+  .amount b{font-family:var(--mono);font-size:15px;font-weight:800}
+  .ck-head{display:flex;justify-content:space-between;align-items:baseline;margin-top:12px;font-size:11px;font-weight:900;color:var(--ink-2)}
+  .ck-head b{font-family:var(--mono);font-size:12px;color:var(--ink)}
+  .cks{display:grid;gap:6px;margin-top:7px}
+  .ck{display:flex;align-items:center;gap:9px;padding:10px 11px;border-radius:10px;border:1px solid var(--line);
+    background:var(--paper);font-size:12.5px;font-weight:700;color:var(--ink-2);text-align:left;transition:.15s}
+  .ck.on{border-color:var(--mint);background:var(--mint-soft);color:var(--ink)}
+  .ck-box{flex:0 0 18px;width:18px;height:18px;border-radius:5px;border:1px solid var(--line);display:grid;place-items:center;font-size:11px;font-weight:900}
+  .ck.on .ck-box{background:var(--mint);border-color:var(--mint);color:#04160F}
+  .ck-warn{margin-top:8px;font-size:11.5px;font-weight:800;color:var(--amber-ink);background:var(--amber-soft);padding:8px 10px;border-radius:9px;line-height:1.45}
+  .step-btns{margin-top:10px}
+  .fail{margin-top:12px;padding:12px;border-radius:12px;border:1px dashed var(--amber);background:var(--amber-soft)}
+  .fail b{display:block;font-size:12.5px;font-weight:900;color:var(--amber-ink)}
+  .fail p{font-size:11.5px;color:var(--ink-2);line-height:1.5;margin-top:4px}
+  .fail .btn-ghost{margin-top:9px;background:transparent}
+  .link{display:block;margin-top:10px;font-size:11.5px;font-weight:800;color:var(--ink-2);text-decoration:underline;text-underline-offset:2px}
+  .settle{margin-top:10px;border:1px solid var(--line);border-radius:11px;background:var(--paper);padding:4px 11px}
+  .settle .row{font-size:12px}
+  .settle .row .lbl{max-width:75%}
+
+  /* ── sheet ──────────────────────────────── */
+  .sheet{position:fixed;inset:0;z-index:80;display:flex;align-items:flex-end;justify-content:center}
+  .sheet[hidden]{display:none}
+  .sheet-bg{position:absolute;inset:0;background:rgba(8,8,10,.48);opacity:0;transition:opacity .22s}
+  .sheet.open .sheet-bg{opacity:1}
+  .sheet-panel{position:relative;width:100%;max-width:560px;background:var(--paper);border-top-left-radius:22px;border-top-right-radius:22px;
+    padding:10px 18px calc(22px + env(safe-area-inset-bottom));max-height:88vh;overflow-y:auto;-webkit-overflow-scrolling:touch;
+    transform:translateY(100%);transition:transform .28s cubic-bezier(.2,.8,.2,1);border-top:1px solid var(--line)}
+  .sheet.open .sheet-panel{transform:translateY(0)}
+  .grab{width:38px;height:4px;border-radius:99px;background:var(--line);margin:0 auto 12px}
+  .sheet-x{position:absolute;right:12px;top:12px;width:32px;height:32px;border-radius:50%;background:var(--paper-2);
+    border:1px solid var(--line);display:grid;place-items:center;font-size:13px;color:var(--ink-2);z-index:2}
+  .sheet h2{font-family:var(--disp);font-size:22px;line-height:1.2;letter-spacing:-.01em;margin-top:6px;padding-right:34px}
+  .sheet .sub{font-size:11.5px;color:var(--ink-2);margin-top:5px}
+  .sect{margin-top:16px}
+  .sect-k{font-family:var(--mono);font-size:9.5px;font-weight:800;letter-spacing:.15em;color:var(--ink-2)}
+  .mtable{margin-top:7px;border:1px solid var(--line);border-radius:12px;background:var(--paper-2);padding:4px 12px}
+  .mtable .row{font-size:12.5px;padding:7px 0}
+  .mtable .row.total{background:none}
+  .speclist{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px}
+  .spec{background:var(--paper-2);border:1px solid var(--line);border-radius:10px;padding:9px 10px;min-width:0}
+  .spec span{display:block;font-size:9.5px;font-weight:800;color:var(--ink-2);letter-spacing:.03em}
+  .spec b{display:block;font-size:12.5px;font-weight:900;margin-top:2px;letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .notice{margin-top:12px;font-size:11px;color:var(--ink-2);line-height:1.5;background:var(--paper-2);border:1px dashed var(--line);border-radius:10px;padding:10px}
+  .alt{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}
+  .alt:last-child{border-bottom:0}
+  .alt h4{font-size:13px;font-weight:900}
+  .alt p{font-size:10.5px;color:var(--ink-2);margin-top:2px}
+  .alt b{font-family:var(--mono);font-size:14px;font-weight:800;white-space:nowrap}
+  .alt .tagline{display:inline-block;margin-top:4px;font-size:9.5px;font-weight:900;color:var(--mint);background:var(--mint-soft);padding:2px 6px;border-radius:5px}
+
+  /* ── toast ──────────────────────────────── */
+  .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translate(-50%,16px);
+    z-index:95;display:flex;align-items:center;gap:12px;max-width:calc(100% - 28px);
+    background:#17181C;color:#F3EFE6;font-size:12.5px;font-weight:700;padding:12px 15px;border-radius:12px;
+    box-shadow:0 14px 32px -14px rgba(0,0,0,.75);opacity:0;pointer-events:none;transition:.25s}
+  .toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+  .toast button{color:#FFB48F;font-weight:900;font-size:12.5px;white-space:nowrap;text-decoration:underline;text-underline-offset:2px}
+  .foot{margin-top:26px;text-align:center;font-size:10.5px;color:var(--ink-2);opacity:.8;line-height:1.6}
+
+  @media (min-width:800px){
+    .wrap{max-width:940px}
+    .hdr-in{padding-top:4px}
+    .brand-name{font-size:40px}
+    .calc-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+    .calc-grid .result{margin-top:0}
+    .list{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+    .car{margin-bottom:0}
+    .filters{margin-left:0;margin-right:0;padding-left:0;padding-right:0}
+    .sheet{align-items:center}
+    .sheet-panel{border-radius:20px;max-width:620px;padding-top:16px;transform:translateY(18px) scale(.98)}
+    .sheet.open .sheet-panel{transform:none}
+    .grab{display:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <svg class="hdr-gauge" viewBox="0 0 200 200" aria-hidden="true">
+    <circle cx="100" cy="100" r="78" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="12"
+      stroke-dasharray="245 245" transform="rotate(135 100 100)"/>
+    <circle cx="100" cy="100" r="78" fill="none" stroke="#FF5A1F" stroke-width="12"
+      stroke-dasharray="132 245" stroke-linecap="round" transform="rotate(135 100 100)"/>
+  </svg>
+  <div class="wrap hdr-in">
+    <div class="hdr-top">
+      <span class="kicker">LEASE TRANSFER · PROTO</span>
+      <span class="proto">프로토타입 · 샘플 데이터</span>
+    </div>
+    <div class="brand">
+      <h1 class="brand-name">승계핏<i>.</i></h1>
+      <span class="brand-sub">단기 · 실부담 렌트/리스 승계</span>
+    </div>
+    <p class="hdr-desc">해지 위약금과 승계지원금, 숫자로 먼저 비교하고 넘기세요.</p>
+    <div class="hdr-stats">
+      <div><b id="hCount">4대</b><span>진행 매물</span></div>
+      <div><b id="hAvg">73만</b><span>평균 실부담</span></div>
+      <div><b>에스크로</b><span>지원금 안전 정산</span></div>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs">
+  <div class="wrap tabs-in">
+    <button class="tab is-on" data-tab="1"><span class="ti">🧮</span>손익 계산기</button>
+    <button class="tab" data-tab="2"><span class="ti">🚘</span>실부담 매물<span class="cnt" id="tabCnt">4</span></button>
+    <button class="tab" data-tab="3"><span class="ti">🛡️</span>에스크로</button>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <!-- ── TAB 1 ─────────────────────────────── -->
+  <section class="pane is-on" id="pane1">
+    <div class="sec-head">
+      <span class="sec-kicker">FOR SELLER · 넘기는 분</span>
+      <h2>위약금 vs 지원금, 얼마 아끼는지</h2>
+      <p>숫자만 바꿔 보세요. 해지하면 나가는 돈과 승계로 넘길 때 아끼는 돈이 바로 계산됩니다.</p>
+    </div>
+
+    <div class="calc-grid">
+      <div class="card form">
+        <label class="fld">
+          <span class="fld-l">차종명</span>
+          <input id="fModel" type="text" placeholder="예: 테슬라 모델Y RWD" autocomplete="off" spellcheck="false">
+        </label>
+
+        <div class="fld">
+          <span class="fld-l">계약 유형</span>
+          <div class="seg" id="fType">
+            <button type="button" class="seg-b" data-v="rent">장기렌트</button>
+            <button type="button" class="seg-b" data-v="lease">운용리스</button>
+          </div>
+        </div>
+
+        <div class="fld">
+          <div class="fld-top"><span class="fld-l">월 납입금</span><span class="fld-v"><b id="fMonthlyOut">68</b>만 원</span></div>
+          <input id="fMonthlyRange" type="range" min="20" max="200" step="1" value="68">
+        </div>
+
+        <div class="fld">
+          <div class="fld-top"><span class="fld-l">잔여 개월</span><span class="fld-v"><b id="fMonthsOut">24</b>개월</span></div>
+          <input id="fMonthsRange" type="range" min="1" max="48" step="1" value="24">
+        </div>
+
+        <div class="fld">
+          <div class="fld-top"><span class="fld-l">중도해지 위약금률</span><span class="fld-v"><b id="fRateOut">25</b>%</span></div>
+          <div class="chips" id="fRate">
+            <button type="button" data-v="20">20%</button>
+            <button type="button" data-v="25">25%</button>
+            <button type="button" data-v="30">30%</button>
+            <button type="button" data-v="35">35%</button>
+            <button type="button" data-v="custom">직접</button>
+          </div>
+          <input id="fRateCustom" class="inp-sm" type="number" inputmode="numeric" min="0" max="100" step="1" placeholder="위약금률 직접 입력 (예: 28)" hidden>
+        </div>
+
+        <div class="fld">
+          <div class="fld-top"><span class="fld-l">내가 줄 승계지원금</span><span class="fld-v"><b id="fSupportOut">150</b>만 원</span></div>
+          <input id="fSupportRange" type="range" min="0" max="500" step="5" value="150">
+          <div class="chips" id="fSupportChips">
+            <button type="button" data-v="0">0</button>
+            <button type="button" data-v="50">50만</button>
+            <button type="button" data-v="100">100만</button>
+            <button type="button" data-v="150">150만</button>
+            <button type="button" data-v="200">200만</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="result">
+        <div class="slipwrap">
+          <div class="slip">
+            <div class="slip-top">
+              <span class="slip-tag">승계 정산서</span>
+              <span class="slip-no" id="rNo">SF-1208-01</span>
+            </div>
+            <div class="slip-cond" id="rCond">테슬라 모델Y RWD · 장기렌트 · 잔여 24개월</div>
+
+            <div class="hero">
+              <span class="hero-k">해지 대비 순절약</span>
+              <div class="hero-n" id="rSaveWrap"><span id="rSave">228</span><em>만 원</em></div>
+              <p class="hero-c" id="rSaveCap">해지 위약금보다 이만큼 덜 나갑니다.</p>
+            </div>
+
+            <div class="rows">
+              <div class="row"><span class="lbl">① 그냥 중도해지 시 위약금</span><i class="dots"></i><span class="val" id="rPenalty">408만</span></div>
+              <div class="row"><span class="lbl">② 승계 지원금(내가 부담)</span><i class="dots"></i><span class="val neg" id="rSupport">-150만</span></div>
+              <div class="row"><span class="lbl">③ 대행·서류 수수료(가정)</span><i class="dots"></i><span class="val neg" id="rFee">-30만</span></div>
+              <div class="row total"><span class="lbl">④ 승계로 나가는 총비용</span><i class="dots"></i><span class="val" id="rCost">180만</span></div>
+              <div class="row total save"><span class="lbl">⑤ 해지보다 남는 돈</span><i class="dots"></i><span class="val" id="rNet">+228만</span></div>
+            </div>
+
+            <p class="fine" id="rFormula">위약금 = 68만 × 24개월 × 25% = 408만 원 (샘플 계산식, 실제 위약금은 캐피탈 약관에 따릅니다)</p>
+
+            <div class="duo">
+              <div class="tile">
+                <span class="tile-l">빠른 매칭 지원금</span>
+                <b id="rRec">122~204<em>만</em></b>
+                <span class="tile-h" id="rRecHint">위약금의 30~50% 수준</span>
+              </div>
+              <div class="tile">
+                <span class="tile-l">양수인 실부담 월</span>
+                <b id="rReal">61.8<em>만</em></b>
+                <span class="tile-h" id="rRealHint">지원금 150만 ÷ 24개월 반영</span>
+              </div>
+            </div>
+
+            <div class="meter">
+              <div class="meter-top"><span>빠른 매칭 가능성</span><b id="rSpeed">3일 내</b></div>
+              <div class="meter-bar"><i id="rSpeedBar"></i></div>
+              <div class="meter-ends"><span>4주 이상</span><span>당일</span></div>
+            </div>
+          </div>
+          <div class="teeth"></div>
+        </div>
+
+        <button class="btn-main" id="btnAdd">매물 리스트에 테스트 등록</button>
+        <p class="cta-note">입력한 차량이 ‘받는 분’ 화면에 실부담 매물로 바로 올라갑니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── TAB 2 ─────────────────────────────── -->
+  <section class="pane" id="pane2">
+    <div class="sec-head">
+      <span class="sec-kicker">FOR BUYER · 받는 분</span>
+      <h2>실부담 매물 리스트</h2>
+      <p>명목 월납입금이 아니라 지원금까지 반영한 ‘진짜 월 납입금’으로 비교하세요.</p>
+    </div>
+    <div class="filters" id="filters">
+      <button class="chip is-on" data-f="all">전체 <b id="cntAll">4</b></button>
+      <button class="chip" data-f="rent">장기렌트</button>
+      <button class="chip" data-f="lease">리스</button>
+      <button class="chip" data-f="big">지원금 150만↑</button>
+    </div>
+    <div class="list" id="list"></div>
+    <p class="fine" style="text-align:center;margin-top:4px">샘플 매물은 실제 계약이 아니며 금액은 예시입니다 · 에스크로 정산은 프로토타입 시연입니다.</p>
+  </section>
+
+  <!-- ── TAB 3 ─────────────────────────────── -->
+  <section class="pane" id="pane3">
+    <div class="sec-head">
+      <span class="sec-kicker">ESCROW · 5 STEPS</span>
+      <h2>에스크로 진행 트래커</h2>
+      <p>지원금을 먼저 맡기고, 캐피탈 승인 뒤에 넘어갑니다. 단계를 눌러 직접 진행해 보세요.</p>
+    </div>
+
+    <div class="esc-head">
+      <svg class="esc-watermark" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 3l7 3v5.5c0 4.3-2.9 7.8-7 9.5-4.1-1.7-7-5.2-7-9.5V6l7-3z"/>
+        <path d="M8.8 12.2l2.2 2.2 4.2-4.4"/>
+      </svg>
+      <span class="esc-k">ESCROW NO. SF-1208-01</span>
+      <h3 id="escName">테슬라 모델Y RWD 주니퍼</h3>
+      <p class="esc-meta" id="escMeta">장기렌트 · 잔여 24개월 · 지원금 150만 원</p>
+      <div class="esc-prog">
+        <div class="esc-track"><i id="escBar"></i></div>
+        <span class="esc-step" id="escStep">1 / 5 단계</span>
+      </div>
+      <div class="stamp" id="escStamp">승계 성사<span>COMPLETE</span></div>
+    </div>
+
+    <div class="steps" id="escSteps"></div>
+    <button class="link" data-act="reset" style="margin-left:38px">처음부터 다시 체험</button>
+  </section>
+
+  <p class="foot">승계핏 · 프로토타입 화면입니다<br>실제 심사·결제·계약은 일어나지 않습니다</p>
+</main>
+
+<div class="sheet" id="sheet" hidden>
+  <div class="sheet-bg" data-act="close"></div>
+  <div class="sheet-panel" id="sheetPanel">
+    <div class="grab"></div>
+    <button class="sheet-x" data-act="close" aria-label="닫기">✕</button>
+    <div id="sheetBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  var LS = window.localStorage, SS = window.sessionStorage;
+  var FEE = 30; // 승계 대행·서류 수수료 가정(만 원)
+
+  var SAMPLES = [
+    { id:'s1', name:'테슬라 모델Y RWD 주니퍼', type:'rent', year:2025, km:12000, region:'경기 용인',
+      monthly:68, months:24, mileage:'월 2,000km', support:150, deposit:0, prepay:0,
+      capital:'현대캐피탈', note:'오토파일럿 포함 · 무사고 · 하절기 타이어 교체 완료' },
+    { id:'s2', name:'제네시스 GV70 2.5T AWD', type:'lease', year:2024, km:18400, region:'서울 강남',
+      monthly:99, months:30, mileage:'월 2,500km', support:250, deposit:500, prepay:0,
+      capital:'신한카드', note:'보증금 500만 원 승계(계약 종료 시 반환)' },
+    { id:'s3', name:'기아 카니발 1.6 하이브리드 시그니처', type:'rent', year:2025, km:22000, region:'경기 화성',
+      monthly:82, months:36, mileage:'월 2,500km', support:120, deposit:0, prepay:0,
+      capital:'롯데렌탈', note:'7인승 · 패밀리 사용 · 정비 이력 전체 공개' },
+    { id:'s4', name:'BMW 520i M 스포츠', type:'lease', year:2023, km:31000, region:'인천 송도',
+      monthly:112, months:18, mileage:'월 2,000km', support:180, deposit:0, prepay:300,
+      capital:'BMW파이낸셜', note:'선납금 300만 원 승계 · 잔여 18개월 단기' }
+  ];
+
+  var STEPS = [
+    { t:'매칭 확정', d:'양도인·양수인 조건 합의 후 승계 조건서 확정' },
+    { t:'지원금 에스크로 입금', d:'양도인이 지원금을 에스크로에 예치 — 심사 전까지 보관' },
+    { t:'캐피탈 심사', d:'양수인 서류 제출 후 캐피탈 승계 승인' },
+    { t:'차량 인도 · 명의변경', d:'차량 인도와 캐피탈 명의변경 등록 동시 진행' },
+    { t:'지원금 · 수수료 정산', d:'승인 확정 시 지원금은 양도인에게, 수수료는 승계핏에' }
+  ];
+
+  var CHECKS = [
+    { id:'id', t:'신분증 사본' },
+    { id:'income', t:'소득 증빙 (원천징수영수증)' },
+    { id:'work', t:'재직 확인서' },
+    { id:'addr', t:'주민등록등본' },
+    { id:'license', t:'운전면허증' }
+  ];
+
+  var ALTS = [
+    { name:'테슬라 모델3 RWD (2023)', now:'54만', cond:'무심사 · 12개월 단기', tag:'월 8만 원 절약' },
+    { name:'기아 EV6 라이트', now:'58만', cond:'저신용 가능 · 24개월', tag:'잔여 조건 없음' },
+    { name:'현대 아이오닉5 (중고)', now:'49만', cond:'중고 구매 · 즉시 인도', tag:'초기비용 0원' }
+  ];
+
+  var S = {
+    calc:{ model:'테슬라 모델Y RWD', type:'rent', monthly:68, months:24, rate:25, rateMode:'25', support:150 },
+    mine:[],
+    escrowListingId:'s1',
+    stage:0,
+    checks:{},
+    result:'',
+    warn:false,
+    filter:'all',
+    tab:'1'
+  };
+
+  /* ── storage ───────────────────────────── */
+  function getS(k, d){ try{ var v=LS.getItem(k); return (v===null||v===undefined)? d : v; }catch(e){ return d; } }
+  function setS(k, v){ try{ LS.setItem(k, String(v)); }catch(e){} }
+  function delS(k){ try{ LS.removeItem(k); }catch(e){} }
+
+  function loadState(){
+    var c = S.calc;
+    c.model = getS('sf.calc.model', c.model);
+    c.type = getS('sf.calc.type', c.type);
+    c.monthly = num(getS('sf.calc.monthly', c.monthly));
+    c.months = num(getS('sf.calc.months', c.months));
+    c.rateMode = getS('sf.calc.rateMode', c.rateMode);
+    c.rate = num(getS('sf.calc.rate', c.rate));
+    c.support = num(getS('sf.calc.support', c.support));
+    S.escrowListingId = getS('sf.escrow.listing', S.escrowListingId);
+    S.stage = Math.max(0, Math.min(5, num(getS('sf.escrow.stage', 0))));
+    S.result = getS('sf.escrow.result', '');
+    CHECKS.forEach(function(ch){ S.checks[ch.id] = getS('sf.escrow.check.'+ch.id, '') === '1'; });
+
+    S.mine = [];
+    try{
+      for(var i=0;i<LS.length;i++){
+        var k = LS.key(i);
+        if(k && k.indexOf('sf.mine.') === 0){
+          try{ var o = JSON.parse(LS.getItem(k)); if(o && o.id) S.mine.push(o); }catch(e){}
+        }
+      }
+    }catch(e){}
+    S.mine.sort(function(a,b){ return (b.ts||0)-(a.ts||0); });
+
+    try{ S.tab = SS.getItem('sf.tab') || '1'; }catch(e){}
+  }
+
+  function num(v){
+    var n = parseFloat(String(v).replace(/[^0-9.\-]/g,''));
+    return isFinite(n) ? n : 0;
+  }
+  function fmt(n){
+    var r = Math.round(n*10)/10;
+    return (Math.abs(r - Math.round(r)) < 0.05) ? String(Math.round(r)) : r.toFixed(1);
+  }
+  function fmt0(n){
+    var r = Math.round(n);
+    return (Math.abs(r) >= 1000 ? r.toLocaleString('ko-KR') : String(r));
+  }
+  function esc(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+  function fmtKm(km){
+    if(!km) return '주행 미입력';
+    return km >= 10000 ? (km/10000).toFixed(1).replace('.0','') + '만km' : km.toLocaleString('ko-KR') + 'km';
+  }
+  function typeLabel(t){ return t === 'lease' ? '운용리스' : '장기렌트'; }
+  function allListings(){ return S.mine.concat(SAMPLES); }
+  function findListing(id){
+    var all = allListings();
+    for(var i=0;i<all.length;i++){ if(all[i].id === id) return all[i]; }
+    return null;
+  }
+  function realMonthly(l){
+    return l.months > 0 ? l.monthly - l.support / l.months : l.monthly;
+  }
+
+  /* ── calc ──────────────────────────────── */
+  function updateCalc(){
+    var c = S.calc;
+    var monthly = c.monthly || 0;
+    var months = Math.max(0, c.months || 0);
+    var rate = Math.max(0, c.rate || 0) / 100;
+    var support = Math.max(0, c.support || 0);
+
+    var penalty = monthly * months * rate;
+    var cost = support + FEE;
+    var save = penalty - cost;
+    var real = months > 0 ? monthly - support / months : monthly;
+    var lo = Math.round(penalty * 0.30 / 10) * 10;
+    var hi = Math.round(penalty * 0.50 / 10) * 10;
+
+    document.getElementById('fMonthlyOut').textContent = fmt(c.monthly);
+    document.getElementById('fMonthsOut').textContent = c.months;
+    document.getElementById('fRateOut').textContent = fmt(c.rate);
+    document.getElementById('fSupportOut').textContent = fmt(c.support);
+    setRange('fMonthlyRange', c.monthly);
+    setRange('fMonthsRange', c.months);
+    setRange('fSupportRange', c.support);
+
+    document.getElementById('rCond').textContent =
+      (c.model || '내 차량') + ' · ' + typeLabel(c.type) + ' · 잔여 ' + c.months + '개월';
+
+    var saveEl = document.getElementById('rSave');
+    saveEl.textContent = (save < 0 ? '-' : '') + fmt0(Math.abs(save));
+    document.getElementById('rSaveWrap').classList.toggle('loss', save <= 0);
+    document.getElementById('rSaveCap').textContent = save > 0
+      ? '해지 위약금보다 ' + fmt0(save) + '만 원 덜 나갑니다.'
+      : '지금 지원금이면 해지보다 손해예요. 지원금을 낮춰 보세요.';
+
+    document.getElementById('rPenalty').textContent = fmt0(penalty) + '만';
+    document.getElementById('rSupport').textContent = '-' + fmt0(support) + '만';
+    document.getElementById('rFee').textContent = '-' + FEE + '만';
+    document.getElementById('rCost').textContent = fmt0(cost) + '만';
+    var net = document.getElementById('rNet');
+    net.textContent = (save >= 0 ? '+' : '-') + fmt0(Math.abs(save)) + '만';
+    net.style.color = save >= 0 ? 'var(--mint)' : 'var(--amber-ink)';
+
+    document.getElementById('rFormula').textContent =
+      '위약금 = ' + fmt(c.monthly) + '만 × ' + c.months + '개월 × ' + fmt(c.rate) + '% = ' + fmt0(penalty) +
+      '만 원 (샘플 계산식 · 실제 위약금은 캐피탈 약관 기준)';
+
+    document.getElementById('rRec').innerHTML = fmt0(lo) + '~' + fmt0(hi) + '<em>만</em>';
+    document.getElementById('rRecHint').textContent = penalty > 0
+      ? '위약금의 30~50% (' + Math.round(support / penalty * 100) + '% 지금)'
+      : '금액을 입력해 주세요';
+
+    document.getElementById('rReal').innerHTML = fmt(real) + '<em>만</em>';
+    document.getElementById('rRealHint').textContent =
+      months > 0 ? '지원금 ' + fmt0(support) + '만 ÷ ' + months + '개월 반영' : '잔여 개월을 입력해 주세요';
+
+    var ratio = hi > 0 ? support / hi : 0;
+    var speed = '4주 이상', width = 20, hint = '';
+    if(ratio >= 1.15){ speed = '당일~1일'; width = 96; }
+    else if(ratio >= 0.90){ speed = '3일 내'; width = 80; }
+    else if(ratio >= 0.65){ speed = '1주 내'; width = 62; }
+    else if(ratio >= 0.45){ speed = '2~3주'; width = 42; }
+    if(support > penalty && penalty > 0){ hint = '지원금이 위약금보다 커요 · 과하게 얹지 않아도 됩니다'; }
+    document.getElementById('rSpeed').textContent = speed;
+    document.getElementById('rSpeedBar').style.width = width + '%';
+    if(hint){ document.getElementById('rRecHint').textContent = hint; }
+  }
+
+  function setRange(id, v){
+    var el = document.getElementById(id);
+    if(!el) return;
+    var min = num(el.min), max = num(el.max);
+    var val = Math.max(min, Math.min(max, v));
+    el.value = val;
+    var pct = max > min ? ((val - min) / (max - min) * 100) : 0;
+    el.style.setProperty('--fill', pct + '%');
+  }
+
+  /* ── listings ──────────────────────────── */
+  function renderList(){
+    var list = document.getElementById('list');
+    var f = S.filter;
+    var items = allListings().filter(function(l){
+      if(f === 'rent') return l.type === 'rent';
+      if(f === 'lease') return l.type === 'lease';
+      if(f === 'big') return l.support >= 150;
+      return true;
+    });
+
+    document.getElementById('cntAll').textContent = allListings().length;
+    document.getElementById('tabCnt').textContent = allListings().length;
+
+    if(!items.length){
+      list.innerHTML = '<div class="empty">조건에 맞는 매물이 없어요.<br>필터를 바꿔 보세요.</div>';
+    }else{
+      list.innerHTML = items.map(carCard).join('');
+    }
+
+    var avgBase = SAMPLES.reduce(function(a,l){ return a + realMonthly(l); }, 0) / SAMPLES.length;
+    document.getElementById('hAvg').textContent = fmt(avgBase) + '만';
+    document.getElementById('hCount').textContent = allListings().length + '대';
+  }
+
+  function shieldSvg(){
+    return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5.5c0 4.3-2.9 7.8-7 9.5-4.1-1.7-7-5.2-7-9.5V6l7-3z"/><path d="M8.8 12.2l2.2 2.2 4.2-4.4"/></svg>';
+  }
+
+  function carCard(l){
+    var real = realMonthly(l);
+    return '<article class="car" data-id="'+esc(l.id)+'" data-type="'+esc(l.type)+'" role="button" tabindex="0">'
+      + '<div class="car-tags">'
+      +   '<span class="ttype '+esc(l.type)+'">'+typeLabel(l.type)+'</span>'
+      +   (l.mine ? '<span class="badge-mine">내 테스트 매물</span>' : '<span class="badge-sample">샘플 매물</span>')
+      + '</div>'
+      + (l.mine ? '<button class="car-x" data-act="remove-mine" data-id="'+esc(l.id)+'" aria-label="테스트 매물 삭제">✕</button>' : '')
+      + '<h3>'+esc(l.name)+'</h3>'
+      + '<p class="car-meta">'+esc(String(l.year||2025))+'년 · '+fmtKm(l.km||0)+' · '+esc(l.region||'지역 미정')+'</p>'
+      + '<div class="car-price">'
+      +   '<span class="was">월 '+fmt(l.monthly)+'만</span>'
+      +   '<span class="arrow">→</span>'
+      +   '<span class="now"><span>실부담</span><b>'+fmt(real)+'</b><em>만 원</em></span>'
+      + '</div>'
+      + '<div class="car-chips">'
+      +   '<span>잔여 '+l.months+'개월</span>'
+      +   '<span>'+esc(l.mileage||'월 2,000km')+'</span>'
+      +   '<span class="sup">지원금 '+fmt(l.support)+'만</span>'
+      + '</div>'
+      + '<div class="car-foot">'
+      +   '<span class="esc-badge">'+shieldSvg()+'에스크로 안전결제</span>'
+      +   '<span class="more">상세 ›</span>'
+      + '</div>'
+      + '</article>';
+  }
+
+  /* ── sheet ─────────────────────────────── */
+  var sheet = document.getElementById('sheet');
+  var sheetBody = document.getElementById('sheetBody');
+
+  function openSheet(html){
+    sheetBody.innerHTML = html;
+    sheet.hidden = false;
+    document.body.style.overflow = 'hidden';
+    requestAnimationFrame(function(){ sheet.classList.add('open'); });
+  }
+  function closeSheet(){
+    if(sheet.hidden) return;
+    sheet.classList.remove('open');
+    document.body.style.overflow = '';
+    setTimeout(function(){
+      if(!sheet.classList.contains('open')){
+        sheet.hidden = true;
+        sheetBody.innerHTML = '';
+      }
+    }, 300);
+  }
+
+  function openListing(l){
+    if(!l) return;
+    var real = realMonthly(l);
+    var total = l.monthly * l.months - l.support;
+    var inProgress = S.stage > 0 && S.escrowListingId !== l.id;
+
+    var html = ''
+      + '<span class="ttype '+esc(l.type)+'" style="display:inline-block">'+typeLabel(l.type)+'</span>'
+      + (l.mine ? ' <span class="badge-mine">내 테스트 매물</span>' : ' <span class="badge-sample">샘플 매물</span>')
+      + '<h2>'+esc(l.name)+'</h2>'
+      + '<p class="sub">'+esc(String(l.year||2025))+'년 · '+fmtKm(l.km||0)+' · '+esc(l.region||'')+' · '+esc(l.capital||'캐피탈 미정')+'</p>'
+
+      + '<div class="sect"><span class="sect-k">실부담 계산 내역</span>'
+      + '<div class="mtable">'
+      +   '<div class="row"><span class="lbl">명목 월 납입금</span><i class="dots"></i><span class="val">'+fmt(l.monthly)+'만</span></div>'
+      +   '<div class="row"><span class="lbl">지원금 월 분담 ('+fmt(l.support)+'만 ÷ '+l.months+'개월)</span><i class="dots"></i><span class="val neg">-'+fmt(l.support/l.months)+'만</span></div>'
+      +   '<div class="row total"><span class="lbl">실부담 월 납입금</span><i class="dots"></i><span class="val" style="color:var(--mint)">'+fmt(real)+'만</span></div>'
+      +   '<div class="row"><span class="lbl">보증금 인수</span><i class="dots"></i><span class="val">'+(l.deposit?fmt(l.deposit)+'만':'없음')+'</span></div>'
+      +   '<div class="row"><span class="lbl">선납금 인수</span><i class="dots"></i><span class="val">'+(l.prepay?fmt(l.prepay)+'만':'없음')+'</span></div>'
+      +   '<div class="row total"><span class="lbl">잔여기간 총 납부액</span><i class="dots"></i><span class="val">'+fmt0(total)+'만</span></div>'
+      + '</div></div>'
+
+      + '<div class="sect"><span class="sect-k">승계 조건</span>'
+      + '<div class="speclist">'
+      +   '<div class="spec"><span>잔여 개월</span><b>'+l.months+'개월</b></div>'
+      +   '<div class="spec"><span>약정 거리</span><b>'+esc(l.mileage||'월 2,000km')+'</b></div>'
+      +   '<div class="spec"><span>주행 거리</span><b>'+fmtKm(l.km||0)+'</b></div>'
+      +   '<div class="spec"><span>양도인 지원금</span><b>'+fmt(l.support)+'만 원</b></div>'
+      + '</div>'
+      + '<div class="notice">'+esc(l.note||'차량 상태 정보는 승계 전 점검에서 확인됩니다.')+'<br>지원금은 에스크로에 예치되고, 캐피탈 승계 승인 후 양도인에게 지급됩니다.</div>'
+      + '</div>'
+
+      + (inProgress ? '<div class="notice" style="border-color:var(--amber);background:var(--amber-soft);color:var(--amber-ink);margin-top:10px">진행 중인 승계가 있어요. 이 매물로 새로 시작하면 기존 진행은 초기화됩니다.</div>' : '')
+
+      + '<button class="btn-main" data-act="apply" data-id="'+esc(l.id)+'" style="margin-top:16px">에스크로 승계 신청 체험</button>'
+      + '<button class="btn-ghost" data-act="alts">심사 탈락 시 대안 차량 보기</button>';
+
+    openSheet(html);
+  }
+
+  function openAlts(){
+    var html = ''
+      + '<h2>심사 탈락, 여기서 끝나지 않습니다</h2>'
+      + '<p class="sub">같은 실부담 조건의 대안으로 바로 연결하는 지점 — 2차 수익화 흐름입니다.</p>'
+      + '<div class="sect"><span class="sect-k">대안 차량 3대</span>'
+      + '<div class="mtable" style="padding:2px 12px">'
+      + ALTS.map(function(a){
+          return '<div class="alt"><div><h4>'+esc(a.name)+'</h4><p>'+esc(a.cond)+'</p>'
+            + '<span class="tagline">'+esc(a.tag)+'</span></div><b>월 '+esc(a.now)+'</b></div>';
+        }).join('')
+      + '</div></div>'
+      + '<div class="notice">승계 신청자 20~30%는 신용 심사에서 탈락합니다. 여기서 신규 렌트·중고차로 연결하면 승계 수수료를 못 받아도 2차 수익이 남습니다.</div>'
+      + '<button class="btn-main" data-act="alt-apply">대안 상담 신청 체험</button>'
+      + '<button class="btn-ghost" data-act="close">닫기</button>';
+    openSheet(html);
+  }
+
+  /* ── escrow ────────────────────────────── */
+  function escrowListing(){
+    return findListing(S.escrowListingId) || SAMPLES[0];
+  }
+
+  function renderEscrow(){
+    var l = escrowListing();
+    document.getElementById('escName').textContent = l.name;
+    document.getElementById('escMeta').textContent =
+      typeLabel(l.type) + ' · 잔여 ' + l.months + '개월 · 지원금 ' + fmt(l.support) + '만 원';
+    document.getElementById('escBar').style.width = (S.stage / 5 * 100) + '%';
+    document.getElementById('escStep').textContent = (S.stage >= 5 ? '완료 · 5 ' : (S.stage + 1) + ' ') + '/ 5 단계';
+    document.getElementById('escStamp').classList.toggle('on', S.stage >= 5);
+    document.querySelector('.esc-head').classList.toggle('done', S.stage >= 5);
+
+    var h = '';
+    for(var i=0;i<STEPS.length;i++){
+      h += stepCard(STEPS[i], i, l);
+    }
+    document.getElementById('escSteps').innerHTML = h;
+  }
+
+  function stepCard(s, i, l){
+    var st = i < S.stage ? 'done' : (i === S.stage ? 'now' : 'wait');
+    var tag = st === 'done' ? '<span class="tag done">완료</span>'
+            : st === 'now' ? '<span class="tag now">진행 중</span>'
+            : '<span class="tag wait">대기</span>';
+    var h = '<div class="step '+st+'">'
+      + '<div class="rail"><span class="dot">'+(st === 'done' ? '✓' : (i + 1))+'</span></div>'
+      + '<div class="step-body">'
+      +   '<div class="step-top"><h4>'+s.t+'</h4>'+tag+'</div>'
+      +   '<p class="step-d">'+s.d+'</p>';
+
+    if(st === 'now'){
+      if(i === 0){
+        h += '<button class="btn-step" data-act="stage" data-to="1">매칭 확정하기</button>';
+      }else if(i === 1){
+        h += '<div class="amount"><span>예치할 지원금</span><b>'+fmt(l.support)+'만 원</b></div>'
+          +  '<button class="btn-step" data-act="stage" data-to="2">지원금 에스크로 입금</button>';
+      }else if(i === 2){
+        h += checklist(l);
+      }else if(i === 3){
+        h += '<button class="btn-step" data-act="stage" data-to="4">차량 인도 · 명의변경 완료</button>';
+      }else if(i === 4){
+        h += restTable(l)
+          + '<button class="btn-step" data-act="stage" data-to="5">정산 실행</button>';
+      }
+    }else if(st === 'done' && i === 4){
+      h += restTable(l);
+    }
+    h += '</div></div>';
+    return h;
+  }
+
+  function restTable(l){
+    return '<div class="settle">'
+      + '<div class="row"><span class="lbl">지원금 → 양도인</span><i class="dots"></i><span class="val">'+fmt(l.support)+'만</span></div>'
+      + '<div class="row"><span class="lbl">승계 대행 수수료 → 승계핏</span><i class="dots"></i><span class="val">30만</span></div>'
+      + '<div class="row"><span class="lbl">양수인 추가 인수금액</span><i class="dots"></i><span class="val">'+(l.deposit?fmt(l.deposit)+'만':'0원')+'</span></div>'
+      + '</div>';
+  }
+
+  function checklist(l){
+    var done = CHECKS.filter(function(c){ return S.checks[c.id]; }).length;
+    var h = '<div class="ck-head"><span>캐피탈 제출 서류</span><b>'+done+' / '+CHECKS.length+'</b></div>'
+      + '<div class="cks">'
+      + CHECKS.map(function(c){
+          var on = !!S.checks[c.id];
+          return '<button class="ck'+(on?' on':'')+'" data-act="check" data-id="'+c.id+'">'
+            + '<span class="ck-box">'+(on?'✓':'')+'</span><span>'+c.t+'</span></button>';
+        }).join('')
+      + '</div>';
+
+    if(S.warn && done < CHECKS.length){
+      h += '<p class="ck-warn">서류 '+ (CHECKS.length - done) +'개가 남았어요. 모두 제출해야 심사를 넣을 수 있습니다.</p>';
+    }
+
+    if(S.result === 'fail'){
+      h += '<div class="fail"><b>심사 탈락 — 안내 필요</b>'
+        + '<p>신용 심사에서 거절되면 여기서 끝나지 않습니다. 같은 실부담 조건의 대안으로 바로 연결하는 게 2차 수익 흐름이에요.</p>'
+        + '<button class="btn-ghost sm" data-act="alts">같은 월납입금 대안 3대 보기</button>'
+        + '<button class="link" data-act="retry" style="text-align:left">다시 심사 넣기</button></div>';
+    }else{
+      h += '<div class="step-btns">'
+        + '<button class="btn-step" data-act="pass">심사 승인 처리 (데모)</button>'
+        + '<button class="btn-ghost sm" data-act="fail">탈락 시나리오 보기</button>'
+        + '</div>';
+    }
+    return h;
+  }
+
+  function toggleCheck(id){
+    S.checks[id] = !S.checks[id];
+    if(S.checks[id]) setS('sf.escrow.check.'+id, '1'); else delS('sf.escrow.check.'+id);
+    S.warn = false;
+    renderEscrow();
+  }
+
+  function setStage(n){
+    S.stage = Math.max(0, Math.min(5, n));
+    setS('sf.escrow.stage', S.stage);
+    if(S.stage >= 5){ S.result = 'pass'; setS('sf.escrow.result','pass'); }
+    S.warn = false;
+    renderEscrow();
+    if(S.stage >= 5){ toast('에스크로 정산까지 완료 — 승계 성사!'); }
+  }
+
+  function tryPass(){
+    var done = CHECKS.filter(function(c){ return S.checks[c.id]; }).length;
+    if(done < CHECKS.length){
+      S.warn = true;
+      renderEscrow();
+      return;
+    }
+    S.result = 'pass';
+    setS('sf.escrow.result','pass');
+    S.warn = false;
+    setStage(3);
+    toast('캐피탈 승계 승인 — 다음은 차량 인도입니다.');
+  }
+
+  function resetEscrow(){
+    S.stage = 0; setS('sf.escrow.stage', 0);
+    S.result = ''; setS('sf.escrow.result', '');
+    S.warn = false;
+    CHECKS.forEach(function(c){ S.checks[c.id] = false; delS('sf.escrow.check.'+c.id); });
+    renderEscrow();
+    toast('처음 단계로 돌아왔어요.');
+  }
+
+  function applyEscrow(id){
+    var l = findListing(id);
+    if(!l) return;
+    var changed = S.escrowListingId !== id;
+    S.escrowListingId = id;
+    setS('sf.escrow.listing', id);
+    if(changed){
+      S.stage = 0; setS('sf.escrow.stage', 0);
+      S.result = ''; setS('sf.escrow.result', '');
+      S.warn = false;
+      CHECKS.forEach(function(c){ S.checks[c.id] = false; delS('sf.escrow.check.'+c.id); });
+    }
+    closeSheet();
+    showTab(3, true);
+    renderEscrow();
+    toast(changed ? '에스크로 승계를 1단계부터 시작합니다.' : '진행하던 승계를 이어갑니다.');
+  }
+
+  /* ── add mine ──────────────────────────── */
+  function addMine(){
+    var c = S.calc;
+    var id = 'm' + Date.now();
+    var item = {
+      id:id, name:(c.model || '내 차량') + ' 승계', type:c.type, year:2026, km:0,
+      region:'내 테스트', monthly:c.monthly, months:c.months, mileage:'월 2,000km(가정)',
+      support:c.support, deposit:0, prepay:0, capital:'캐피탈 미정', mine:true, ts:Date.now(),
+      note:'계산기에서 등록한 테스트 매물입니다.'
+    };
+    setS('sf.mine.'+id, JSON.stringify(item));
+    S.mine.unshift(item);
+    S.filter = 'all';
+    applyFilterUI();
+    renderList();
+    renderEscrow();
+    toast('매물 리스트에 등록했어요.', { action:true });
+  }
+
+  function removeMine(id){
+    delS('sf.mine.'+id);
+    S.mine = S.mine.filter(function(m){ return m.id !== id; });
+    renderList();
+    renderEscrow();
+    toast('테스트 매물을 지웠어요.');
+  }
+
+  /* ── toast ─────────────────────────────── */
+  var toastTimer = null;
+  function toast(msg, opt){
+    var t = document.getElementById('toast');
+    t.innerHTML = esc(msg) + (opt && opt.action ? '<button data-act="goto2">리스트 보기</button>' : '');
+    t.classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.classList.remove('on'); }, 3600);
+  }
+
+  /* ── tabs ──────────────────────────────── */
+  function showTab(n, scroll){
+    S.tab = String(n);
+    try{ SS.setItem('sf.tab', S.tab); }catch(e){}
+    var tabs = document.querySelectorAll('.tab');
+    for(var i=0;i<tabs.length;i++){
+      tabs[i].classList.toggle('is-on', tabs[i].getAttribute('data-tab') === String(n));
+    }
+    var panes = document.querySelectorAll('.pane');
+    for(var j=0;j<panes.length;j++){
+      panes[j].classList.toggle('is-on', panes[j].id === 'pane' + n);
+    }
+    if(scroll){
+      var bar = document.querySelector('.tabs');
+      var y = bar.getBoundingClientRect().top + (window.pageYOffset || 0);
+      window.scrollTo({ top:y, behavior:'smooth' });
+    }
+  }
+
+  /* ── events ────────────────────────────── */
+  function bindCalc(){
+    var fModel = document.getElementById('fModel');
+    fModel.addEventListener('input', function(){
+      S.calc.model = fModel.value;
+      setS('sf.calc.model', fModel.value);
+      updateCalc();
+    });
+
+    var typeBtns = document.querySelectorAll('#fType .seg-b');
+    Array.prototype.forEach.call(typeBtns, function(b){
+      b.addEventListener('click', function(){
+        S.calc.type = b.getAttribute('data-v');
+        setS('sf.calc.type', S.calc.type);
+        Array.prototype.forEach.call(typeBtns, function(x){ x.classList.toggle('is-on', x === b); });
+        updateCalc();
+      });
+    });
+
+    var mR = document.getElementById('fMonthlyRange');
+    mR.addEventListener('input', function(){
+      S.calc.monthly = num(mR.value);
+      setS('sf.calc.monthly', S.calc.monthly);
+      updateCalc();
+    });
+
+    var moR = document.getElementById('fMonthsRange');
+    moR.addEventListener('input', function(){
+      S.calc.months = num(moR.value);
+      setS('sf.calc.months', S.calc.months);
+      updateCalc();
+    });
+
+    var rateBox = document.getElementById('fRate');
+    var rateCustom = document.getElementById('fRateCustom');
+    rateBox.addEventListener('click', function(e){
+      var b = e.target.closest('button');
+      if(!b) return;
+      var v = b.getAttribute('data-v');
+      S.calc.rateMode = v;
+      setS('sf.calc.rateMode', v);
+      Array.prototype.forEach.call(rateBox.querySelectorAll('button'), function(x){
+        x.classList.toggle('is-on', x === b);
+      });
+      if(v === 'custom'){
+        rateCustom.hidden = false;
+        rateCustom.value = S.calc.rate;
+        rateCustom.focus();
+      }else{
+        rateCustom.hidden = true;
+        S.calc.rate = num(v);
+        setS('sf.calc.rate', S.calc.rate);
+      }
+      updateCalc();
+    });
+    rateCustom.addEventListener('input', function(){
+      var v = Math.max(0, Math.min(100, num(rateCustom.value)));
+      S.calc.rate = v;
+      setS('sf.calc.rate', v);
+      updateCalc();
+    });
+
+    var sR = document.getElementById('fSupportRange');
+    sR.addEventListener('input', function(){
+      S.calc.support = num(sR.value);
+      setS('sf.calc.support', S.calc.support);
+      updateCalc();
+      highlightSupportChips();
+    });
+    var sChips = document.getElementById('fSupportChips');
+    sChips.addEventListener('click', function(e){
+      var b = e.target.closest('button');
+      if(!b) return;
+      S.calc.support = num(b.getAttribute('data-v'));
+      setS('sf.calc.support', S.calc.support);
+      updateCalc();
+      highlightSupportChips();
+    });
+
+    document.getElementById('btnAdd').addEventListener('click', addMine);
+  }
+
+  function highlightSupportChips(){
+    var chips = document.querySelectorAll('#fSupportChips button');
+    Array.prototype.forEach.call(chips, function(b){
+      b.classList.toggle('is-on', num(b.getAttribute('data-v')) === S.calc.support);
+    });
+  }
+
+  function syncCalcUI(){
+    var c = S.calc;
+    document.getElementById('fModel').value = c.model;
+    Array.prototype.forEach.call(document.querySelectorAll('#fType .seg-b'), function(b){
+      b.classList.toggle('is-on', b.getAttribute('data-v') === c.type);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('#fRate button'), function(b){
+      b.classList.toggle('is-on', b.getAttribute('data-v') === c.rateMode);
+    });
+    var rc = document.getElementById('fRateCustom');
+    rc.hidden = c.rateMode !== 'custom';
+    if(c.rateMode === 'custom') rc.value = c.rate;
+    highlightSupportChips();
+    updateCalc();
+  }
+
+  function applyFilterUI(){
+    Array.prototype.forEach.call(document.querySelectorAll('#filters .chip'), function(x){
+      x.classList.toggle('is-on', x.getAttribute('data-f') === S.filter);
+    });
+  }
+
+  function bindFilters(){
+    document.getElementById('filters').addEventListener('click', function(e){
+      var b = e.target.closest('.chip');
+      if(!b) return;
+      S.filter = b.getAttribute('data-f');
+      Array.prototype.forEach.call(document.querySelectorAll('#filters .chip'), function(x){
+        x.classList.toggle('is-on', x === b);
+      });
+      renderList();
+    });
+  }
+
+  function bindGlobal(){
+    document.querySelector('.tabs').addEventListener('click', function(e){
+      var b = e.target.closest('.tab');
+      if(!b) return;
+      showTab(b.getAttribute('data-tab'), true);
+    });
+
+    document.addEventListener('click', function(e){
+      var actEl = e.target.closest('[data-act]');
+      if(actEl){
+        var act = actEl.getAttribute('data-act');
+        if(act === 'apply') applyEscrow(actEl.getAttribute('data-id'));
+        else if(act === 'alts') openAlts();
+        else if(act === 'check') toggleCheck(actEl.getAttribute('data-id'));
+        else if(act === 'pass') tryPass();
+        else if(act === 'fail'){ S.result='fail'; setS('sf.escrow.result','fail'); S.warn=false; renderEscrow(); }
+        else if(act === 'retry'){ S.result=''; setS('sf.escrow.result',''); renderEscrow(); }
+        else if(act === 'stage') setStage(parseInt(actEl.getAttribute('data-to'), 10));
+        else if(act === 'close') closeSheet();
+        else if(act === 'goto2'){ closeSheet(); document.getElementById('toast').classList.remove('on'); showTab(2, true); }
+        else if(act === 'remove-mine') removeMine(actEl.getAttribute('data-id'));
+        else if(act === 'reset') resetEscrow();
+        else if(act === 'alt-apply'){ closeSheet(); toast('대안 상담 신청을 접수했어요 (데모)'); }
+        return;
+      }
+      var card = e.target.closest('.car');
+      if(card){ openListing(findListing(card.getAttribute('data-id'))); }
+    });
+
+    document.getElementById('list').addEventListener('keydown', function(e){
+      if(e.key !== 'Enter' && e.key !== ' ') return;
+      var card = e.target.closest('.car');
+      if(!card) return;
+      e.preventDefault();
+      openListing(findListing(card.getAttribute('data-id')));
+    });
+  }
+
+  /* ── boot ──────────────────────────────── */
+  loadState();
+  bindCalc();
+  bindFilters();
+  bindGlobal();
+  syncCalcUI();
+  renderList();
+  renderEscrow();
+  showTab(S.tab === '2' || S.tab === '3' ? S.tab : '1', false);
+})();
+</script>
+</body>
+</html>
