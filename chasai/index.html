@@ -3,22 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>차사이 — 내 차 크기·주차·골프백 비교</title>
-<meta name="description" content="쏘렌토·싼타페·모델Y·그랜저·K8·BMW 520i·스포티지·투싼·토레스 9개 차종을 실사 사진으로 1:1 겹쳐 전장·전폭·전고와 주차칸 문 열림을 비교하고, 트렁크에 골프백이 몇 개 들어가는지 확인합니다.">
+<title>차사이 — 내 차 크기·주차·트렁크·색상 비교</title>
+<meta name="description" content="쏘렌토·모델Y·GV70·팰리세이드·카니발·그랜저·G80·아반떼·E클래스·XC60 등 19개 차종(8개 브랜드)을 실사 사진으로 1:1 겹쳐 전장·전폭·전고와 주차칸 문 열림을 비교하고, 외장 색을 바꿔 보고, 트렁크에 골프백이 몇 개 들어가는지 확인합니다. 목록에 없는 차는 직접 넣어 비교할 수 있습니다.">
 <link rel="canonical" href="https://leeyonghyung.github.io/yongyong-travel.github.io/chasai/">
 <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="차사이">
-<meta property="og:title" content="차사이 — 내 차 크기·주차·골프백 비교">
-<meta property="og:description" content="9개 차종 실사 사진을 1:1로 겹쳐 크기와 주차 여유를 보고, 트렁크에 골프백이 몇 개 들어가는지 바로 확인합니다.">
+<meta property="og:title" content="차사이 — 내 차 크기·주차·트렁크·색상 비교">
+<meta property="og:description" content="19개 차종(8개 브랜드) 실사 사진을 1:1로 겹쳐 크기와 주차 여유를 보고, 외장 색을 바꿔 보고, 트렁크에 골프백이 몇 개 들어가는지 확인합니다.">
 <meta property="og:url" content="https://leeyonghyung.github.io/yongyong-travel.github.io/chasai/">
 <meta property="og:image" content="https://leeyonghyung.github.io/yongyong-travel.github.io/chasai/assets/sorento-side.webp">
 <meta property="og:image:alt" content="쏘렌토 HEV 측면 실사 컷아웃">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="차사이 — 내 차 크기·주차·골프백 비교">
-<meta name="twitter:description" content="9개 차종 실사 1:1 겹침 · 주차칸 문 열림 · 트렁크 골프백 적재">
+<meta name="twitter:title" content="차사이 — 내 차 크기·주차·트렁크·색상 비교">
+<meta name="twitter:description" content="19개 차종 실사 1:1 겹침 · 외장 컬러 비교 · 주차칸 · 트렁크 골프백">
 <meta name="twitter:image" content="https://leeyonghyung.github.io/yongyong-travel.github.io/chasai/assets/sorento-side.webp">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2318181b'/%3E%3Ctext x='16' y='23' font-size='17' font-family='sans-serif' font-weight='800' fill='%23fafafa' text-anchor='middle'%3E%EC%B0%A8%3C/text%3E%3C/svg%3E">
 <style>
@@ -292,8 +292,7 @@ svg.ghostsvg{width:100%;height:auto;display:block;overflow:visible}
 /* 실사 오버레이 */
 .realwrap{position:relative;width:100%;margin:3px 0 1px}
 .realimg{position:absolute;display:block;object-fit:fill;pointer-events:none;-webkit-user-select:none;user-select:none}
-.realimg.cmp{transition:opacity .1s linear;filter:grayscale(1) sepia(1) hue-rotate(148deg) saturate(2.6) brightness(.97) drop-shadow(0 0 1.4px rgba(15,118,110,.62))}
-@media (prefers-color-scheme: dark){.realimg.cmp{filter:grayscale(1) sepia(1) hue-rotate(160deg) saturate(2.2) brightness(1.06) drop-shadow(0 0 1.6px rgba(45,212,191,.7))}}
+.realimg.cmp{transition:opacity .1s linear;filter:drop-shadow(0 0 1.2px rgba(37,99,235,.55))}
 .realground{position:absolute;height:1px;background:currentColor;opacity:.26}
 .realcenter{position:absolute;width:0;border-left:1px dashed currentColor;opacity:.18}
 .mode-row{display:flex;align-items:center;gap:8px;padding:2px 15px 0}
@@ -664,6 +663,82 @@ svg.parksvg{width:100%;height:auto;display:block;overflow:visible}
 .ghost-seg-3{width:186px}
 @media (max-width:359px){.ghost-seg-3{width:168px}}
 
+/* ── v2 추가분: 외장 컬러 스와치 · 브랜드 필터 · 직접 추가 ───────── */
+.clr-box{padding:10px 15px 0;border-top:1px solid var(--border);margin-top:8px}
+.clr-h{font-size:11.5px;font-weight:700;color:var(--fg-3);letter-spacing:-.01em;margin-bottom:7px;display:flex;align-items:baseline;gap:6px}
+.clr-h span{font-size:10px;font-weight:600;color:var(--fg-4);letter-spacing:0}
+.clr-row{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+.clr-row:last-child{margin-bottom:0}
+.clr-k{width:13px;flex:none;font-size:11px;font-weight:800;color:var(--fg-3);text-align:center}
+.clr-row:nth-of-type(2) .clr-k{color:var(--ca)}
+.clr-row:nth-of-type(3) .clr-k{color:var(--cb)}
+.sws{display:flex;gap:6px;flex:none}
+.sw{
+  touch-action:manipulation;
+  width:23px;height:23px;border-radius:50%;flex:none;padding:0;position:relative;
+  background:var(--sw);border:1px solid rgba(9,9,11,.18);cursor:pointer;
+  box-shadow:inset 0 -3px 6px rgba(9,9,11,.14), inset 0 2px 3px rgba(255,255,255,.55);
+  transition:transform .08s ease, box-shadow .12s ease;
+}
+.sw::after{
+  content:'';position:absolute;inset:-3px;border-radius:50%;
+  border:2px solid transparent;transition:border-color .12s ease;
+}
+.sw.is-on::after{border-color:var(--fg)}
+.sw:active{transform:scale(.94)}
+.sw-none{background:
+  linear-gradient(to top right,transparent calc(50% - 1px),rgba(9,9,11,.35) calc(50% - 1px),rgba(9,9,11,.35) calc(50% + 1px),transparent calc(50% + 1px)),
+  #f4f4f5;
+}
+@media (prefers-color-scheme: dark){
+  .sw{border-color:rgba(250,250,250,.28);box-shadow:inset 0 -3px 6px rgba(0,0,0,.45), inset 0 2px 3px rgba(255,255,255,.28)}
+  .sw-none{background:
+    linear-gradient(to top right,transparent calc(50% - 1px),rgba(250,250,250,.6) calc(50% - 1px),rgba(250,250,250,.6) calc(50% + 1px),transparent calc(50% + 1px)),
+    #3f3f46;
+  }
+}
+.clr-v{margin-left:auto;font-size:10.5px;font-weight:600;color:var(--fg-4);flex:none;letter-spacing:-.01em}
+
+/* 브랜드 필터 · 직접 추가 */
+.brow{display:flex;gap:6px;overflow-x:auto;padding:4px 15px 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.brow::-webkit-scrollbar{display:none}
+.bchip{
+  flex:none;height:29px;padding:0 12px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:-.02em;
+  background:var(--layer-2);color:var(--fg-2);border:1px solid var(--border);cursor:pointer;white-space:nowrap;touch-action:manipulation;
+  transition:background .12s ease,color .12s ease,border-color .12s ease;
+}
+.bchip.is-on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.bchip:active{transform:scale(.98)}
+.s-list{padding:0 15px 4px}
+.s-empty{font-size:12px;color:var(--fg-4);padding:10px 2px 16px;margin:0}
+.caropt.is-cus .cus-tag{font-style:normal;font-size:9.5px;font-weight:700;color:#fff;background:var(--ca);border-radius:4px;padding:1px 4px;margin-left:5px;vertical-align:1px}
+.cus-row{display:flex;gap:6px;align-items:stretch}
+.cus-row .caropt{flex:1;min-width:0}
+.cus-del{
+  flex:none;width:44px;border-radius:10px;border:1px solid var(--border);background:transparent;
+  font-size:11px;font-weight:700;color:var(--fg-4);cursor:pointer
+}
+.addbtn{
+  display:flex;align-items:center;justify-content:center;gap:6px;width:calc(100% - 30px);margin:6px 15px 16px;
+  height:42px;border-radius:11px;border:1px dashed var(--border-2);background:transparent;
+  font-size:12.5px;font-weight:700;color:var(--fg-2);cursor:pointer;letter-spacing:-.02em
+}
+.addbtn span{font-size:15px;line-height:1;color:var(--fg-3)}
+.addbtn:active{background:var(--layer-2)}
+.cus-form{padding:2px 15px 18px}
+.fld{display:flex;flex-direction:column;gap:5px;margin-bottom:10px;min-width:0}
+.fld > span{font-size:10.5px;font-weight:700;color:var(--fg-3);letter-spacing:-.01em}
+.fld input{
+  height:40px;border-radius:10px;border:1px solid var(--border-2);background:var(--bg);color:var(--fg);
+  padding:0 11px;font-size:14px;font-weight:600;font-family:inherit;letter-spacing:-.01em;width:100%
+}
+.fld input::placeholder{color:var(--fg-4);font-weight:500}
+.fld3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.segpick{display:flex;flex-wrap:wrap;gap:6px}
+.s-err{margin:2px 0 10px;font-size:11.5px;font-weight:600;color:#b91c1c;min-height:0}
+@media (prefers-color-scheme: dark){.s-err{color:#fca5a5}}
+.s-body .s-title{padding-top:2px}
+
 </style>
 </head>
 <body>
@@ -695,7 +770,7 @@ svg.parksvg{width:100%;height:auto;display:block;overflow:visible}
     <div class="page-h">
       <span class="eyebrow">실사 1:1 오버레이</span>
       <h1>같은 자리에 세워<br>실제 크기로 겹쳐 봅니다</h1>
-      <p>제조사 공식 전장·전폭·전고에 맞춰 자른 실사 사진을 같은 축척으로 겹칩니다. <b style="color:var(--ca)">기준 A 이름은 빨강</b>, <b style="color:var(--cb)">비교 B 이름은 파랑</b>이고, 숫자는 <b style="color:var(--big)">+ 큰 쪽</b>·<b style="color:var(--small)">− 작은 쪽</b>입니다.</p>
+      <p>제조사 공식 전장·전폭·전고에 맞춰 자른 실사 사진을 같은 축척으로 겹칩니다. <b style="color:var(--ca)">기준 A 이름은 빨강</b>, <b style="color:var(--cb)">비교 B 이름은 파랑</b>이고, 숫자는 <b style="color:var(--big)">+ 큰 쪽</b>·<b style="color:var(--small)">− 작은 쪽</b>입니다. 아래 <b>외장 컬러</b>에서 두 차의 도장색을 각각 바꿔 볼 수 있습니다.</p>
     </div>
 
     <div class="pickrow" id="pickrow"></div>
@@ -887,6 +962,147 @@ const CARS = {
       {t:'체감', k:'', d:'급격한 회피기동에서 자세가 흐트러진다는 오너 지적 — 승차감 위주 세팅의 대가입니다.'},
       {t:'유지비', k:'', d:'2024년식 평균 등록가 2,250만원 / 출고 3,714만원 = 3년 잔존 70.3%.'}
     ]
+  },
+  /* ── 신규 10종 (2026-12 확인: 제네시스·기아·현대·벤츠·볼보 공식 제원, navi/카이즈유 공시) ── */
+  gv70:{
+    id:'gv70', name:'GV70 2.5T', brand:'제네시스', seg:'midsuv', body:'suv',
+    L:4715, W:1910, H:1630, WB:2875, wheelR:370, tire:'235/55R19',
+    kg:'1,865~1,980', kgMax:1980,
+    eff:10.2, effRange:'9.0~10.2', effUnit:'km/L', energy:'gas',
+    energyNote:'2.5 터보 2WD 18인치 복합(21인치 9.7)',
+    price:5473, priceMax:6565, priceLabel:'2.5T 2WD부터 (2026-12)',
+    issues:[
+      {t:'체감', k:'', d:'2.5 터보 4기통의 고회전 엔진음이 실내로 올라옵니다. 21인치 휠에서는 노면 충격이 단단해집니다.'},
+      {t:'유지비', k:'', d:'복합 10.2km/L. 같은 값의 국산 HEV(15~18km/L)보다 연료비가 1.4~1.7배입니다. 21인치를 고르면 9.7km/L로 떨어집니다.'},
+      {t:'체감', k:'', d:'트렁크 503L(VDA) — 쏘렌토 697L보다 190L 이상 작습니다. 골프백 2개는 들어가지만 4개는 어렵습니다.'},
+      {t:'확인', k:'w', d:'리콜·무상수리 이력은 차대번호로 자동차리콜센터(car.go.kr)에서 확인해야 합니다.'}
+    ]
+  },
+  gv80:{
+    id:'gv80', name:'GV80 2.5T', brand:'제네시스', seg:'suv3', body:'suv',
+    L:4940, W:1975, H:1715, WB:2955, wheelR:384, tire:'265/55R19',
+    kg:'2,075~2,275', kgMax:2275,
+    eff:9.3, effRange:'7.7~9.3', effUnit:'km/L', energy:'gas',
+    energyNote:'2.5 터보 2WD 19인치 5·6·7인승 복합',
+    price:6895, priceMax:9770, priceLabel:'2.5T 2WD부터 (2026)',
+    issues:[
+      {t:'유지비', k:'', d:'복합 9.3km/L(2WD) — 연 1만 5,000km면 유류비 300만원 안팎입니다. 6·7인승 AWD는 8.5km/L까지 내려갑니다.'},
+      {t:'체감', k:'', d:'3열은 성인 장거리보다 단거리용입니다. 6·7인승을 고르면 2열 캡틴시트와 3열 접근성이 좋아집니다.'},
+      {t:'유지비', k:'', d:'공차 2,075~2,275kg — 오래된 기계식 주차장의 중량 제한(2,350kg 기준)은 통과하지만 여유가 크지 않습니다.'},
+      {t:'체감', k:'', d:'트렁크 735L(VDA)로 5인승 기준에서는 넉넉합니다. 3열을 세우면 300L대로 줄어듭니다.'}
+    ]
+  },
+  g80:{
+    id:'g80', name:'G80 2.5T', brand:'제네시스', seg:'sedan', body:'sedan',
+    L:5005, W:1925, H:1465, WB:3010, wheelR:351, tire:'245/50R18',
+    kg:'1,830~1,925', kgMax:1925,
+    eff:10.5, effRange:'9.9~10.5', effUnit:'km/L', energy:'gas',
+    energyNote:'2.5 터보 2WD 18인치 복합',
+    price:5899, priceMax:8579, priceLabel:'2.5T 2WD부터',
+    issues:[
+      {t:'체감', k:'', d:'전장 5,005mm — 중형 기계식(5,200mm)은 통과하지만 구형 승용 전용 설비(5,100mm)에서는 여유가 95mm뿐입니다.'},
+      {t:'유지비', k:'', d:'2.5 터보 10.5km/L · 3.5 터보 8.8km/L. 준대형 세단 중에서는 무난하지만 HEV(18km/L)와는 차이가 큽니다.'},
+      {t:'체감', k:'', d:'트렁크 430L에 높이 470mm — 캐리어를 세울 수 없어 28인치 2개가 한계입니다. 세단 공통의 제약입니다.'},
+      {t:'확인', k:'w', d:'후륜 기반이라 겨울에는 AWD 여부가 중고 가격과 주행 안정성을 가릅니다.'}
+    ]
+  },
+  carnival:{
+    id:'carnival', name:'카니발 1.6 HEV', brand:'기아', seg:'suv3', body:'mpv',
+    L:5155, W:1995, H:1775, WB:3090, wheelR:370, tire:'235/60R18',
+    kg:'2,080~2,175', kgMax:2175,
+    eff:13.5, effRange:'13.5~14.0', effUnit:'km/L', energy:'hev',
+    energyNote:'1.6 터보 HEV 7인승 19인치 복합(9인승 18인치 14.0)',
+    price:3686, priceMax:5000, priceLabel:'3.5 가솔린 9인승부터 (2027년형)',
+    issues:[
+      {t:'체감', k:'', d:'3열을 세우면 트렁크 깊이가 68cm뿐입니다(627L). 골프백은 눕혀서 2개, 4개를 싣려면 3열을 접어야 합니다.'},
+      {t:'유지비', k:'', d:'전고 1,775mm(하이루프 2,045mm) — 지하 주차장 1.8m 제한 단지는 하이루프가 진입하지 못합니다.'},
+      {t:'체감', k:'', d:'1.6 터보 HEV는 쏘렌토·싼타페와 같은 파워트레인이라 겨울 단거리 위주에서 엔진오일 레벨 증가 지적이 공통으로 나옵니다.'},
+      {t:'유지비', k:'', d:'전장 5,155mm — 기계식 주차와 평행 주차는 사실상 포기해야 합니다.'}
+    ]
+  },
+  ev3:{
+    id:'ev3', name:'EV3 롱레인지', brand:'기아', seg:'csu', body:'suv',
+    L:4300, W:1850, H:1560, WB:2680, wheelR:345, tire:'215/60R17',
+    kg:'1,750~1,950', kgMax:1950,
+    eff:5.4, effRange:'5.1~5.4', effUnit:'km/kWh', energy:'ev',
+    energyNote:'롱레인지 2WD 17인치 복합(19인치 5.1)',
+    price:3995, priceMax:4895, priceLabel:'세제혜택 후 · 에어 스탠다드부터 (2026-12)',
+    issues:[
+      {t:'유지비', k:'', d:'롱레인지 2WD 17인치 1회 충전 501km, 스탠다드 350km. 겨울에는 20~30% 줄어드는 것을 전제해야 합니다.'},
+      {t:'체감', k:'', d:'급속 충전 10→80%가 약 30분대입니다(400V). 아이오닉5의 18분보다 느립니다.'},
+      {t:'체감', k:'', d:'트렁크 460L — 모델Y(854L)·아이오닉5(527L)보다 작습니다. 유모차+캐리어 조합은 빠듯합니다.'},
+      {t:'확인', k:'w', d:'출시 1년차 모델이라 리콜 이력이 짧습니다. 차대번호로 확인하고, 보조금 잔여분은 계약 시점에 다시 봐야 합니다.'}
+    ]
+  },
+  palisade:{
+    id:'palisade', name:'팰리세이드 HEV', brand:'현대', seg:'suv3', body:'suv',
+    L:5060, W:1980, H:1805, WB:2970, wheelR:382, tire:'255/60R18',
+    kg:'2,100~2,250', kgMax:2250,
+    eff:14.1, effRange:'12.5~14.1', effUnit:'km/L', energy:'hev',
+    energyNote:'2.5 터보 HEV 7인승 18인치 복합(가솔린 9.7)',
+    price:5077, priceMax:6606, priceLabel:'HEV 9인승 익스클루시브부터 (2027년형)',
+    issues:[
+      {t:'체감', k:'', d:'3열을 세우면 트렁크가 311L뿐입니다. 3열을 접으면 1,297L — 3열 사용 빈도가 트렁크를 결정합니다.'},
+      {t:'유지비', k:'', d:'전고 1,805mm — 지하 주차장 1.8m 제한 단지에는 들어가지 못합니다. 계약 전에 단지 높이를 재야 합니다.'},
+      {t:'유지비', k:'', d:'HEV 14.1km/L는 2.1톤 차로는 이례적입니다. 대신 가솔린 9.7km/L와 가격 차이가 600만원 안팎입니다.'},
+      {t:'확인', k:'w', d:'2.5 터보 HEV는 2026년에 나온 새 파워트레인이라 장기 데이터가 아직 없습니다.'}
+    ]
+  },
+  ioniq5:{
+    id:'ioniq5', name:'아이오닉5 롱레인지', brand:'현대', seg:'midsuv', body:'suv',
+    L:4655, W:1890, H:1605, WB:3000, wheelR:356, tire:'235/55R19',
+    kg:'1,890~2,160', kgMax:2160,
+    eff:5.2, effRange:'4.9~5.2', effUnit:'km/kWh', energy:'ev',
+    energyNote:'롱레인지 2WD 19인치 복합(20인치 4.9)',
+    price:4735, priceMax:6410, priceLabel:'세제혜택 후 · 스탠다드 E-Value+부터',
+    issues:[
+      {t:'리콜', k:'r', d:'ICCU(통합 충전 제어 장치) 리콜이 2024년에 있었습니다(현대·기아 전기차 공통). 차대번호로 대상 여부를 확인하세요.'},
+      {t:'체감', k:'', d:'전고 1,605mm로 SUV치고 낮습니다. 승하차는 편하지만 2열 헤드룸과 트렁크 높이가 줄어듭니다.'},
+      {t:'유지비', k:'', d:'겨울철 주행거리는 485km → 350km 안팎으로 줄어듭니다. 히트펌프 사양인지 확인하세요.'},
+      {t:'체감', k:'', d:'축거 3,000mm — 실내는 넓지만 회전 반경이 커서 좁은 지하 주차장에서 불리합니다.'}
+    ]
+  },
+  avante:{
+    id:'avante', name:'아반떼 1.6', brand:'현대', seg:'csedan', body:'sedan',
+    L:4710, W:1825, H:1420, WB:2720, wheelR:317, tire:'195/65R15',
+    kg:'1,250', kgMax:1250,
+    eff:15.3, effRange:'13.8~15.3', effUnit:'km/L', energy:'gas',
+    energyNote:'1.6 가솔린 15인치 복합(LPG 10.3)',
+    price:2062, priceMax:2882, priceLabel:'1.6 가솔린 스마트부터 (2026년형)',
+    issues:[
+      {t:'유지비', k:'', d:'15.3km/L로 연 1만 5,000km 유류비가 180만원 안팎입니다. 이 급에서 가장 낮은 축입니다.'},
+      {t:'체감', k:'', d:'트렁크 474L에 높이 470mm — 캐리어를 세울 수 없습니다. 골프백은 눕혀서 1~2개.'},
+      {t:'유지비', k:'', d:'신차 2,062만~2,882만원, 2024~2025년식 중고는 1,500만원대입니다. 감가가 커서 중고 이점이 큽니다.'},
+      {t:'체감', k:'', d:'전고 1,420mm — 승하차가 편한 대신 2열 머리 공간이 좁고, 3열은 없습니다.'}
+    ]
+  },
+  eclass:{
+    id:'eclass', name:'E300 4MATIC', brand:'벤츠', seg:'sedan', body:'sedan',
+    L:4955, W:1880, H:1475, WB:2960, wheelR:352, tire:'245/45R19',
+    kg:'1,750~2,215', kgMax:2215,
+    eff:11.6, effRange:'11.1~12.3', effUnit:'km/L', energy:'gas',
+    energyNote:'2.0 가솔린 48V · E300 11.6(가격표 11.1), E200 12.3',
+    price:7750, priceMax:9480, priceLabel:'E200 7,750만 / E300 9,480만 (2026-10 가격표)',
+    issues:[
+      {t:'유지비', k:'', d:'E200 12.3km/L · E300 11.1~11.6km/L. 같은 차체에서 트림만 바꿔도 연비가 1km/L 이상 차이납니다.'},
+      {t:'체감', k:'', d:'전장 4,955mm — 구형 승용 설비(5,100mm) 기준으로 145mm 여유입니다. 대형 세단과 같은 주차 난이도입니다.'},
+      {t:'유지비', k:'', d:'부품·보험료가 수입차 기준입니다. 3년 뒤 잔존가치는 국산 준대형보다 낮습니다.'},
+      {t:'체감', k:'', d:'트렁크 540L. 높이 540mm로 세단 중에서는 캐리어를 눕혀 2~3개까지 들어갑니다.'}
+    ]
+  },
+  xc60:{
+    id:'xc60', name:'XC60 B5 AWD', brand:'볼보', seg:'midsuv', body:'suv',
+    L:4708, W:1902, H:1651, WB:2865, wheelR:370, tire:'235/60R18',
+    kg:'1,900~2,000', kgMax:2000,
+    eff:10.7, effRange:'10.7~11.7', effUnit:'km/L', energy:'gas',
+    energyNote:'2.0 터보 48V AWD 19인치 복합(PHEV T8 11.7)',
+    price:6570, priceMax:9120, priceLabel:'B5 AWD Plus Bright부터 (2026-10)',
+    issues:[
+      {t:'유지비', k:'', d:'모든 트림이 AWD라 10.7km/L입니다. 제조사가 옥탄가 95 이상(국내 고급유)을 권장합니다.'},
+      {t:'체감', k:'', d:'트렁크 483L · 바닥 길이 961mm — GV70(503L)과 비슷하고 모델Y(854L)보다 작습니다.'},
+      {t:'체감', k:'', d:'전폭 1,902mm(21인치 1,915mm) — 기계식 주차장 2.0m 기준에서 여유가 85mm뿐입니다.'},
+      {t:'확인', k:'w', d:'PHEV T8은 11.7km/L지만 배터리를 채워야 의미가 있습니다. 집·회사 충전이 없으면 B5가 낫습니다.'}
+    ]
   }
 };
 
@@ -937,7 +1153,28 @@ const TRUNK = {
   tucson:{ W:1340, Wn:1020, D:970, H:840, foldD:1650, base:620, fold:1730, kind:'실측+추정',
     src:'5세대 국내 실측(휠하우스 102·최대 140·깊이 97·높이 84cm), 현대 620L, 폴딩 용량은 추정' },
   torres:{ W:1400, Wn:1010, D:990, H:800, foldD:1660, base:703, fold:1662, kind:'추정',
-    src:'KGM 공식 703·1,662L, 폭·깊이는 차체 제원과 동급 실측으로 추정' }
+    src:'KGM 공식 703·1,662L, 폭·깊이는 차체 제원과 동급 실측으로 추정' },
+  /* ── 신규 10종 — 제조사 VDA·공개 실측 기반(추정은 kind에 표기) ── */
+  gv70:{ W:1330, Wn:1010, D:1000, H:760, foldD:1720, base:503, fold:1678, kind:'VDA+추정',
+    src:'제네시스 VDA 503·1,678L, 폭·깊이·높이는 GV70 제원과 동급 실측으로 추정' },
+  gv80:{ W:1420, Wn:1120, D:1140, H:800, foldD:1980, base:735, fold:2152, kind:'VDA+추정',
+    src:'제네시스 VDA 735·2,152L(5인승), 폭·깊이·높이 추정' },
+  g80:{ W:1430, Wn:950, D:1070, H:470, foldD:1900, base:430, fold:null, kind:'VDA+추정',
+    src:'G80 세단 트렁크 424~430L(공개 자료), 높이 470mm는 세단 실측 경향값' },
+  carnival:{ W:1500, Wn:1270, D:1450, H:1120, foldD:2300, base:2759, fold:null, kind:'실측+추정',
+    src:'3열 접은 바닥 127×145cm(공개 실측), 높이 112cm. 3열 세우면 깊이 68cm·627L' },
+  ev3:{ W:1290, Wn:990, D:880, H:780, foldD:1560, base:460, fold:1250, kind:'VDA+추정',
+    src:'기아 EV3 460L(VDA), 2열 폴딩 1,250L은 동급 비율로 추정' },
+  palisade:{ W:1350, Wn:1150, D:1220, H:840, foldD:2000, base:1297, fold:null, kind:'실측+추정',
+    src:'3열 접은 상태 바닥 115×122cm, 높이 84cm(공개 추정). 3열 세우면 311L' },
+  ioniq5:{ W:1340, Wn:1050, D:1000, H:800, foldD:1900, base:527, fold:1587, kind:'실측+추정',
+    src:'현대 527·1,587L, 바닥 105×100cm·높이 80cm(공개 실측)' },
+  avante:{ W:1380, Wn:1030, D:1030, H:500, foldD:1850, base:474, fold:null, kind:'VDA+추정',
+    src:'현대 아반떼 474L(VDA), 폭·깊이·높이는 준중형 세단 실측 경향값' },
+  eclass:{ W:1450, Wn:1000, D:1070, H:540, foldD:1900, base:540, fold:null, kind:'VDA+추정',
+    src:'벤츠 E클래스 540L, 높이 54cm·깊이 107cm는 유럽 실측 기준' },
+  xc60:{ W:1300, Wn:1055, D:961, H:785, foldD:1616, base:483, fold:1543, kind:'실측',
+    src:'볼보 공식 483·1,543L, 적재 바닥 961mm·휠하우스 사이 1,055mm·높이 785mm' }
 };
 
 /* 주차칸 프리셋 — 주차장법 시행규칙 제6조(주차단위구획) */
@@ -979,35 +1216,48 @@ const store = {
   set(k,v){ try{ localStorage.setItem('chasai.'+k,JSON.stringify(v)); }catch(e){} }
 };
 
-/* ── 화면 상태 — A(기준) · B(비교) · 보기 · 겹침 진하기 · 주차칸 ── */
-const S = { base:'sorento', cmp:'modely', view:'side', alpha:45, park:'std' };
+/* ── 화면 상태 — A(기준) · B(비교) · 보기 · 겹침 진하기 · 주차칸 · 외장 컬러 ── */
+const S = { base:'sorento', cmp:'modely', view:'side', alpha:45, park:'std', colorA:'', colorB:'' };
 
-/* ── 실사 에셋 — 9개 차종 모두 있으므로 도면 없이 실사만 쓴다 ── */
+/* ── 실사 에셋 — 19개 차종 × 측면/정면 ─────────────────── */
 const REAL = {
-  sorento:{ side:'assets/sorento-side.webp', front:'assets/sorento-front.webp' },
-  santafe:{ side:'assets/santafe-side.webp', front:'assets/santafe-front.webp' },
-  modely :{ side:'assets/modely-side.webp',  front:'assets/modely-front.webp'  },
+  sorento :{ side:'assets/sorento-side.webp',  front:'assets/sorento-front.webp'  },
+  santafe :{ side:'assets/santafe-side.webp',  front:'assets/santafe-front.webp'  },
+  modely  :{ side:'assets/modely-side.webp',   front:'assets/modely-front.webp'   },
   grandeur:{ side:'assets/grandeur-side.webp', front:'assets/grandeur-front.webp' },
-  k8     :{ side:'assets/k8-side.webp',      front:'assets/k8-front.webp'      },
-  bmw520 :{ side:'assets/bmw520-side.webp',  front:'assets/bmw520-front.webp'  },
+  k8      :{ side:'assets/k8-side.webp',       front:'assets/k8-front.webp'       },
+  bmw520  :{ side:'assets/bmw520-side.webp',   front:'assets/bmw520-front.webp'   },
   sportage:{ side:'assets/sportage-side.webp', front:'assets/sportage-front.webp' },
-  tucson :{ side:'assets/tucson-side.webp',  front:'assets/tucson-front.webp'  },
-  torres :{ side:'assets/torres-side.webp',  front:'assets/torres-front.webp'  }
+  tucson  :{ side:'assets/tucson-side.webp',   front:'assets/tucson-front.webp'   },
+  torres  :{ side:'assets/torres-side.webp',   front:'assets/torres-front.webp'   },
+  gv70    :{ side:'assets/gv70-side.webp',     front:'assets/gv70-front.webp'     },
+  gv80    :{ side:'assets/gv80-side.webp',     front:'assets/gv80-front.webp'     },
+  g80     :{ side:'assets/g80-side.webp',      front:'assets/g80-front.webp'      },
+  carnival:{ side:'assets/carnival-side.webp', front:'assets/carnival-front.webp' },
+  ev3     :{ side:'assets/ev3-side.webp',      front:'assets/ev3-front.webp'      },
+  palisade:{ side:'assets/palisade-side.webp', front:'assets/palisade-front.webp' },
+  ioniq5  :{ side:'assets/ioniq5-side.webp',   front:'assets/ioniq5-front.webp'   },
+  avante  :{ side:'assets/avante-side.webp',   front:'assets/avante-front.webp'   },
+  eclass  :{ side:'assets/eclass-side.webp',   front:'assets/eclass-front.webp'   },
+  xc60    :{ side:'assets/xc60-side.webp',     front:'assets/xc60-front.webp'     }
 };
 
 /* ── 인기 비교 조합 ───────────────────────────────────── */
 const PAIRS = [
   { a:'sorento',  b:'modely',   label:'쏘렌토 vs 모델Y' },
-  { a:'sorento',  b:'santafe',  label:'쏘렌토 vs 싼타페' },
-  { a:'grandeur', b:'k8',       label:'그랜저 vs K8' },
-  { a:'sportage', b:'tucson',   label:'스포티지 vs 투싼' },
-  { a:'grandeur', b:'bmw520',   label:'그랜저 vs 520i' },
-  { a:'torres',   b:'sportage', label:'토레스 vs 스포티지' }
+  { a:'gv70',     b:'modely',   label:'GV70 vs 모델Y' },
+  { a:'palisade', b:'carnival', label:'팰리세이드 vs 카니발' },
+  { a:'grandeur', b:'g80',      label:'그랜저 vs G80' },
+  { a:'avante',   b:'eclass',   label:'아반떼 vs E클래스' },
+  { a:'ev3',      b:'sportage', label:'EV3 vs 스포티지' },
+  { a:'ioniq5',   b:'modely',   label:'아이오닉5 vs 모델Y' },
+  { a:'gv80',     b:'xc60',     label:'GV80 vs XC60' }
 ];
 
 function saveState(){
   store.set('base',S.base); store.set('cmp',S.cmp); store.set('view',S.view);
   store.set('alpha',S.alpha); store.set('park',S.park);
+  store.set('colorA',S.colorA); store.set('colorB',S.colorB);
   ITEM_IDS.forEach(id=>store.set('qty_'+id,Q[id]));
 }
 
@@ -1021,8 +1271,8 @@ function toast(msg){
 
 /* ── 비교 축 · 차 이름 짧은 표기 (배지·선택 칸) ────────── */
 const AXES = [{k:'L',t:'전장'},{k:'W',t:'전폭'},{k:'H',t:'전고'}];
-const SHORT = { bmw520:'520i' };
-const shortName = c => SHORT[c.id] || (c.name||'').split(' ')[0];
+const SHORT = { bmw520:'520i', eclass:'E300', carnival:'카니발' };
+const shortName = c => SHORT[c.id] || (c.custom ? String(c.name||'').slice(0,9) : (c.name||'').split(' ')[0]);
 
 /* ── 공통 기하 — 두 차를 같은 축척·같은 바닥선에 겹친다 ── */
 function ghostGeom(){
@@ -1109,19 +1359,21 @@ function ghostRealHtml(g0){
   const A=box(a), B=box(b);
   const gx=(padX*.3/vw*100).toFixed(2);
   const op=(S.alpha/100).toFixed(2);
+  const srcA=REAL[S.base][S.view], srcB=REAL[S.cmp][S.view];
 
   return `<div class="realwrap" style="aspect-ratio:${vw.toFixed(2)}/${vh.toFixed(2)}" role="img"
-      aria-label="${a.name}와 ${b.name}의 ${isSide?'측면':'정면'} 실사 사진을 공식 제원 비율로 겹친 그림">
+      aria-label="${a.name}(${colorOf(S.colorA).name})와 ${b.name}(${colorOf(S.colorB).name})의 ${isSide?'측면':'정면'} 실사 사진을 공식 제원 비율로 겹친 그림">
     <div class="realground" style="left:${gx}%;right:${gx}%;bottom:${(padB/vh*100).toFixed(2)}%"></div>
     ${isSide?'':`<div class="realcenter" style="left:50%;top:${(padT*.4/vh*100).toFixed(2)}%;height:${((ground-padT*.4)/vh*100).toFixed(2)}%"></div>`}
-    <img class="realimg ref" src="${REAL[S.base][S.view]}" alt="${a.name} ${isSide?'측면':'정면'} 실사"
-      style="left:${A.left}%;top:${A.top}%;width:${A.w}%;height:${A.h}%" draggable="false">
-    <img class="realimg cmp" id="cmpReal" src="${REAL[S.cmp][S.view]}" alt="${b.name} ${isSide?'측면':'정면'} 실사"
-      style="left:${B.left}%;top:${B.top}%;width:${B.w}%;height:${B.h}%;opacity:${op}" draggable="false">
+    <canvas class="realimg ref" data-who="ref" data-src="${srcA}" width="4" height="2"
+      style="left:${A.left}%;top:${A.top}%;width:${A.w}%;height:${A.h}%" role="img" aria-label="${a.name} ${isSide?'측면':'정면'} 실사"></canvas>
+    <canvas class="realimg cmp" id="cmpReal" data-who="cmp" data-src="${srcB}" width="4" height="2"
+      style="left:${B.left}%;top:${B.top}%;width:${B.w}%;height:${B.h}%;opacity:${op}" role="img" aria-label="${b.name} ${isSide?'측면':'정면'} 실사"></canvas>
     ${diffBandHtml(g)}
     ${diffBadgeHtml(g)}
   </div>`;
 }
+
 const DIFF_FILL='rgba(220,38,38,.28)', DIFF_RED='#dc2626', DIFF_BLUE='#2563eb';
 function rgbaOf(hex,a){
   const h=String(hex||'').replace('#','').trim();
@@ -2080,6 +2332,192 @@ function fuelYear(c){
 }
 const energyLabel = c => c.energy==='ev'?'전기':(c.energy==='hev'?'하이브리드':'가솔린');
 /* ============================================================
+   외장 컬러 시뮬레이션 — 실사 위에 도장색을 입힌다
+   · 도장 마스크(masks/<car>-<view>.png)로 차체만 진하게 칠한다
+   · 마스크 밖(유리·타이어·크롬·램프)은 30%만 물들여 이질감을 줄인다
+   · 원본 밝기 구조(하이라이트·음영)를 그대로 두고 색만 갈아 끼운다
+   ============================================================ */
+const COLORS = [
+  { id:'',       name:'원본',        hex:null,      note:'사진 그대로' },
+  { id:'white',  name:'화이트 펄',    hex:'#EDF0F3', note:'밝은 무채색' },
+  { id:'silver', name:'실버',        hex:'#C3C8CD', note:'중간 무채색' },
+  { id:'gray',   name:'그레이',      hex:'#6C7177', note:'짙은 무채색' },
+  { id:'black',  name:'블랙',        hex:'#1A1C1F', note:'가장 어두운 무채색' },
+  { id:'blue',   name:'미드나잇 블루', hex:'#23345F', note:'짙은 청색' },
+  { id:'red',    name:'카민 레드',    hex:'#8E202B', note:'짙은 적색' }
+];
+const colorOf = id => COLORS.find(c=>c.id===id) || COLORS[0];
+const hex3 = h => [parseInt(h.slice(1,3),16), parseInt(h.slice(3,5),16), parseInt(h.slice(5,7),16)];
+
+const CLR = { shape:{}, out:new Map(), pending:{} };
+
+/* 실사는 1300px 폭 — 화면에 350px로 그려지므로 780px까지만 처리한다 */
+function clrSize(w,h){
+  const MAX=780;
+  if(w<=MAX) return [w,h];
+  const r=MAX/w;
+  return [MAX, Math.max(2,Math.round(h*r))];
+}
+const maskUrl = src => src.replace(/^assets\//,'masks/').replace(/\.webp$/,'.png');
+
+const _imgs=new Map();
+function imgLoad(u){
+  if(_imgs.has(u)) return _imgs.get(u);
+  const p=new Promise(res=>{
+    const i=new Image();
+    i.decoding='async';
+    i.onload=()=>res(i);
+    i.onerror=()=>res(null);
+    i.src=u;
+  });
+  _imgs.set(u,p);
+  return p;
+}
+const _canvas=(w,h)=>{
+  const c=document.createElement('canvas'); c.width=w; c.height=h;
+  return c;
+};
+
+/* 차 실사 + 도장 마스크를 한 번만 준비한다 (마스크는 림·유리·타이어를 뺀 차체 영역) */
+async function clrPrep(src, withMask){
+  const have=CLR.shape[src];
+  if(have && (!withMask || have.maskTried)) return have;
+  if(CLR.pending[src]) return CLR.pending[src];
+  CLR.pending[src]=(async()=>{
+    const im=await imgLoad(src);
+    if(!im){ delete CLR.pending[src]; return null; }
+    const [W,H]=clrSize(im.naturalWidth, im.naturalHeight);
+    const cv=_canvas(W,H);
+    const cx=cv.getContext('2d',{willReadFrequently:true});
+    cx.drawImage(im,0,0,W,H);
+    const d=cx.getImageData(0,0,W,H).data;
+    /* 기준 밝기 = 불투명 픽셀의 58퍼센타일 */
+    const hist=new Uint32Array(256); let n=0;
+    for(let i=0;i<d.length;i+=4){
+      if(d[i+3]<150) continue;
+      hist[Math.min(255,(0.299*d[i]+0.587*d[i+1]+0.114*d[i+2])|0)]++; n++;
+    }
+    let acc=0, lp=128;
+    for(let v=0;v<256;v++){ acc+=hist[v]; if(acc>=n*0.58){ lp=Math.max(8,v); break; } }
+    /* 도장 마스크 — 없으면 전체를 칠한다 */
+    let mask=null;
+    const mk=withMask ? await imgLoad(maskUrl(src)) : null;
+    if(mk){
+      const mc=_canvas(W,H), mx=mc.getContext('2d',{willReadFrequently:true});
+      mx.drawImage(mk,0,0,W,H);
+      const md=mx.getImageData(0,0,W,H).data;
+      mask=new Uint8Array(W*H);
+      for(let i=0,p=0;p<W*H;i+=4,p++) mask[p]=md[i];
+    }
+    const shape={W,H,lp,mask,maskTried:!!withMask};
+    CLR.shape[src]=shape;
+    delete CLR.pending[src];
+    return shape;
+  })();
+  return CLR.pending[src];
+}
+
+/* 캔버스에 실사를 그리고, 고른 색이면 도장색을 입힌다 */
+async function clrDraw(cv, src, hexId){
+  const col=colorOf(hexId);
+  const sh=await clrPrep(src, !!col.hex);
+  if(!sh || !cv.isConnected || cv.dataset.src!==src) return;
+  cv.width=sh.W; cv.height=sh.H;
+  const cx=cv.getContext('2d',{willReadFrequently:true});
+  const base=await imgLoad(src);
+  cx.drawImage(base,0,0,sh.W,sh.H);
+  if(!col.hex) return;
+
+  const key=src+'|'+col.id;
+  const cached=CLR.out.get(key);
+  if(cached){ cx.drawImage(cached,0,0); return; }
+
+  const {W,H,lp,mask}=sh;
+  const im=cx.getImageData(0,0,W,H), d=im.data;
+  const t=hex3(col.hex);
+  /* 밝기 + 에지 강도(디테일 보존용) */
+  const L=new Float32Array(W*H);
+  for(let i=0,p=0;i<d.length;i+=4,p++) L[p]=0.299*d[i]+0.587*d[i+1]+0.114*d[i+2];
+  const G=new Float32Array(W*H);
+  for(let y=1;y<H-1;y++){
+    for(let x=1;x<W-1;x++){
+      const p=y*W+x;
+      G[p]=(Math.abs(L[p+1]-L[p-1])+Math.abs(L[p+W]-L[p-W]));
+    }
+  }
+  const G2=new Float32Array(W*H);
+  for(let y=1;y<H-1;y++){
+    for(let x=1;x<W-1;x++){
+      const p=y*W+x;
+      G2[p]=(G[p]+G[p-1]+G[p+1]+G[p-W]+G[p+W])/5;
+    }
+  }
+  const lpS=Math.max(8,lp), hiBase=lpS*1.22, hiSpan=Math.max(1,255-hiBase), loSpan=Math.max(1,lpS*0.50);
+  for(let i=0,p=0;i<d.length;i+=4,p++){
+    if(d[i+3]<8) continue;
+    const l=L[p];
+    const r=Math.min(1.9, Math.max(0.04, l/lpS));
+    const shade=Math.pow(r,0.90);
+    let R=t[0]*shade, Gc=t[1]*shade, B=t[2]*shade;
+    const hi=Math.min(1, Math.max(0,(l-hiBase)/hiSpan));
+    if(hi>0){ R+=(255-R)*hi*0.45; Gc+=(255-Gc)*hi*0.45; B+=(255-B)*hi*0.45; }
+    const dk=0.22+0.78*Math.min(1, l/loSpan);
+    R*=dk; Gc*=dk; B*=dk;
+    /* 도장면은 진하게, 나머지(유리·휠·크롬)는 30%만 */
+    let w = mask ? (0.30 + 0.70*(mask[p]/255)) : 1;
+    const keep=Math.min(1, Math.max(0,(G2[p]-6)/18))*0.85;
+    w *= (1-keep);
+    d[i]  = R *w+d[i]  *(1-w);
+    d[i+1]= Gc*w+d[i+1]*(1-w);
+    d[i+2]= B *w+d[i+2]*(1-w);
+  }
+  cx.putImageData(im,0,0);
+  if(CLR.out.size>16) CLR.out.delete(CLR.out.keys().next().value);
+  /* 캐시는 별도 캔버스에 복사해 둔다 */
+  const storeCv=_canvas(W,H); storeCv.getContext('2d').drawImage(cv,0,0);
+  CLR.out.set(key, storeCv);
+}
+
+/* ── 컬러 스와치 ─────────────────────────────────────── */
+function swRowHtml(who, cur){
+  const curC=colorOf(cur);
+  return `<div class="clr-row">
+    <span class="clr-k">${who==='ref'?'A':'B'}</span>
+    <span class="sws" role="group" aria-label="${who==='ref'?'기준 A':'비교 B'} 외장 컬러">
+      ${COLORS.map(c=>`<button class="sw${c.id?'':' sw-none'}${curC.id===c.id?' is-on':''}" data-clr="${who}" data-cid="${c.id}"
+        style="--sw:${c.hex||'transparent'}" title="${c.name}" aria-label="${c.name}" aria-pressed="${curC.id===c.id}"></button>`).join('')}
+    </span>
+    <span class="clr-v">${curC.name}</span>
+  </div>`;
+}
+function bindSwatches(root){
+  root.querySelectorAll('.sw').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const who=btn.dataset.clr, id=btn.dataset.cid;
+      if(who==='ref'){ if(S.colorA===id) return; S.colorA=id; }
+      else { if(S.colorB===id) return; S.colorB=id; }
+      const row=btn.closest('.clr-row');
+      row.querySelectorAll('.sw').forEach(b=>{
+        const on=b.dataset.cid===id;
+        b.classList.toggle('is-on',on); b.setAttribute('aria-pressed',on?'true':'false');
+      });
+      row.querySelector('.clr-v').textContent=colorOf(id).name;
+      const lg=document.getElementById(who==='ref'?'lgColorA':'lgColorB');
+      if(lg) lg.textContent=colorOf(id).name;
+      saveState();
+      paintReals(root);
+      toast(colorOf(id).id?colorOf(id).name+' 도장':(who==='ref'?'기준 A 원본 색':'비교 B 원본 색'));
+    });
+  });
+}
+function paintReals(root){
+  (root||document).querySelectorAll('canvas.realimg').forEach(cv=>{
+    const who=cv.dataset.who;
+    clrDraw(cv, cv.dataset.src, who==='ref'?S.colorA:S.colorB);
+  });
+}
+
+/* ============================================================
    화면 — 탭 1 크기·주차 / 탭 2 트렁크 골프백
    ============================================================ */
 
@@ -2158,9 +2596,14 @@ function ghostCardHtml(a,b){
     ${axisSumHtml(a,b)}
     <div class="canvas-wrap" style="color:var(--fg)">${ghostRealHtml()}</div>
     <div class="legend">
-      <span class="lg a"><b class="dot"></b>${a.name}<em>기준 A</em></span>
-      <span class="lg b"><b class="dot cmp"></b>${b.name}<em id="cmpAlphaTxt">${S.alpha}%</em></span>
+      <span class="lg a"><b class="dot"></b>${a.name}<em>기준 A · <span id="lgColorA">${colorOf(S.colorA).name}</span></em></span>
+      <span class="lg b"><b class="dot cmp"></b>${b.name}<em><span id="lgColorB">${colorOf(S.colorB).name}</span> · <b id="cmpAlphaTxt">${S.alpha}%</b></em></span>
       <span class="scale">1:1 · mm</span>
+    </div>
+    <div class="clr-box">
+      <div class="clr-h">외장 컬러 <span>도장 시뮬레이션</span></div>
+      ${swRowHtml('ref', S.colorA)}
+      ${swRowHtml('cmp', S.colorB)}
     </div>
     <div class="alpha-row">
       <span class="lbl">겹침 진하기</span>
@@ -2176,14 +2619,16 @@ function ghostCardHtml(a,b){
 }
 function bindGhost(root){
   bindViewSeg(root);
+  bindSwatches(root);
+  paintReals(root);
   const rng=document.getElementById('rngAlpha');
   if(!rng) return;
   rng.addEventListener('input',()=>{
     S.alpha=+rng.value;
     rng.style.setProperty('--p',((S.alpha-10)/90*100)+'%');
     document.getElementById('outAlpha').textContent=S.alpha+'%';
-    const img=document.getElementById('cmpReal');
-    if(img) img.style.opacity=(S.alpha/100).toFixed(2);
+    const cv=document.getElementById('cmpReal');
+    if(cv) cv.style.opacity=(S.alpha/100).toFixed(2);
     const t=document.getElementById('cmpAlphaTxt');
     if(t) t.textContent=S.alpha+'%';
   });
@@ -2410,25 +2855,163 @@ function renderTrunk(){
   });
 }
 
-/* ── 차 고르기 시트 ───────────────────────────────────── */
+/* ── 차 고르기 시트 — 브랜드 필터 · 직접 추가 ─────────────── */
+const BRANDS = ['현대','기아','제네시스','테슬라','BMW','벤츠','볼보','KGM'];
+const SEG_REP   = { csedan:'avante', csu:'sportage', midsuv:'sorento', suv3:'palisade', sedan:'grandeur' };
+const SEG_LABEL = { csedan:'준중형 세단', csu:'준중형 SUV', midsuv:'중형 SUV', suv3:'대형 SUV·MPV', sedan:'준대형 세단' };
+const SEG_BODY  = { csedan:'sedan', csu:'suv', midsuv:'suv', suv3:'suv', sedan:'sedan' };
+const SEG_ORDER = ['csedan','csu','midsuv','suv3','sedan'];
+let sheetBrand = '';   // '' = 전체
+let sheetView  = 'list'; // 'list' | 'add'
+
+function carIds(){ return Object.keys(CARS); }
+function brandOf(id){ return CARS[id].brand || '기타'; }
+
+/* ── 직접 추가 차량 ──────────────────────────────────── */
+function loadCustomCars(){
+  const list=store.get('customCars',[]);
+  if(!Array.isArray(list)) return;
+  list.forEach(rec=>{ if(rec && rec.id && !CARS[rec.id]) registerCustom(rec); });
+}
+function saveCustomCars(){
+  const list=carIds().filter(id=>CARS[id].custom).map(id=>{
+    const c=CARS[id];
+    return { id:c.id, name:c.name, brand:c.brand, seg:c.seg, L:c.L, W:c.W, H:c.H, WB:c.WB };
+  });
+  store.set('customCars', list);
+}
+function registerCustom(rec){
+  const rep=SEG_REP[rec.seg] || 'sorento';
+  const R=CARS[rep], T=TRUNK[rep];
+  const ratio=(rec.L*rec.W*rec.H)/Math.max(1,(R.L*R.W*R.H));
+  CARS[rec.id]={
+    id:rec.id, name:rec.name, brand:rec.brand||'직접 입력', seg:rec.seg, body:SEG_BODY[rec.seg]||'suv',
+    L:rec.L, W:rec.W, H:rec.H, WB:rec.WB||Math.round(rec.L*0.585),
+    wheelR:R.wheelR, tire:R.tire, kg:'—', kgMax:null,
+    eff:R.eff, effRange:'', effUnit:R.effUnit, energy:R.energy,
+    energyNote:`${SEG_LABEL[rec.seg]||''} 대표 ${R.name}의 ${R.eff}${R.effUnit}로 계산`,
+    price:null, priceMax:null, priceLabel:'직접 입력',
+    issues:[
+      {t:'직접 추가', k:'w', d:'직접 입력한 제원으로만 계산한 차입니다. 실제 연비·옵션·리콜은 제조사 자료와 차대번호로 확인하세요.'},
+      {t:'안내', k:'', d:'실사는 같은 세그먼트 대표 차량 사진을 입력한 비율로 늘려 그린 것이라 실제 차체 형상과 다릅니다.'}
+    ],
+    custom:true
+  };
+  REAL[rec.id]=REAL[rep];
+  TRUNK[rec.id]={
+    W:Math.round(T.W*rec.W/R.W), Wn:Math.round(T.Wn*rec.W/R.W),
+    D:Math.round(T.D*rec.L/R.L), H:Math.round(T.H*rec.H/R.H),
+    foldD:Math.round((T.foldD||T.D)*rec.L/R.L),
+    base:Math.max(120, Math.round(T.base*ratio)), fold:null,
+    kind:'추정', src:`직접 추가 차량 — ${R.name}(${SEG_LABEL[rec.seg]}) 실측을 입력 제원 비율로 환산`
+  };
+  return rec.id;
+}
+function addCustomCar(rec){
+  rec.id='cus'+Date.now().toString(36);
+  registerCustom(rec);
+  saveCustomCars();
+  return rec.id;
+}
+function removeCustomCar(id){
+  delete CARS[id]; delete REAL[id]; delete TRUNK[id];
+  PACK_CACHE && PACK_CACHE.clear && PACK_CACHE.clear();
+  saveCustomCars();
+}
+
+/* ── 시트 ────────────────────────────────────────────── */
+function sheetBrandsHtml(){
+  const all=['',...BRANDS];
+  return `<div class="brow" role="group" aria-label="브랜드 필터">
+    ${all.map(b=>`<button class="bchip${sheetBrand===b?' is-on':''}" data-brand="${b}" aria-pressed="${sheetBrand===b}">${b||'전체'}</button>`).join('')}
+  </div>`;
+}
+function sheetListHtml(cur, isRef){
+  const ids=carIds().filter(id=>!sheetBrand || brandOf(id)===sheetBrand);
+  const built=ids.filter(id=>!CARS[id].custom);
+  const custom=ids.filter(id=>CARS[id].custom);
+  const opt=id=>{
+    const c=CARS[id], on=(cur===id);
+    const meta = c.custom
+      ? `${num(c.L)}×${num(c.W)}×${num(c.H)} · ${SEG_LABEL[c.seg]||''}`
+      : `${num(c.L)}×${num(c.W)}×${num(c.H)} · ${c.eff}${c.effUnit} · ${c.price?num(c.price)+'만~':'—'}`;
+    return `<button class="caropt${on?' is-on':''}${c.custom?' is-cus':''}" data-pick="${id}">
+      <span style="min-width:0">
+        <span class="caropt-t">${c.name}${c.custom?'<i class="cus-tag">직접</i>':''}</span>
+        <span class="caropt-m">${meta}</span>
+      </span>
+      <span class="badge ${on?'b-cmp':'b-out'}">${on?'선택':'고르기'}</span>
+    </button>`;
+  };
+  let out='';
+  SEG_ORDER.forEach(seg=>{
+    const group=built.filter(id=>CARS[id].seg===seg);
+    if(!group.length) return;
+    out+=`<div class="seg-lbl">${SEG_LABEL[seg]}</div>`+group.map(opt).join('');
+  });
+  const other=built.filter(id=>!SEG_ORDER.includes(CARS[id].seg));
+  if(other.length) out+=`<div class="seg-lbl">기타</div>`+other.map(opt).join('');
+  if(custom.length) out+=`<div class="seg-lbl">직접 추가한 차</div>`+custom.map(id=>`
+    <div class="cus-row">
+      ${opt(id).replace('</button>','</button>')}
+      <button class="cus-del" data-del="${id}" aria-label="${CARS[id].name} 삭제">삭제</button>
+    </div>`).join('');
+  if(!out) out='<p class="s-empty">이 브랜드에서 고를 차가 없습니다.</p>';
+  return out;
+}
+function addFormHtml(){
+  return `<div class="s-title">목록에 없는 차 직접 추가</div>
+  <div class="s-sub">브랜드·차명·세그먼트·전장·전폭·전고를 넣으면 바로 A/B 비교와 트렁크 계산에 씁니다.</div>
+  <form class="cus-form" id="cusForm" novalidate>
+    <label class="fld"><span>브랜드</span><input id="cusBrand" type="text" maxlength="12" placeholder="예: 렉서스" autocomplete="off"></label>
+    <label class="fld"><span>차명</span><input id="cusName" type="text" maxlength="20" placeholder="예: ES300h" autocomplete="off"></label>
+    <div class="fld"><span>세그먼트</span>
+      <div class="segpick" id="cusSeg" role="group" aria-label="세그먼트">
+        ${SEG_ORDER.map((s,i)=>`<button type="button" class="bchip${i===1?' is-on':''}" data-seg="${s}" aria-pressed="${i===1}">${SEG_LABEL[s]}</button>`).join('')}
+      </div>
+    </div>
+    <div class="fld3">
+      <label class="fld"><span>전장(mm)</span><input id="cusL" type="number" inputmode="numeric" min="2500" max="6500" placeholder="4975"></label>
+      <label class="fld"><span>전폭(mm)</span><input id="cusW" type="number" inputmode="numeric" min="1400" max="2300" placeholder="1865"></label>
+      <label class="fld"><span>전고(mm)</span><input id="cusH" type="number" inputmode="numeric" min="1000" max="2200" placeholder="1445"></label>
+    </div>
+    <p class="s-err" id="cusErr" role="alert"></p>
+    <button class="btn b-lg b-block" type="submit">저장하고 바로 비교</button>
+    <button class="btn b-out b-block" type="button" data-back="1" style="margin-top:8px">목록으로</button>
+  </form>`;
+}
 function openSheet(kind){
   const isRef = kind!=='cmp';
-  const cur = isRef ? S.base : S.cmp;
+  let cur = isRef ? S.base : S.cmp;
+  sheetView='list';
+  renderSheet(isRef, cur);
+  showSheet();
+}
+function renderSheet(isRef, cur){
   const body=document.getElementById('sheetBody');
+  if(sheetView==='add'){ body.innerHTML=addFormHtml(); bindAddForm(isRef); return; }
   body.innerHTML=`
     <div class="s-title">${isRef?'기준 A 차 고르기':'비교 B 차 고르기'}</div>
-    <div class="s-sub">9개 차종 · 제조사 공식 제원 기준</div>
-    ${SEGS.map(s=>`<div class="seg-lbl">${s.name}</div>
-      ${s.cars.map(id=>{
-        const c=CARS[id], on=cur===id;
-        return `<button class="caropt${on?' is-on':''}" data-pick="${id}">
-          <span style="min-width:0">
-            <span class="caropt-t">${c.name}</span>
-            <span class="caropt-m">${num(c.L)}×${num(c.W)}×${num(c.H)} · ${c.eff}${c.effUnit} · ${num(c.price)}만~</span>
-          </span>
-          <span class="badge ${on?'b-cmp':'b-out'}">${on?'선택':'고르기'}</span>
-        </button>`;
-      }).join('')}`).join('')}`;
+    <div class="s-sub">${carIds().length}개 차종 · ${BRANDS.length}개 브랜드 · 제조사 공식 제원 기준</div>
+    ${sheetBrandsHtml()}
+    <div class="s-list" id="sList">${sheetListHtml(cur, isRef)}</div>
+    <button class="addbtn" data-add="1"><span>+</span> 목록에 없는 차 직접 추가</button>`;
+
+  body.querySelectorAll('[data-brand]').forEach(b=>b.addEventListener('click',()=>{
+    sheetBrand=b.dataset.brand;
+    body.querySelectorAll('[data-brand]').forEach(x=>{
+      const on=x.dataset.brand===sheetBrand;
+      x.classList.toggle('is-on',on); x.setAttribute('aria-pressed',on?'true':'false');
+    });
+    body.querySelector('#sList').innerHTML=sheetListHtml(cur, isRef);
+    bindList(body, isRef);
+  }));
+  body.querySelector('[data-add]').addEventListener('click',()=>{
+    sheetView='add'; renderSheet(isRef, cur);
+  });
+  bindList(body, isRef);
+}
+function bindList(body, isRef){
   body.querySelectorAll('[data-pick]').forEach(btn=>btn.addEventListener('click',()=>{
     const id=btn.dataset.pick;
     if(isRef){ if(id===S.cmp) S.cmp=S.base; S.base=id; }
@@ -2436,8 +3019,51 @@ function openSheet(kind){
     saveState(); closeSheet(); renderCompare(); renderTrunk();
     toast(CARS[id].name+' 선택');
   }));
-  showSheet();
+  body.querySelectorAll('[data-del]').forEach(btn=>btn.addEventListener('click',e=>{
+    e.stopPropagation();
+    const id=btn.dataset.del;
+    const nm=CARS[id].name;
+    removeCustomCar(id);
+    if(S.base===id) S.base='sorento';
+    if(S.cmp===id) S.cmp='modely';
+    saveState();
+    renderSheet(isRef, isRef?S.base:S.cmp);
+    renderCompare(); renderTrunk();
+    toast(nm+' 삭제');
+  }));
 }
+function bindAddForm(isRef){
+  const body=document.getElementById('sheetBody');
+  let seg='csu';
+  body.querySelector('#cusSeg').querySelectorAll('[data-seg]').forEach(b=>b.addEventListener('click',()=>{
+    seg=b.dataset.seg;
+    body.querySelectorAll('#cusSeg [data-seg]').forEach(x=>{
+      const on=x.dataset.seg===seg;
+      x.classList.toggle('is-on',on); x.setAttribute('aria-pressed',on?'true':'false');
+    });
+  }));
+  body.querySelector('[data-back]').addEventListener('click',()=>{ sheetView='list'; renderSheet(isRef, isRef?S.base:S.cmp); });
+  body.querySelector('#cusForm').addEventListener('submit',e=>{
+    e.preventDefault();
+    const nm=(body.querySelector('#cusName').value||'').trim();
+    const br=(body.querySelector('#cusBrand').value||'').trim();
+    const L=Math.round(+body.querySelector('#cusL').value);
+    const W=Math.round(+body.querySelector('#cusW').value);
+    const H=Math.round(+body.querySelector('#cusH').value);
+    const err=body.querySelector('#cusErr');
+    if(!nm){ err.textContent='차명을 넣어 주세요.'; return; }
+    if(!(L>=2500&&L<=6500)||!(W>=1400&&W<=2300)||!(H>=1000&&H<=2200)){
+      err.textContent='전장 2,500~6,500mm · 전폭 1,400~2,300mm · 전고 1,000~2,200mm 사이로 넣어 주세요.'; return;
+    }
+    err.textContent='';
+    const id=addCustomCar({ name:nm, brand:br||'직접 입력', seg, L, W, H });
+    if(isRef){ if(id===S.cmp) S.cmp=S.base; S.base=id; }
+    else { if(id===S.base) S.base=S.cmp; S.cmp=id; }
+    saveState(); closeSheet(); renderCompare(); renderTrunk();
+    toast(nm+' 추가 — 바로 비교합니다');
+  });
+}
+
 let sheetOpen=false;
 function showSheet(){
   const sh=document.getElementById('sheet');
@@ -2486,30 +3112,39 @@ document.getElementById('foot').innerHTML=`
     <li>트렁크 짐 5종은 위에서 내려다본 실사 컷아웃이고, 배치는 익스트림 포인트 자동 패킹입니다. 높이·휠하우스·천장 경사를 지키고 아래 짐 면적의 70% 이상이 받쳐질 때만 2단으로 쌓습니다.</li>
     <li>트렁크 바닥 사진은 스튜디오에서 정직각으로 찍은 이미지를 실제 폭·깊이에 맞춰 늘려 쓴 것이라, 트림별 휠하우스 모양과 포켓 위치는 다를 수 있습니다.</li>
     <li>연비는 정부 신고 복합값이고, 유류비는 연 15,000km 기준 계산 예시입니다.</li>
+    <li>외장 컬러는 사진 한 장을 도장 시뮬레이션으로 칠한 결과입니다. 유리·휠 일부도 색이 섞이고, 실제 차량의 색상 코드와는 다릅니다.</li>
   </ul>
   <div class="src">
     <b>출처</b>
     <ul>
-      <li>기아·현대·BMW·KGM 공식 제원·가격표 (2026-11 ~ 12-01 확인)</li>
+      <li>기아·현대·제네시스·BMW·벤츠·볼보·KGM 공식 제원·가격표 (2026-10 ~ 12-12 확인)</li>
       <li>국토교통부 자동차리콜센터 리콜·무상수리 공지</li>
       <li>오피넷 전국 평균 휘발유 1,852원/L (2026-12-11)</li>
       <li>기후에너지환경부 공공 충전요금 (2026-08-01 시행)</li>
       <li>주차장법 시행규칙 주차단위구획·기계식주차장 규격</li>
-      <li>트렁크 실측 — 마이라이드·ADAC 오토테스트·모터플렉스, 용량은 제조사 VDA 표기</li>
+      <li>트렁크 실측 — 마이라이드·ADAC 오토테스트·모터플렉스·볼보 공식, 용량은 제조사 VDA 표기</li>
+      <li>외장 컬러는 실사 사진의 밝기 구조를 유지한 채 색만 바꾼 시뮬레이션입니다(실제 도장·트림과 다릅니다).</li>
     </ul>
   </div>`;
 
 /* ── 시작 ─────────────────────────────────────────────── */
 (function init(){
+  loadCustomCars();
+
   const base=store.get('base','sorento'), cmp=store.get('cmp','modely');
   S.base = CARS[base] ? base : 'sorento';
-  const alt = S.base==='santafe' ? 'sorento' : 'santafe';
+  const alt = S.base==='modely' ? 'sorento' : 'modely';
   S.cmp  = (CARS[cmp] && cmp!==S.base) ? cmp : alt;
 
   const view=store.get('view','side');
   S.view = ['side','front','park'].includes(view) ? view : 'side';
   S.alpha= clamp(store.get('alpha',45),10,100);
   S.park = PARK[store.get('park','std')] ? store.get('park','std') : 'std';
+
+  /* 외장 컬러 — 저장된 값이 목록에 없으면 원본 */
+  const validColor = v => COLORS.some(c=>c.id===v) ? v : '';
+  S.colorA = validColor(store.get('colorA',''));
+  S.colorB = validColor(store.get('colorB',''));
 
   /* 처음 열면 골프백 2개부터 보여 준다 — 탭 제목 그대로의 장면 */
   ITEMS.forEach(it=>{
