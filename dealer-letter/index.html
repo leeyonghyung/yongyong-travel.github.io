@@ -94,7 +94,8 @@ textarea.inp{height:auto;min-height:104px;line-height:1.72;padding:12px 13px;res
 .seg button.is-on{background:#fff;color:var(--navy);box-shadow:0 1px 3px rgba(23,32,42,.14)}
 
 /* 컬러 */
-.clr-row{display:flex;align-items:center;gap:9px;padding:7px 0}
+.clr-row{display:flex;align-items:center;gap:9px;padding:6px 0}
+.clrs-wrap{padding:2px 16px 0}
 .clr-k{width:16px;font-size:10.5px;font-weight:800;color:var(--mut);flex:none}
 .clr-k.a{color:var(--ca)} .clr-k.b{color:var(--cb)}
 .sws{display:flex;flex:1;justify-content:space-between;gap:4px;min-width:0}
@@ -105,7 +106,7 @@ textarea.inp{height:auto;min-height:104px;line-height:1.72;padding:12px 13px;res
 .clr-v{flex:0 0 auto;margin-left:10px;font-size:10.5px;font-weight:700;color:var(--ink2);max-width:40%;text-align:right;letter-spacing:-.02em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
 /* 겹침 진하기 */
-.alpha-row{display:flex;align-items:center;gap:9px;padding:10px 16px 2px}
+.alpha-row{display:flex;align-items:center;gap:9px;padding:9px 16px 0}
 .alpha-row .lbl{font-size:11.5px;font-weight:700;color:var(--ink2);letter-spacing:-.02em;flex:none}
 .alpha-row output{font-size:11.5px;font-weight:800;color:var(--cb);font-family:var(--spec);width:36px;text-align:right;flex:none;letter-spacing:-.02em}
 .rng{-webkit-appearance:none;appearance:none;width:100%;height:22px;background:transparent;margin:0;display:block;flex:1;min-width:0;cursor:pointer}
@@ -129,9 +130,9 @@ textarea.inp{height:auto;min-height:104px;line-height:1.72;padding:12px 13px;res
 .mini-btn:active{background:#eef2f6}
 
 /* ── 실사 오버레이 무대 ─────────────────── */
-.cmp-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:15px 0 14px;margin-top:14px;overflow:hidden}
-.cmp-head{padding:0 16px 11px}
-.cmp-head .lbl{display:block;font-size:11.5px;font-weight:800;letter-spacing:-.01em;color:var(--brass);margin-bottom:9px}
+.cmp-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:13px 0 12px;margin-top:14px;overflow:hidden}
+.cmp-head{padding:0 16px 8px}
+.cmp-head .lbl{display:block;font-size:11.5px;font-weight:800;letter-spacing:-.01em;color:var(--brass);margin-bottom:7px}
 .cmp-head .seg{width:100%}
 .stage{margin:0 10px;border-radius:14px;border:1px solid #dbe3ec;padding:10px 10px 2px;overflow:hidden;
   background:
@@ -160,7 +161,7 @@ textarea.inp{height:auto;min-height:104px;line-height:1.72;padding:12px 13px;res
 .drow{display:inline-flex;align-items:center;gap:2px}
 .dwrap{position:absolute;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:2px;pointer-events:none;white-space:nowrap;z-index:3}
 .dstack .diffbadge,.drow .diffbadge,.dwrap .diffbadge{position:static;transform:none}
-.stage-cap{display:flex;align-items:center;gap:8px;padding:9px 16px 0;flex-wrap:wrap}
+.stage-cap{display:flex;align-items:center;gap:8px;padding:7px 16px 0;flex-wrap:wrap}
 .leg{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:700;letter-spacing:-.01em;color:var(--ink2)}
 .leg i{width:14px;height:0;border-top:2px solid var(--mut);flex:none}
 .leg.b i{border-color:var(--cb)}
@@ -168,7 +169,7 @@ textarea.inp{height:auto;min-height:104px;line-height:1.72;padding:12px 13px;res
 .stage-cap .note{margin-left:auto;font-size:10px;color:var(--mut);font-family:var(--spec)}
 
 /* ── 치수 표 ────────────────────────────── */
-.dims{margin:12px 16px 0;border:1px solid var(--line2);border-radius:12px;overflow:hidden;background:#fff}
+.dims{margin:10px 16px 0;border:1px solid var(--line2);border-radius:12px;overflow:hidden;background:#fff}
 .dimhead,.dimrow{display:grid;grid-template-columns:44px 1fr 54px 1fr;align-items:center;gap:4px;padding:7px 10px}
 .dimhead{background:#faf7f0;border-bottom:1px solid var(--line2)}
 .dimhead span{font-size:9.5px;font-weight:800;color:var(--mut);letter-spacing:.04em}
@@ -182,7 +183,7 @@ textarea.inp{height:auto;min-height:104px;line-height:1.72;padding:12px 13px;res
 .dimrow .vd{font-family:var(--spec);font-size:10.5px;font-weight:800;text-align:center;color:var(--mut)}
 .dimrow .vd.a{color:var(--big)} .dimrow .vd.b{color:var(--small)}
 .dimrow .vd.eq{color:var(--mut);font-weight:600}
-.dim-note{font-size:10px;color:var(--mut);margin:7px 16px 0;line-height:1.55}
+.dim-note{font-size:10px;color:var(--mut);margin:6px 16px 0;line-height:1.55}
 
 /* ── 주차 여유 ──────────────────────────── */
 .parkbars{margin:2px 16px 0}
@@ -294,7 +295,10 @@ textarea.inp{height:auto;min-height:104px;line-height:1.72;padding:12px 13px;res
 .preview-body .letter{margin-top:0}
 .preview-body .cmp-card{margin-top:10px}
 .preview-body .stage{margin:0 8px}
-.preview-body .dims{margin:11px 12px 0}
+.preview-body .alpha-row{padding:8px 12px 0}
+.preview-body .clrs-wrap{padding:2px 12px 0}
+.preview-body .dims{margin:10px 12px 0}
+.preview-body .dim-note{margin:6px 12px 0}
 
 /* ── 푸터 ───────────────────────────────── */
 .foot{padding:24px 0 30px;text-align:center}
@@ -1271,16 +1275,19 @@ function compareInner(){
     + caption
     + (S.view==='park'
       ? '<p class="disclosure" style="margin:10px 16px 0">막대는 주차칸 폭 '+num(BAY.w)+'mm 안에서 차 폭과 양옆 여유를 같은 비율로 그린 것입니다. <b style="color:#bf3a33">빨간 점선</b>은 성인 기준 문 열림에 필요한 양옆 520mm를 표시한 것으로, 실제로는 미러를 접거나 몸을 비틀어 내리실 수 있습니다.</p>'
-      : '')
-    + dimsHtml();
+      : '');
 }
+function dimsWrapHtml(){ return '<div class="dims-wrap" data-dims>'+dimsHtml()+'</div>'; }
+/* 카드 안 순서: 보기 탭 → 실사 캔버스 → 차명 범례 → 겹침 진하기 → 외장 컬러 → 치수표
+   (차량 사진을 만질 때 슬라이더·스와치가 사진과 한 화면에 같이 보이도록) */
 function compareCardHtml(title,sub){
   return '<section class="cmp-card" data-cmp>'
     +'<div class="cmp-head"><span class="lbl">'+(title||'실사 1:1 비교')+'</span>'+viewSegHtml()+'</div>'
     + (sub?'<p class="disclosure" style="margin:-4px 16px 10px">'+sub+'</p>':'')
     +'<div data-cmp-inner>'+compareInner()+'</div>'
-    +'<div style="padding:2px 16px 0" data-clrs>'+colorsHtml()+'</div>'
     + alphaRowHtml()
+    +'<div class="clrs-wrap" data-clrs>'+colorsHtml()+'</div>'
+    + dimsWrapHtml()
     +'</section>';
 }
 
@@ -1465,7 +1472,7 @@ async function copyText(txt,okMsg){
 function renderPreview(){
   const box=$('#previewBody'); if(!box) return;
   box.innerHTML = letterCardHtml()
-    + compareCardHtml('두 차 비교','고객은 이 화면에서 보기·외장 컬러·겹침 진하기를 바꿔 볼 수 있습니다.')
+    + compareCardHtml('두 차 비교','고객은 차 사진 바로 아래에서 겹침 진하기와 외장 컬러를 바꿔 볼 수 있습니다.')
     + '<p class="disclosure" style="margin:10px 6px 2px">아래로 처분·렌트·용품 안내가 이어집니다.</p>';
   paintReals(box);
   bindCompare(box);
@@ -1489,6 +1496,8 @@ function refreshCompare(root){
     paintAlpha(card||inner);
     const row=(card||document).querySelector('[data-alpha-row]');
     if(row) row.classList.toggle('hide', S.view==='park');
+    const dw=(card||inner).querySelector('[data-dims]');
+    if(dw) dw.innerHTML=dimsHtml();
   });
   // 컬러 행 상태 갱신
   $$('[data-clr-row]').forEach(row=>{
@@ -1535,7 +1544,7 @@ function renderLetterBody(){
   const a=CARS[S.a], b=CARS[S.b];
   const root=$('#letter');
   root.innerHTML = letterCardHtml()
-    + compareCardHtml('같은 자리에 세운 두 차','빨간 빗금은 큰 쪽이 더 나오는 영역입니다. 위에서 보기·외장 컬러·겹침 진하기를 바꿔 보세요.')
+    + compareCardHtml('같은 자리에 세운 두 차','빨간 빗금은 큰 쪽이 더 나오는 영역입니다. 사진 바로 아래에서 겹침 진하기·외장 컬러를 바꿔 보세요.')
     + '<p class="disclosure" style="padding:0 18px">제조사 공식 전장·전폭·전고에 맞춰 자른 실사 사진을 같은 축척으로 겹쳤습니다. 컬러는 사진의 명암을 유지한 시뮬레이션이라 실제 도장과 다를 수 있습니다.</p>'
     + trunkCardHtml()
     + ctaHtml()
@@ -1609,7 +1618,7 @@ function startStudio(){
       const box=$('#previewBody');
       if(box){
         box.innerHTML = letterCardHtml()
-          + compareCardHtml('두 차 비교','고객은 이 화면에서 보기·외장 컬러·겹침 진하기를 바꿔 볼 수 있습니다.')
+          + compareCardHtml('두 차 비교','고객은 차 사진 바로 아래에서 겹침 진하기와 외장 컬러를 바꿔 볼 수 있습니다.')
           + '<p class="disclosure" style="margin:10px 6px 2px">아래로 처분·렌트·용품 안내가 이어집니다.</p>';
         paintReals(box); bindCompare(box);
       }
