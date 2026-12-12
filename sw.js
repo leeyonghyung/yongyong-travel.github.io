@@ -53,6 +53,11 @@ self.addEventListener('fetch', event => {
     return;
   }
 
+  // /dealer-letter/ 하위 경로도 캐시를 타지 않고 항상 네트워크로 (수정본 즉시 반영)
+  if (officePath.indexOf('/dealer-letter/') !== -1 || /\/dealer-letter$/.test(officePath)) {
+    return;
+  }
+
   // 구글 폰트 등 외부 리소스는 네트워크 우선
   if (event.request.url.includes('fonts.googleapis') ||
       event.request.url.includes('fonts.gstatic')) {
