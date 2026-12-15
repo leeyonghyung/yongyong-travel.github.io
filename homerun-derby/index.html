@@ -713,7 +713,7 @@ function drawField() {
     ctx.moveTo(p0.x, p0.y);
     ctx.lineTo(p1.x, p1.y);
     ctx.lineWidth = Math.max(1.2, p0.s * 0.055);
-    ctx.strokeStyle = 'rgba(240,240,235,0.55)';
+    ctx.strokeStyle = 'rgba(238,238,232,0.42)';
     ctx.stroke();
   });
 
@@ -1306,8 +1306,8 @@ function startGame() {
   SFX.blip(700, 0.07);
   camPose(PITCH_POSE);
   setMode('intro');
-  showText('9회말 · 2아웃', VW / 2, VH * 0.42, { size: 46, color: '#ffd76a', life: 1.5, glow: '#ff9d2e' });
-  showText('마지막 타석!', VW / 2, VH * 0.42 + 52, { size: 26, color: '#cfe0ff', life: 1.5, pop: false, weight: 700 });
+  showText('9회말 · 2아웃', VW / 2, VH * 0.46, { size: 46, color: '#ffd76a', life: 1.5, glow: '#ff9d2e' });
+  showText('마지막 타석!', VW / 2, VH * 0.46 + 54, { size: 26, color: '#cfe0ff', life: 1.5, pop: false, weight: 700 });
 }
 
 function makePitch() {
@@ -1400,14 +1400,14 @@ function doSwing() {
 
   if (quality === 'miss') {
     SFX.swing();
-    showText('헛스윙!', VW / 2, VH * 0.36, { size: 40, color: '#ff7a7a', glow: '#ff2d2d', sub: 'STRIKE' });
+    showText('헛스윙!', VW / 2, VH * 0.46, { size: 40, color: '#ff7a7a', glow: '#ff2d2d', sub: 'STRIKE' });
     S.strikes++; S.combo = 0; S.fever = 0; S.feverPitches = 0;
     S.shake = 6;
     setTimeout(() => { if (S.mode === 'pitch') SFX.mitt(); }, 160);
     lastResult = { kind: 'miss', text: '헛스윙', sub: 'STRIKE' };
     P.resolved = true;
     if (S.strikes >= 3) {
-      showText('OUT!', VW / 2, VH * 0.48, { size: 60, color: '#ff4d4d', glow: '#ff1f1f', life: 1.8, sub: "삼진 아웃 · 경기 종료", subColor: '#ffb0b0' });
+      showText('OUT!', VW / 2, VH * 0.575, { size: 60, color: '#ff4d4d', glow: '#ff1f1f', life: 1.8, sub: "삼진 아웃 · 경기 종료", subColor: '#ffb0b0' });
       S.shake = 12;
       endPitch(1.9);
     } else {
@@ -1425,16 +1425,16 @@ function resolveTake() {
   const z = P.inZone;
   if (z) {
     S.strikes++;
-    showText('지나갔습니다', VW / 2, VH * 0.36, { size: 34, color: '#c9d6ee', pop: false });
-    showText('STRIKE', VW / 2, VH * 0.36 + 42, { size: 20, color: '#8fa7c9', weight: 800, pop: false });
+    showText('지나갔습니다', VW / 2, VH * 0.46, { size: 34, color: '#c9d6ee', pop: false });
+    showText('STRIKE', VW / 2, VH * 0.46 + 44, { size: 20, color: '#8fa7c9', weight: 800, pop: false });
     if (S.strikes >= 3) {
-      showText('OUT!', VW / 2, VH * 0.48, { size: 60, color: '#ff4d4d', glow: '#ff1f1f', life: 1.8, sub: '삼진 아웃 · 경기 종료', subColor: '#ffb0b0' });
+      showText('OUT!', VW / 2, VH * 0.575, { size: 60, color: '#ff4d4d', glow: '#ff1f1f', life: 1.8, sub: '삼진 아웃 · 경기 종료', subColor: '#ffb0b0' });
       S.shake = 12;
       endPitch(1.9);
       return;
     }
   } else {
-    showText('볼', VW / 2, VH * 0.40, { size: 34, color: '#9fd0ff', pop: false });
+    showText('볼', VW / 2, VH * 0.46, { size: 34, color: '#9fd0ff', pop: false });
   }
   S.combo = 0;
   endPitch(1.0);
@@ -1490,17 +1490,17 @@ function contact(quality) {
     S.timeScaleTarget = 0.32;
     spawnBurst(hx, hy, 46, { colors: ['#fff3b0', '#ffd24a', '#ff9d2e', '#ff5f2e'], spMin: 120, spMax: 620, sizeMin: 2, sizeMax: 5.5, lifeMax: 1.1, lift: 60 });
     spawnRing(hx, hy, 'rgba(255,220,120,0.9)', 10, 130, 0.55);
-    showText('PERFECT!', VW / 2, VH * 0.34, { size: 54, color: '#ffe27a', glow: '#ff9d2e', life: 1.2 });
+    showText('PERFECT!', VW / 2, VH * 0.43, { size: 54, color: '#ffe27a', glow: '#ff9d2e', life: 1.2 });
     setTimeout(() => { S.timeScaleTarget = 1; }, 420);
   } else if (kind === 'DOUBLE' || kind === 'HIT') {
     S.hitstop = 0.05;
     S.shake = 7;
     spawnBurst(hx, hy, 16, { colors: ['#ffffff', '#bcd8ff', '#ffe6a8'], spMin: 60, spMax: 260, sizeMax: 3 });
-    showText(kind === 'DOUBLE' ? '2루타!' : '안타!', VW / 2, VH * 0.36, { size: 40, color: '#bfe3ff', life: 1.0 });
+    showText(kind === 'DOUBLE' ? '2루타!' : '안타!', VW / 2, VH * 0.46, { size: 40, color: '#bfe3ff', life: 1.0 });
   } else {
     S.shake = 4;
     spawnBurst(hx, hy, 10, { colors: ['#ffffff', '#9fb4d8'], spMin: 50, spMax: 200, sizeMax: 2.6 });
-    showText('파울', VW / 2, VH * 0.38, { size: 34, color: '#c9d6ee', pop: false });
+    showText('파울', VW / 2, VH * 0.46, { size: 34, color: '#c9d6ee', pop: false });
   }
 
   const dur = clamp(1.35 + dist / 105, 1.5, 2.55);
@@ -1918,7 +1918,7 @@ function render() {
 
   // 공
   if ((S.mode === 'pitch' || S.mode === 'settle' || S.mode === 'windup') && P && !P.hit) {
-    if (P.t <= P.T * 1.16) {
+    if (P.t <= P.T * 1.03) {
       const b = ballAt(P.t);
       const bp = drawBallWorld(b);
       if (bp) trail.push({ x: bp.x, y: bp.y });
@@ -1981,7 +1981,7 @@ function update(dt, raw) {
   } else if (S.mode === 'flight') {
     updateFlight(dt);
   } else if (S.mode === 'settle') {
-    if (P && !P.hit) P.t = Math.min(P.T * 1.16, P.t + dt);
+    if (P && !P.hit) P.t = Math.min(P.T * 1.03, P.t + dt);
     if (S.modeT > (S.settleDelay || 1.2)) {
       if (S.pitchNo >= S.maxPitch || S.strikes >= 3) gameOver();
       else startPitch();
