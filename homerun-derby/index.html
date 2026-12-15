@@ -1400,13 +1400,19 @@ function doSwing() {
 
   if (quality === 'miss') {
     SFX.swing();
-    showText('헛스윙!', VW / 2, VH * 0.40, { size: 40, color: '#ff7a7a', glow: '#ff2d2d' });
+    showText('헛스윙!', VW / 2, VH * 0.36, { size: 40, color: '#ff7a7a', glow: '#ff2d2d', sub: 'STRIKE' });
     S.strikes++; S.combo = 0; S.fever = 0; S.feverPitches = 0;
     S.shake = 6;
     setTimeout(() => { if (S.mode === 'pitch') SFX.mitt(); }, 160);
     lastResult = { kind: 'miss', text: '헛스윙', sub: 'STRIKE' };
     P.resolved = true;
-    endPitch(1.0);
+    if (S.strikes >= 3) {
+      showText('OUT!', VW / 2, VH * 0.48, { size: 60, color: '#ff4d4d', glow: '#ff1f1f', life: 1.8, sub: "삼진 아웃 · 경기 종료", subColor: '#ffb0b0' });
+      S.shake = 12;
+      endPitch(1.9);
+    } else {
+      endPitch(1.0);
+    }
     return;
   }
   contact(quality);
@@ -1419,8 +1425,14 @@ function resolveTake() {
   const z = P.inZone;
   if (z) {
     S.strikes++;
-    showText('지나갔습니다', VW / 2, VH * 0.40, { size: 34, color: '#c9d6ee', pop: false });
-    showText('STRIKE', VW / 2, VH * 0.40 + 44, { size: 20, color: '#8fa7c9', weight: 800, pop: false });
+    showText('지나갔습니다', VW / 2, VH * 0.36, { size: 34, color: '#c9d6ee', pop: false });
+    showText('STRIKE', VW / 2, VH * 0.36 + 42, { size: 20, color: '#8fa7c9', weight: 800, pop: false });
+    if (S.strikes >= 3) {
+      showText('OUT!', VW / 2, VH * 0.48, { size: 60, color: '#ff4d4d', glow: '#ff1f1f', life: 1.8, sub: '삼진 아웃 · 경기 종료', subColor: '#ffb0b0' });
+      S.shake = 12;
+      endPitch(1.9);
+      return;
+    }
   } else {
     showText('볼', VW / 2, VH * 0.40, { size: 34, color: '#9fd0ff', pop: false });
   }
