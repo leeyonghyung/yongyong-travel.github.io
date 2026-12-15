@@ -303,13 +303,9 @@ const camTgt = { x: 0, y: 1.86, z: -8.2, yaw: 0, pitch: -0.105, f: 1210, sy: 196
 const camLook = { yaw: 0, pitch: -0.105, f: 1210, sy: 196 };
 
 function camPose(o) {
-  camTgt.x = o.x !== undefined ? o.x : 0;
-  camTgt.y = o.y !== undefined ? o.y : 1.86;
-  camTgt.z = o.z !== undefined ? o.z : -8.2;
-  camTgt.yaw = o.yaw !== undefined ? o.yaw : 0;
-  camTgt.pitch = o.pitch !== undefined ? o.pitch : -0.105;
-  camTgt.f = o.f !== undefined ? o.f : 1210;
-  camTgt.sy = o.sy !== undefined ? o.sy : 196;
+  for (const k in o) {
+    if (camTgt[k] !== undefined && typeof o[k] === 'number') camTgt[k] = o[k];
+  }
 }
 function camUpdate(dt, rate) {
   const k = 1 - Math.exp(-(rate || 7) * dt);
@@ -516,7 +512,7 @@ function drawStands() {
   ctx.stroke();
 
   // 전광판
-  drawScoreboard();
+  if (S.mode !== 'title') drawScoreboard();
   // 조명탑
   drawLights(-0.30); drawLights(0.30);
   drawLights(-0.62); drawLights(0.62);
@@ -726,6 +722,14 @@ function drawField() {
 
 }
 
+function drawForeground() {
+  const g = ctx.createLinearGradient(0, VH * 0.72, 0, VH);
+  g.addColorStop(0, 'rgba(2,6,12,0)');
+  g.addColorStop(1, 'rgba(2,6,12,0.85)');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, VH * 0.72, VW, VH * 0.28);
+}
+
 function drawVignette() {
   const g = ctx.createRadialGradient(VW / 2, VH * 0.45, VH * 0.22, VW / 2, VH * 0.5, VH * 0.85);
   g.addColorStop(0, 'rgba(0,0,0,0)');
@@ -734,7 +738,7 @@ function drawVignette() {
   ctx.fillRect(0, 0, VW, VH);
 }
 /* ========================== 게임 상태 ========================== */
-const PITCH_POSE = { x: 0, y: 1.5, z: -8.2, yaw: 0, pitch: -0.12, f: 1600, sy: 170 };
+const PITCH_POSE = { x: -0.52, y: 1.5, z: -8.2, yaw: 0, pitch: -0.12, f: 1600, sy: 170 };
 
 const S = {
   time: 0, rawDt: 0.016, mode: 'title', modeT: 0,
@@ -1792,6 +1796,7 @@ function render() {
   }
   if (trail.length > 14) trail.splice(0, trail.length - 14);
 
+  drawForeground();
   drawParticles();
   drawTexts();
   ctx.restore();
