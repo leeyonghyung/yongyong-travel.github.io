@@ -898,7 +898,7 @@ function drawPitcher() {
   const J = (mx, my) => ({ x: bx + mx * s, y: by - my * s });
   const wind = clamp(pitcher.wind, 0, 1);
   const lifting = pitcher.phase === 'windup' ? Math.sin(clamp(wind * 1.5, 0, 1) * Math.PI) : 0;
-  const SKIN = '#e0b992', JERSEY = '#f0f3f9', PANTS = '#c2cbd8', NAVY = '#1b2a4a';
+  const SKIN = '#e0b992', JERSEY = '#e2e8f1', PANTS = '#b9c3d1', NAVY = '#1b2a4a';
 
   // 마운드 위 그림자
   ctx.fillStyle = 'rgba(0,0,0,0.30)';
@@ -1185,7 +1185,7 @@ function drawBallWorld(b, scaleMul) {
   const p = proj(b.x, b.y, b.z);
   if (!p) return null;
   const sx = p.x, sy2 = p.y, s = p.s;
-  const r = clamp(0.0367 * s * 1.85, 5.2, 26) * (scaleMul || 1);
+  const r = clamp(0.0367 * s * 2.1, 5.6, 29) * (scaleMul || 1);
   // 그림자
   const gsh = proj(b.x, 0.01, b.z);
   if (gsh) {
@@ -1197,6 +1197,14 @@ function drawBallWorld(b, scaleMul) {
     ctx.fill();
     ctx.globalAlpha = 1;
   }
+  // 추적 링
+  if (S.mode === 'pitch') {
+    ctx.beginPath();
+    ctx.arc(sx, sy2, r * 1.9, 0, TAU);
+    ctx.lineWidth = Math.max(1, r * 0.13);
+    ctx.strokeStyle = 'rgba(180,225,255,0.34)';
+    ctx.stroke();
+  }
   // 공
   const g = ctx.createRadialGradient(sx - r * 0.35, sy2 - r * 0.4, r * 0.15, sx, sy2, r * 1.05);
   g.addColorStop(0, '#ffffff');
@@ -1204,6 +1212,11 @@ function drawBallWorld(b, scaleMul) {
   g.addColorStop(1, '#b9c2d2');
   ctx.fillStyle = g;
   ctx.beginPath(); ctx.arc(sx, sy2, r, 0, TAU); ctx.fill();
+  // 외곽선 (밝은 배경에서도 보이도록)
+  ctx.beginPath(); ctx.arc(sx, sy2, r, 0, TAU);
+  ctx.lineWidth = Math.max(1, r * 0.16);
+  ctx.strokeStyle = 'rgba(18,26,44,0.55)';
+  ctx.stroke();
   // 실밥
   ctx.strokeStyle = 'rgba(200,60,60,0.75)';
   ctx.lineWidth = Math.max(0.6, r * 0.11);
