@@ -1779,13 +1779,13 @@ function drawTitle() {
   // 공
   const ballY = 34;
   ctx.beginPath();
-  ctx.arc(-132, ballY - 4, 20, 0, TAU);
-  const bg = ctx.createRadialGradient(-139, ballY - 12, 3, -132, ballY - 4, 22);
+  ctx.arc(-170, ballY - 20, 19, 0, TAU);
+  const bg = ctx.createRadialGradient(-177, ballY - 28, 3, -170, ballY - 20, 21);
   bg.addColorStop(0, '#fff'); bg.addColorStop(0.7, '#e9edf4'); bg.addColorStop(1, '#b9c2d2');
   ctx.fillStyle = bg; ctx.fill();
   ctx.strokeStyle = 'rgba(200,60,60,0.8)'; ctx.lineWidth = 2.4;
-  ctx.beginPath(); ctx.arc(-142, ballY - 4, 15, -0.6, 0.6); ctx.stroke();
-  ctx.beginPath(); ctx.arc(-122, ballY - 4, 15, Math.PI - 0.6, Math.PI + 0.6); ctx.stroke();
+  ctx.beginPath(); ctx.arc(-180, ballY - 20, 14, -0.6, 0.6); ctx.stroke();
+  ctx.beginPath(); ctx.arc(-160, ballY - 20, 14, Math.PI - 0.6, Math.PI + 0.6); ctx.stroke();
   ctx.restore();
 
   // 상황 설명
@@ -1794,22 +1794,23 @@ function drawTitle() {
   text('10구 안에 최대한 많은 홈런을!', VW / 2, cy + 136, { size: 13, weight: 600, color: '#9fb4d8' });
 
   // 시작 프롬프트
-  const blink = 0.62 + 0.38 * Math.sin(t * 3.4);
+  const blink = 0.7 + 0.3 * Math.sin(t * 3.4);
+  const py = VH * 0.845;
+  const pw2 = Math.min(VW * 0.62, 250), ph2 = 52;
+  ctx.globalAlpha = 1;
+  panel(VW / 2 - pw2 / 2, py - ph2 / 2, pw2, ph2, ph2 / 2, 'rgba(8,16,34,0.72)', 'rgba(140,190,255,0.45)');
   ctx.globalAlpha = blink;
-  const py = VH * 0.80;
-  ctx.beginPath(); ctx.arc(VW / 2, py, 46 + Math.sin(t * 3.4) * 3, 0, TAU);
-  ctx.fillStyle = 'rgba(60,110,200,0.18)';
-  ctx.fill();
-  ctx.strokeStyle = 'rgba(140,190,255,0.5)'; ctx.lineWidth = 2; ctx.stroke();
-  text('터치해서 시작', VW / 2, py, { size: 21, weight: 900, color: '#eaf2ff' });
+  ctx.beginPath(); ctx.arc(VW / 2, py, ph2 / 2 + 5 + Math.sin(t * 3.4) * 2, 0, TAU);
+  ctx.strokeStyle = 'rgba(140,190,255,0.55)'; ctx.lineWidth = 2; ctx.stroke();
+  text('터치해서 시작', VW / 2, py + 1, { size: 20, weight: 900, color: '#eaf2ff' });
   ctx.globalAlpha = 1;
 
-  text('터치 · 클릭 · 스페이스 = 스윙', VW / 2, py + 78, { size: 12, weight: 700, color: 'rgba(143,167,201,0.85)' });
+  text('터치 · 클릭 · 스페이스 = 스윙', VW / 2, py + 56, { size: 12, weight: 700, color: 'rgba(143,167,201,0.85)' });
   if (S.save.bestScore > 0) {
     text('최고 기록  ' + S.save.bestScore.toLocaleString() + '점 · 홈런 ' + S.save.bestHomers + '개 · ' + S.save.bestDist + 'm',
-      VW / 2, py + 112, { size: 12, weight: 700, color: 'rgba(255,215,106,0.8)' });
+      VW / 2, py + 84, { size: 12, weight: 700, color: 'rgba(255,215,106,0.82)' });
   }
-  text('YouTube Playables 데모', VW / 2, VH - 24, { size: 10, weight: 700, color: 'rgba(120,145,180,0.55)', letter: '1px' });
+  text('YouTube Playables 데모', VW / 2, VH - 20, { size: 10, weight: 700, color: 'rgba(120,145,180,0.5)', letter: '1px' });
 }
 
 function drawOver() {
