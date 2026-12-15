@@ -282,6 +282,40 @@ textarea.inp{height:auto;min-height:104px;line-height:1.72;padding:12px 13px;res
 .good-go{font-size:10px;font-weight:800;color:var(--navy2);margin-top:7px;display:block}
 .disclosure{font-size:10px;color:var(--mut);line-height:1.6;margin:10px 0 0}
 
+/* ── 제휴 딜러 · 견적 요약 · 안심 안내 ─── */
+.field .opt-k{font-weight:700;color:var(--mut);font-size:10.5px;margin-left:3px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{height:30px;padding:0 11px;border-radius:9px;border:1px solid var(--line);background:#fff;
+  font-size:12px;font-weight:700;color:var(--ink2);letter-spacing:-.01em;cursor:pointer;font-family:var(--sans)}
+.chip:active{transform:scale(.97)}
+.chip.is-on{background:var(--navy);border-color:var(--navy);color:#fff}
+.presets{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:11px}
+.presets .k{font-size:10.5px;font-weight:700;color:var(--mut)}
+.presets .chip{height:28px;font-size:11.5px;padding:0 9px}
+.qin{position:relative}
+.qin .inp{padding-right:42px}
+.qin .u{position:absolute;right:13px;top:0;height:46px;display:flex;align-items:center;font-size:11.5px;font-weight:700;color:var(--mut);pointer-events:none}
+.part-badge{display:inline-flex;align-items:center;height:17px;padding:0 6px;margin-left:6px;vertical-align:1.5px;
+  border:1px solid rgba(168,122,60,.46);border-radius:999px;font-family:var(--sans);font-size:8.5px;font-weight:800;
+  letter-spacing:.02em;color:var(--brass)}
+.biz-meta{font-family:var(--spec);font-size:10.5px;font-weight:700;color:var(--mut);margin-top:4px;letter-spacing:.01em}
+.trust{display:flex;align-items:flex-start;gap:7px;margin-top:11px;padding:10px 12px;background:var(--card);
+  border:1px solid var(--line);border-radius:12px;font-size:11px;line-height:1.6;color:var(--ink2)}
+.trust svg{width:14px;height:14px;flex:none;margin-top:1px;color:var(--mut)}
+.quote-card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:14px 15px;margin-top:12px}
+.quote-card .qh{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.quote-card h2{font-size:13.5px;margin:0;letter-spacing:-.03em}
+.quote-card .qh span{font-size:9.5px;font-weight:700;color:var(--mut);letter-spacing:.02em}
+.qgrid{display:grid;grid-template-columns:1fr 1fr;gap:1px;margin-top:10px;border:1px solid var(--line2);border-radius:12px;overflow:hidden;background:var(--line2)}
+.qc{background:var(--card);padding:9px 11px;min-width:0}
+.qc-k{display:block;font-size:9.5px;font-weight:800;letter-spacing:.03em;color:var(--mut)}
+.qc-v{display:block;font-family:var(--spec);font-size:18px;font-weight:800;letter-spacing:-.02em;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qc-v small{font-family:var(--sans);font-size:10.5px;font-weight:700;color:var(--ink2);margin-left:2px}
+.qc-v.none{color:var(--mut);font-size:13px}
+.qc-v.txt{font-family:var(--sans);font-size:12px;font-weight:700;white-space:normal;line-height:1.5}
+.quote-card .disclosure{margin-top:8px}
+.preview-body .trust,.preview-body .quote-card{margin-left:0;margin-right:0}
+
 /* ── 하단 스튜디오 액션 ─────────────────── */
 .actionbar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(246,242,234,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
 .actionbar-in{max-width:520px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -359,6 +393,15 @@ body.is-letter .toast{bottom:calc(26px + env(safe-area-inset-bottom))}
     <div class="field"><label for="d-name">이름</label><input class="inp" id="d-name" type="text" placeholder="예: 김민수" autocomplete="name" maxlength="20"></div>
     <div class="field"><label for="d-role">소속 · 직함</label><input class="inp" id="d-role" type="text" placeholder="예: 메르세데스-벤츠 잠실 전시장 주임" maxlength="40"></div>
     <div class="field"><label for="d-tel">연락처</label><input class="inp" id="d-tel" type="tel" inputmode="tel" placeholder="예: 010-1234-5678" maxlength="20"></div>
+    <div class="row2" style="margin-top:11px">
+      <div class="field" style="margin-bottom:0"><label for="d-branch">지점 · 브랜드<span class="opt-k">선택</span></label><input class="inp" id="d-branch" type="text" placeholder="예: 제네시스 수원" maxlength="30"></div>
+      <div class="field" style="margin-bottom:0"><label for="d-partner">제휴 코드<span class="opt-k">선택</span></label><input class="inp" id="d-partner" type="text" placeholder="PARTNER-01" maxlength="24" autocomplete="off" autocapitalize="characters" spellcheck="false"></div>
+    </div>
+    <div class="presets" id="presets">
+      <span class="k">제휴 딜러</span>
+      <button class="chip" type="button" data-partner="PARTNER-01" data-branch="강남">PARTNER-01 · 강남</button>
+      <button class="chip" type="button" data-partner="PARTNER-02" data-branch="수원">PARTNER-02 · 수원</button>
+    </div>
   </section>
 
   <section class="card" aria-labelledby="h-guest">
@@ -419,6 +462,30 @@ body.is-letter .toast{bottom:calc(26px + env(safe-area-inset-bottom))}
         </div>
       </div>
     </details>
+  </section>
+
+  <section class="card" aria-labelledby="h-quote">
+    <div class="card-h"><span class="step">4</span><h2 id="h-quote">1줄 견적 요약</h2><span class="hint">선택</span></div>
+    <p class="disclosure" style="margin:-3px 0 12px">비워 두면 고객 화면에 나오지 않습니다. 채운 칸만 요약 카드로 붙습니다.</p>
+    <div class="row2">
+      <div class="field" style="margin-bottom:0"><label for="q-m">월 납입금</label><div class="qin"><input class="inp" id="q-m" type="number" inputmode="numeric" min="0" max="9999" placeholder="62"><span class="u">만원</span></div></div>
+      <div class="field" style="margin-bottom:0"><label for="q-d">선납금 · 보증금</label><div class="qin"><input class="inp" id="q-d" type="number" inputmode="numeric" min="0" max="99999" placeholder="300"><span class="u">만원</span></div></div>
+    </div>
+    <div class="row2" style="margin-top:10px">
+      <div class="field" style="margin-bottom:0"><label for="q-r">잔존가치</label><div class="qin"><input class="inp" id="q-r" type="number" inputmode="numeric" min="0" max="100" placeholder="55"><span class="u">%</span></div></div>
+      <div class="field" style="margin-bottom:0"><label for="q-t">기간</label><div class="qin"><input class="inp" id="q-t" type="number" inputmode="numeric" min="0" max="84" placeholder="60"><span class="u">개월</span></div></div>
+    </div>
+    <div class="field" style="margin:12px 0 0">
+      <label>포함 혜택</label>
+      <div class="chips" id="q-ben">
+        <button class="chip" type="button" data-ben="tint" aria-pressed="false">틴팅</button>
+        <button class="chip" type="button" data-ben="blackbox" aria-pressed="false">블랙박스</button>
+        <button class="chip" type="button" data-ben="ppf" aria-pressed="false">PPF</button>
+        <button class="chip" type="button" data-ben="glass" aria-pressed="false">유리막</button>
+        <button class="chip" type="button" data-ben="hipass" aria-pressed="false">하이패스</button>
+      </div>
+      <input class="inp" id="q-etc" type="text" maxlength="40" placeholder="직접 입력 (예: 1년 자동차보험 포함)" style="margin-top:8px">
+    </div>
   </section>
 
   <div class="preview-card">
@@ -803,6 +870,39 @@ const CTA_LINKS = {
   seunggye:'https://leeyonghyung.github.io/yongyong-travel.github.io/seunggyefit/',
   rental:'https://www.albarich.net/pt/AYzoCFeWjn'
 };
+
+/* ============================================================
+   제휴 딜러 — 코드·지점·1줄 견적 요약
+   · 코드는 영숫자·한글·하이픈만 남긴다(URL에 실려도 깨지지 않게).
+   · 파라미터는 우리 쪽 목적지(승계핏)에만 붙인다. 카슐랭 제휴 주소는
+     발급받은 그대로 둔다(붙이면 제휴 집계가 틀어질 수 있다).
+   ============================================================ */
+const partnerCode = s => String(s||'').trim().replace(/\s+/g,'-').toUpperCase().replace(/[^0-9A-Za-z가-힣_-]/g,'').slice(0,24);
+function tagUrl(url, code){
+  if(!code) return url;
+  const u=String(url||'');
+  return u + (u.indexOf('?')>-1? '&':'?') + 'partner=' + encodeURIComponent(code) + '&ref=dealer-letter';
+}
+const BEN = [
+  {id:'tint', name:'틴팅'}, {id:'blackbox', name:'블랙박스'},
+  {id:'ppf', name:'PPF'}, {id:'glass', name:'유리막'}, {id:'hipass', name:'하이패스'}
+];
+const Q = {m:'', d:'', r:'', t:'', ben:[], etc:''};
+function qNum(v, max){
+  const d=String(v==null?'':v).replace(/[^0-9]/g,'');
+  if(!d) return '';
+  const n=Math.min(Number(d), max);
+  return n>0? n : '';
+}
+function quoteData(){
+  const bens=BEN.filter(b=>Q.ben.indexOf(b.id)>-1);
+  const etc=String(Q.etc||'').trim().slice(0,40);
+  const q={m:qNum(Q.m,9999), d:qNum(Q.d,99999), r:qNum(Q.r,100), t:qNum(Q.t,84), bens, etc};
+  q.term=[q.r? q.r+'%':'', q.t? q.t+'개월':''].filter(Boolean).join(' · ');
+  q.benefits=bens.map(b=>b.name).concat(etc?[etc]:[]).join(' · ');
+  q.any=!!(q.m||q.d||q.term||q.benefits);
+  return q;
+}
 
 /* ── 저장 ─────────────────────────────────────────────── */
 const store = {
@@ -1317,15 +1417,17 @@ const ICONS = {
   box:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3.5 7.5h17v11a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2v-11z"/><path d="M3.5 7.5 6 3.5h12l2.5 4M9 11h6"/></svg>'
 };
 function ctaHtml(){
+  const code=partnerCode(D.partner);
+  const pa=code? ' data-partner="'+esc(code)+'"':'';
   return '<section class="cta-sec">'
     +'<h2>이 차로 마음이 기울었다면</h2>'
     +'<p class="lead">타던 차 처분부터 신차 조건, 출고 전 준비까지 한 번에 정리해 두었습니다.</p>'
-    +'<a class="cta-card primary" href="'+CTA_LINKS.seunggye+'" target="_blank" rel="noopener">'
+    +'<a class="cta-card primary" href="'+esc(tagUrl(CTA_LINKS.seunggye,code))+'" target="_blank" rel="noopener"'+pa+'>'
       +'<span class="cta-k">기존 차 처분</span>'
       +'<span class="cta-t">타던 차, 제값 받고 처분하기</span>'
       +'<span class="cta-d">승계·매각 시세와 손익을 한 화면에서 비교해 드립니다.</span>'
       +'<span class="cta-go">승계핏에서 확인 →</span></a>'
-    +'<a class="cta-card" href="'+CTA_LINKS.rental+'" target="_blank" rel="noopener">'
+    +'<a class="cta-card" href="'+CTA_LINKS.rental+'" target="_blank" rel="noopener"'+pa+'>'
       +'<span class="cta-k">신차 조건</span>'
       +'<span class="cta-t">신차 장기렌트·리스 최저가 비교</span>'
       +'<span class="cta-d">같은 차라도 조건에 따라 월 납입이 달라집니다. 견적을 나란히 받아 보세요.</span>'
@@ -1333,7 +1435,7 @@ function ctaHtml(){
     +'<div class="goods"><h3>출고 전 신차 필수 용품</h3>'
       +'<p class="tiny">트렁크 매트·정리함처럼 출고 전에 맞춰 두면 좋은 것들입니다.</p>'
       +'<div class="goods-grid">'
-      + AFFILIATE_ITEMS.map(it=>'<a class="good" href="'+esc(it.url)+'" target="_blank" rel="noopener nofollow sponsored">'
+      + AFFILIATE_ITEMS.map(it=>'<a class="good" href="'+esc(it.url)+'" target="_blank" rel="noopener nofollow sponsored"'+pa+'>'
           +'<span class="good-ic">'+(ICONS[it.icon]||ICONS.box)+'</span>'
           +'<span class="good-n">'+esc(it.name)+'</span>'
           +'<span class="good-d">'+esc(it.desc)+'</span>'
@@ -1344,11 +1446,41 @@ function ctaHtml(){
     +'</section>';
 }
 
+/* ── 1줄 안심 안내 ─────────────────────────────────── */
+function trustHtml(){
+  return '<div class="trust">'
+    +'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2l7 2.8v5.4c0 4.3-2.9 7.8-7 9.4-4.1-1.6-7-5.1-7-9.4V6l7-2.8z"/><path d="M9.2 12l2 2 3.6-3.8"/></svg>'
+    +'<span>이 비교 편지는 담당 딜러가 직접 보낸 1:1 안내입니다. 별도 DB 수집이나 추가 영업 전화가 가지 않습니다.</span>'
+    +'</div>';
+}
+
+/* ── 제안 조건 4간 (입력한 칸만) ───────────────── */
+function quoteCardHtml(){
+  const q=quoteData();
+  if(!q.any) return '';
+  const cell=(k,v,u,txt)=> '<div class="qc"><span class="qc-k">'+k+'</span>'
+    +'<span class="qc-v'+(v?(txt?' txt':''):' none')+'">'+(v? esc(v)+(u?'<small>'+u+'</small>':''):'—')+'</span></div>';
+  return '<section class="quote-card">'
+    +'<div class="qh"><h2>제안 조건 한 줄 요약</h2><span>담당 딜러 입력</span></div>'
+    +'<div class="qgrid">'
+      + cell('월 납입금', q.m? num(q.m):'', '만원')
+      + cell('선납금 · 보증금', q.d? num(q.d):'', '만원')
+      + cell('잔존가치 · 기간', q.term, '', true)
+      + cell('포함 혜택', q.benefits, '', true)
+    +'</div>'
+    +'<p class="disclosure">작성한 딜러가 직접 넣은 조건입니다. 실제 견적과 다를 수 있으니 계약 전에 다시 확인해 주세요.</p>'
+    +'</section>';
+}
+
 /* ── 편지 카드 ───────────────────────────────────────── */
 function dealerData(){
+  const partner=partnerCode(D.partner);
+  const branch=String(D.branch||'').trim().slice(0,30);
+  const role=String(D.role||'').trim();
   return {
     name: (D.name||'').trim() || '담당 영업사원',
-    role: (D.role||'').trim(),
+    role, branch, partner,
+    bizLine: [role,branch].filter(Boolean).join(' · '),
     tel: (D.tel||'').trim(),
     guest: cleanGuest(D.guest) || '고객',
     guestTitle: cleanGuest(D.guest)? cleanGuest(D.guest)+' 고객님' : '고객님',
@@ -1360,6 +1492,7 @@ function letterCardHtml(){
   const d=dealerData();
   const a=CARS[S.a], b=CARS[S.b];
   const tel=telHref(d.tel), sms=smsHref(d.tel);
+  const pa=d.partner? ' data-partner="'+esc(d.partner)+'"':'';
   return '<article class="letter">'
     +'<div class="letter-ribbon"></div>'
     +'<div class="letter-in">'
@@ -1372,13 +1505,15 @@ function letterCardHtml(){
       +'<div class="biz">'
         +'<div class="biz-top">'
           +'<span class="biz-av" aria-hidden="true">'+esc(d.name.slice(0,1))+'</span>'
-          +'<div class="biz-txt"><div class="biz-nm">'+esc(d.name)+'</div>'
-          + (d.role?'<div class="biz-role">'+esc(d.role)+'</div>':'')
+          +'<div class="biz-txt"><div class="biz-nm">'+esc(d.name)
+            +(d.partner?'<span class="part-badge">제휴 공식 딜러</span>':'')+'</div>'
+          + (d.bizLine?'<div class="biz-role">'+esc(d.bizLine)+'</div>':'')
           + (d.tel?'<a class="biz-tel" href="'+esc(tel)+'">'+esc(d.tel)+'</a>':'')
           +'</div></div>'
+        + (d.partner?'<div class="biz-meta">제휴 코드 '+esc(d.partner)+'</div>':'')
         + (d.tel?'<div class="biz-act">'
-          +'<a class="btn btn-solid" href="'+esc(tel)+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M5 3.5h3l2 5-2.4 1.6a13 13 0 0 0 6.3 6.3L15.5 14l5 2v3a2 2 0 0 1-2.2 2A17 17 0 0 1 3.5 5.7 2 2 0 0 1 5 3.5z"/></svg>전화하기</a>'
-          +'<a class="btn btn-line" href="'+esc(sms)+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M21 11.5a8 8 0 0 1-11.7 7.1L4 20l1.5-4.6A8 8 0 1 1 21 11.5z"/></svg>문자하기</a>'
+          +'<a class="btn btn-solid" href="'+esc(tel)+'"'+pa+'><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M5 3.5h3l2 5-2.4 1.6a13 13 0 0 0 6.3 6.3L15.5 14l5 2v3a2 2 0 0 1-2.2 2A17 17 0 0 1 3.5 5.7 2 2 0 0 1 5 3.5z"/></svg>전화하기</a>'
+          +'<a class="btn btn-line" href="'+esc(sms)+'"'+pa+'><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M21 11.5a8 8 0 0 1-11.7 7.1L4 20l1.5-4.6A8 8 0 1 1 21 11.5z"/></svg>문자하기</a>'
           +'</div>':'')
       +'</div>'
     +'</div>'
@@ -1387,18 +1522,46 @@ function letterCardHtml(){
 
 /* ── 모드 · 라우팅 ───────────────────────────────────── */
 let MODE='studio';
-const D={name:'',role:'',tel:'',guest:'',msg:DEFAULT_MSG};
+const D={name:'',role:'',tel:'',guest:'',msg:DEFAULT_MSG,partner:'',branch:''};
 let saveT=null;
 function readForm(){
   D.name=$('#d-name').value;
   D.role=$('#d-role').value;
   D.tel=$('#d-tel').value;
+  D.branch=$('#d-branch').value;
+  D.partner=$('#d-partner').value;
   D.guest=$('#d-guest').value;
   D.msg=$('#d-msg').value;
 }
+function syncChips(){
+  $$('#q-ben .chip').forEach(b=>{
+    const on=Q.ben.indexOf(b.dataset.ben)>-1;
+    b.classList.toggle('is-on',on); b.setAttribute('aria-pressed',on?'true':'false');
+  });
+  const cur=partnerCode(D.partner);
+  $$('#presets .chip').forEach(c=>{
+    const on=!!cur && c.dataset.partner===cur;
+    c.classList.toggle('is-on',on); c.setAttribute('aria-pressed',on?'true':'false');
+  });
+}
+const QNUM={'#q-m':['m',9999],'#q-d':['d',99999],'#q-r':['r',100],'#q-t':['t',84]};
+function readQuote(){
+  Object.keys(QNUM).forEach(sel=>{
+    const k=QNUM[sel][0], max=QNUM[sel][1], n=$(sel);
+    if(n) Q[k]=qNum(n.value,max);
+  });
+  const e=$('#q-etc'); Q.etc=e? String(e.value||'').slice(0,40) : '';
+}
+function fillQuote(){
+  const set=(sel,v)=>{ const n=$(sel); if(n) n.value=v; };
+  set('#q-m',Q.m); set('#q-d',Q.d); set('#q-r',Q.r); set('#q-t',Q.t); set('#q-etc',Q.etc);
+  syncChips();
+}
 function fillForm(){
   $('#d-name').value=D.name; $('#d-role').value=D.role; $('#d-tel').value=D.tel;
+  $('#d-branch').value=D.branch; $('#d-partner').value=D.partner;
   $('#d-guest').value=D.guest; $('#d-msg').value=D.msg;
+  fillQuote();
   updateMsgCnt();
 }
 function updateMsgCnt(){
@@ -1406,7 +1569,8 @@ function updateMsgCnt(){
   const c=$('#msgCnt'); if(c) c.textContent=n+' / 420';
 }
 function persist(){
-  store.set('dealer',{name:D.name,role:D.role,tel:D.tel,guest:D.guest,msg:D.msg});
+  store.set('dealer',{name:D.name,role:D.role,tel:D.tel,guest:D.guest,msg:D.msg,partner:D.partner,branch:D.branch});
+  store.set('quote',{m:Q.m,d:Q.d,r:Q.r,t:Q.t,ben:Q.ben,etc:Q.etc});
   store.set('state',{a:S.a,b:S.b,view:S.view,ca:S.ca,cb:S.cb,alpha:S.alpha});
 }
 function saveState(){ persist(); }
@@ -1439,6 +1603,15 @@ function letterUrl(){
   const xb=customParam(S.b); if(xb) p.set('xb',xb);
   if(S.ca) p.set('ca',S.ca);
   if(S.cb) p.set('cb',S.cb);
+  if(d.partner) p.set('partner',d.partner);
+  if(d.branch) p.set('branch',d.branch);
+  const q=quoteData();
+  if(q.m) p.set('qm',q.m);
+  if(q.d) p.set('qd',q.d);
+  if(q.r) p.set('qr',q.r);
+  if(q.t) p.set('qt',q.t);
+  if(q.bens.length) p.set('qb',q.bens.map(b=>b.id).join(','));
+  if(q.etc) p.set('qe',q.etc);
   p.set('view',S.view);
   if(S.alpha!==ALPHA.def) p.set('alpha',S.alpha);
   return base+'?'+p.toString();
@@ -1472,6 +1645,8 @@ async function copyText(txt,okMsg){
 function renderPreview(){
   const box=$('#previewBody'); if(!box) return;
   box.innerHTML = letterCardHtml()
+    + trustHtml()
+    + quoteCardHtml()
     + compareCardHtml('두 차 비교','고객은 차 사진 바로 아래에서 겹침 진하기와 외장 컬러를 바꿔 볼 수 있습니다.')
     + '<p class="disclosure" style="margin:10px 6px 2px">아래로 처분·렌트·용품 안내가 이어집니다.</p>';
   paintReals(box);
@@ -1544,6 +1719,8 @@ function renderLetterBody(){
   const a=CARS[S.a], b=CARS[S.b];
   const root=$('#letter');
   root.innerHTML = letterCardHtml()
+    + trustHtml()
+    + quoteCardHtml()
     + compareCardHtml('같은 자리에 세운 두 차','빨간 빗금은 큰 쪽이 더 나오는 영역입니다. 사진 바로 아래에서 겹침 진하기·외장 컬러를 바꿔 보세요.')
     + '<p class="disclosure" style="padding:0 18px">제조사 공식 전장·전폭·전고에 맞춰 자른 실사 사진을 같은 축척으로 겹쳤습니다. 컬러는 사진의 명암을 유지한 시뮬레이션이라 실제 도장과 다를 수 있습니다.</p>'
     + trunkCardHtml()
@@ -1573,6 +1750,15 @@ function startLetter(params){
   const msg=(params.get('msg')||DEFAULT_MSG).slice(0,600);
   D.guest=guest; D.name=dealer; D.role=role; D.tel=tel; D.msg=msg;
   D.hasName = !!(params.get('dealer')||'').trim();
+  D.partner = partnerCode(params.get('partner')||'');
+  D.branch = (params.get('branch')||'').slice(0,30);
+
+  Q.m=qNum(params.get('qm'),9999);
+  Q.d=qNum(params.get('qd'),99999);
+  Q.r=qNum(params.get('qr'),100);
+  Q.t=qNum(params.get('qt'),84);
+  Q.ben=(params.get('qb')||'').split(',').filter(id=>BEN.some(b=>b.id===id));
+  Q.etc=(params.get('qe')||'').slice(0,40);
 
   const ca=parseCustom(params.get('xa'),'xca');
   const cb=parseCustom(params.get('xb'),'xcb');
@@ -1596,6 +1782,14 @@ function startStudio(){
   if(savedD && typeof savedD==='object'){
     D.name=savedD.name||''; D.role=savedD.role||''; D.tel=savedD.tel||'';
     D.guest=savedD.guest||''; D.msg=savedD.msg||DEFAULT_MSG;
+    D.partner=savedD.partner||''; D.branch=savedD.branch||'';
+  }
+  const savedQ=store.get('quote',null);
+  if(savedQ && typeof savedQ==='object'){
+    Q.m=qNum(savedQ.m,9999); Q.d=qNum(savedQ.d,99999);
+    Q.r=qNum(savedQ.r,100); Q.t=qNum(savedQ.t,84);
+    Q.ben=Array.isArray(savedQ.ben)? savedQ.ben.filter(id=>BEN.some(b=>b.id===id)) : [];
+    Q.etc=String(savedQ.etc||'').slice(0,40);
   }
   const savedS=store.get('state',null);
   if(savedS && typeof savedS==='object'){
@@ -1611,21 +1805,38 @@ function startStudio(){
   renderStudio();
 
   const onEdit=()=>{
-    readForm(); updateMsgCnt();
+    readForm(); updateMsgCnt(); syncChips();
     clearTimeout(saveT);
     saveT=setTimeout(()=>{
       persist();
-      const box=$('#previewBody');
-      if(box){
-        box.innerHTML = letterCardHtml()
-          + compareCardHtml('두 차 비교','고객은 차 사진 바로 아래에서 겹침 진하기와 외장 컬러를 바꿔 볼 수 있습니다.')
-          + '<p class="disclosure" style="margin:10px 6px 2px">아래로 처분·렌트·용품 안내가 이어집니다.</p>';
-        paintReals(box); bindCompare(box);
-      }
+      renderPreview();
     },140);
   };
-  ['#d-name','#d-role','#d-tel','#d-guest','#d-msg'].forEach(sel=>{
+  ['#d-name','#d-role','#d-tel','#d-branch','#d-partner','#d-guest','#d-msg'].forEach(sel=>{
     const n=$(sel); if(n) n.addEventListener('input',onEdit);
+  });
+  /* 1줄 견적 요약(선택) — 비운 칸은 저장도 비운다 */
+  let saveQ=null;
+  const onQuote=()=>{
+    readQuote();
+    clearTimeout(saveQ);
+    saveQ=setTimeout(()=>{ persist(); renderPreview(); },140);
+  };
+  ['#q-m','#q-d','#q-r','#q-t','#q-etc'].forEach(sel=>{
+    const n=$(sel); if(n) n.addEventListener('input',onQuote);
+  });
+  $('#q-ben').addEventListener('click',e=>{
+    const b=e.target.closest('button[data-ben]'); if(!b) return;
+    const id=b.dataset.ben, i=Q.ben.indexOf(id);
+    if(i>-1) Q.ben.splice(i,1); else Q.ben.push(id);
+    syncChips(); persist(); renderPreview();
+  });
+  $('#presets').addEventListener('click',e=>{
+    const b=e.target.closest('button[data-partner]'); if(!b) return;
+    D.partner=b.dataset.partner; D.branch=b.dataset.branch||D.branch;
+    $('#d-partner').value=D.partner; $('#d-branch').value=D.branch;
+    syncChips(); persist(); renderPreview();
+    toast('제휴 코드를 '+D.partner+'로 넣었습니다');
   });
   $('#msgReset').addEventListener('click',()=>{ $('#d-msg').value=DEFAULT_MSG; onEdit(); toast('기본 예시 문구를 넣었습니다'); });
   $('#sel-a').addEventListener('change',e=>{ S.a=e.target.value; if(S.a===S.b){ S.b=(S.a==='modely'?'sorento':'modely'); } saveState(); renderStudio(); });
@@ -1659,7 +1870,7 @@ function startStudio(){
 
 /* ── 시작 ─────────────────────────────────────────────── */
 const params=new URLSearchParams(location.search);
-if(params.has('dealer') || params.has('guest') || params.has('msg')){
+if(params.has('dealer') || params.has('guest') || params.has('msg') || params.has('partner')){
   startLetter(params);
 }else{
   startStudio();
