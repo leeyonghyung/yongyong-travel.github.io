@@ -861,210 +861,282 @@ function drawTexts() {
 
 /* --------------------------- 투수 ---------------------------- */
 function drawPitcher() {
-  const p = proj(0.18, 0.28, MOUND_Z);
-  if (!p) return;
-  const bx = p.x, by = p.y, s = p.s;
-  const px = (m) => m * s;
-  const wind = pitcher.wind; // 0..1
-  const rel = pitcher.phase === 'release' ? 1 : 0;
+  const pb = proj(0.18, 0.28, MOUND_Z);
+  if (!pb) return;
+  const bx = pb.x, by = pb.y, s = pb.s;
+  const J = (mx, my) => ({ x: bx + mx * s, y: by - my * s });
+  const wind = clamp(pitcher.wind, 0, 1);
+  const lifting = pitcher.phase === 'windup' ? Math.sin(clamp(wind * 1.5, 0, 1) * Math.PI) : 0;
+  const SKIN = '#e0b992', JERSEY = '#f0f3f9', PANTS = '#c2cbd8', NAVY = '#1b2a4a';
+
+  // 마운드 위 그림자
+  ctx.fillStyle = 'rgba(0,0,0,0.30)';
+  ctx.beginPath();
+  ctx.ellipse(bx, by, 0.42 * s, 0.09 * s, 0, 0, TAU);
+  ctx.fill();
 
   // 다리
-  ctx.strokeStyle = '#dfe3ea';
-  ctx.lineWidth = px(0.15);
-  const lift = pitcher.phase === 'windup' ? Math.sin(clamp(wind * 1.6, 0, 1) * Math.PI) : 0;
+  const hipL = J(-0.06, 0.9), hipR = J(0.07, 0.9);
+  const footL = J(-0.26, 0.0), footR = J(0.22 + 0.1 * wind, 0.0 + 0.5 * lifting);
+  ctx.strokeStyle = PANTS;
+  ctx.lineWidth = Math.max(2, 0.15 * s);
   ctx.beginPath();
-  ctx.moveTo(bx - px(0.1), by - px(0.9));
-  ctx.lineTo(bx - px(0.24), by - px(0.02));
-  ctx.moveTo(bx + px(0.1), by - px(0.9));
-  ctx.lineTo(bx + px(0.3 - 0.12 * lift), by - px(0.02) - px(0.42 * lift));
+  ctx.moveTo(hipL.x, hipL.y);
+  ctx.lineTo(bx - 0.3 * s, by - 0.02 * s);
+  ctx.moveTo(hipR.x, hipR.y);
+  ctx.lineTo(footR.x - 0.02 * s, footR.y - 0.16 * s * lifting);
+  ctx.lineTo(footR.x, footR.y);
   ctx.stroke();
+  ctx.fillStyle = '#141b29';
+  ctx.beginPath(); ctx.ellipse(bx - 0.3 * s, by - 0.02 * s, 0.1 * s, 0.04 * s, 0, 0, TAU); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(footR.x, footR.y, 0.1 * s, 0.04 * s, 0, 0, TAU); ctx.fill();
+
   // 몸통
-  ctx.fillStyle = '#eef2f8';
+  const shL = J(-0.2, 1.4), shR = J(0.2, 1.4);
   ctx.beginPath();
-  ctx.moveTo(bx - px(0.24), by - px(0.9));
-  ctx.lineTo(bx - px(0.26), by - px(1.52));
-  ctx.lineTo(bx + px(0.26), by - px(1.52));
-  ctx.lineTo(bx + px(0.24), by - px(0.9));
+  ctx.moveTo(bx - 0.19 * s, by - 0.9 * s);
+  ctx.lineTo(shL.x, shL.y);
+  ctx.lineTo(shR.x, shR.y);
+  ctx.lineTo(bx + 0.19 * s, by - 0.9 * s);
   ctx.closePath();
-  ctx.fill();
-  // 유니폼 그림자
-  ctx.fillStyle = 'rgba(30,50,90,0.28)';
-  ctx.fillRect(bx + px(0.06), by - px(1.52), px(0.2), px(0.62));
+  ctx.fillStyle = JERSEY; ctx.fill();
+  ctx.strokeStyle = 'rgba(10,18,34,0.45)';
+  ctx.lineWidth = Math.max(1, 0.012 * s); ctx.stroke();
+  // 그림자면
+  ctx.fillStyle = 'rgba(40,60,100,0.16)';
+  ctx.fillRect(bx + 0.04 * s, by - 1.4 * s, 0.15 * s, 0.5 * s);
+  // 벨트
+  ctx.strokeStyle = '#1e2739'; ctx.lineWidth = Math.max(1.2, 0.04 * s);
+  ctx.beginPath(); ctx.moveTo(bx - 0.18 * s, by - 0.9 * s); ctx.lineTo(bx + 0.18 * s, by - 0.9 * s); ctx.stroke();
+
   // 머리
-  ctx.fillStyle = '#e8c9a8';
+  const head = J(0, 1.55);
+  ctx.beginPath(); ctx.arc(head.x, head.y, 0.105 * s, 0, TAU);
+  ctx.fillStyle = SKIN; ctx.fill();
+  ctx.strokeStyle = 'rgba(10,18,34,0.4)'; ctx.stroke();
+  // 모자
   ctx.beginPath();
-  ctx.arc(bx, by - px(1.66), px(0.12), 0, TAU);
-  ctx.fill();
-  ctx.fillStyle = '#1b2a4a';
+  ctx.arc(head.x, head.y - 0.01 * s, 0.115 * s, Math.PI * 1.02, TAU * 0.99);
+  ctx.closePath();
+  ctx.fillStyle = NAVY; ctx.fill();
   ctx.beginPath();
-  ctx.arc(bx, by - px(1.69), px(0.128), Math.PI, TAU);
+  ctx.ellipse(head.x, head.y - 0.09 * s, 0.13 * s, 0.035 * s, 0, 0, TAU);
+  ctx.fillStyle = NAVY; ctx.fill();
+
+  // 글러브 팔
+  ctx.strokeStyle = JERSEY; ctx.lineWidth = Math.max(1.6, 0.11 * s);
+  ctx.beginPath();
+  ctx.moveTo(shR.x, shR.y);
+  ctx.quadraticCurveTo(shR.x + 0.14 * s, shR.y - 0.1 * s, shR.x + 0.16 * s, shR.y + 0.12 * s);
+  ctx.stroke();
+  ctx.fillStyle = '#6b4526';
+  ctx.beginPath();
+  ctx.ellipse(shR.x + 0.17 * s, shR.y + 0.14 * s, 0.075 * s, 0.09 * s, 0.3, 0, TAU);
   ctx.fill();
-  ctx.fillRect(bx + px(0.04), by - px(1.72), px(0.16), px(0.03));
 
   // 던지는 팔
-  const shX = bx + px(0.24), shY = by - px(1.44);
+  const shX = shL.x, shY = shL.y;
   let armA;
-  if (pitcher.phase === 'windup') armA = lerp(-2.5, -0.55, smooth(clamp(wind, 0, 1)));
-  else if (pitcher.phase === 'release') armA = 0.55;
-  else armA = 0.75;
-  const L1 = px(0.42), L2 = px(0.40);
+  if (pitcher.phase === 'windup') armA = lerp(-2.45, -0.75, smooth(clamp(wind, 0, 1)));
+  else if (pitcher.phase === 'release') armA = 0.75;
+  else armA = 1.05;
+  const L1 = 0.36 * s, L2 = 0.34 * s;
   const elbX = shX + Math.cos(armA) * L1, elbY = shY + Math.sin(armA) * L1;
-  const arm2 = armA + 0.5;
-  const handX = elbX + Math.cos(arm2) * L2, handY = elbY + Math.sin(arm2) * L2;
-  ctx.strokeStyle = '#eef2f8';
-  ctx.lineWidth = px(0.13);
+  const handX = elbX + Math.cos(armA + 0.45) * L2, handY = elbY + Math.sin(armA + 0.45) * L2;
+  ctx.strokeStyle = SKIN; ctx.lineWidth = Math.max(1.6, 0.09 * s);
   ctx.beginPath();
   ctx.moveTo(shX, shY); ctx.lineTo(elbX, elbY); ctx.lineTo(handX, handY);
   ctx.stroke();
-  ctx.fillStyle = '#e8c9a8';
-  ctx.beginPath(); ctx.arc(handX, handY, px(0.058), 0, TAU); ctx.fill();
+  // 소매
+  ctx.strokeStyle = NAVY; ctx.lineWidth = Math.max(1.6, 0.115 * s);
+  ctx.beginPath();
+  ctx.moveTo(shX, shY); ctx.lineTo(shX + Math.cos(armA) * 0.12 * s, shY + Math.sin(armA) * 0.12 * s);
+  ctx.stroke();
 }
 
 /* --------------------------- 타자 ---------------------------- */
 function drawBatter() {
-  const p = proj(-0.98, 0, 0.02);
-  if (!p) return;
-  const bx = p.x, by = p.y, s = p.s;
-  const px = (m) => m * s;
+  const pb = proj(-0.98, 0, 0.02);
+  if (!pb) return;
+  const bx = pb.x, by = pb.y, s = pb.s;
   const sw = batter.active ? clamp(batter.swing, 0, 1) : 0;
   const swingE = sw > 0 ? easeOut(sw) : 0;
-  const batA = lerp(-2.42, -0.42, swingE);
-  const lean = 0.06 * Math.sin(swingE * Math.PI);
+  const lean = 0.085 * Math.sin(clamp(swingE * 1.1, 0, 1) * Math.PI) - 0.02 * swingE;
+  const J = (mx, my) => ({ x: bx + mx * s, y: by - my * s });
 
   // 그림자
-  ctx.fillStyle = 'rgba(0,0,0,0.30)';
+  ctx.fillStyle = 'rgba(0,0,0,0.32)';
   ctx.beginPath();
-  ctx.ellipse(bx, by + px(0.02), px(0.44), px(0.11), 0, 0, TAU);
+  ctx.ellipse(bx + 0.02 * s, by + 0.01 * s, 0.42 * s, 0.1 * s, 0, 0, TAU);
   ctx.fill();
 
-  // 다리 (바지)
-  ctx.strokeStyle = '#c3cbd8';
-  ctx.lineWidth = px(0.155);
+  const SKIN = '#e9c9a6', JERSEY = '#f3f6fb', PANTS = '#c6cfdb', NAVY = '#1b2a4a', SHOE = '#151c2b';
+  const OUT = 'rgba(8,14,28,0.5)';
+  const lw = (m) => Math.max(1.6, m * s);
+
+  // 다리
+  const hipL = J(-0.07, 0.94), hipR = J(0.08, 0.94);
+  const footL = J(-0.25, 0.02), footR = J(0.29, 0.02);
+  const kneeL = J(-0.2, 0.48), kneeR = J(0.13, 0.5);
+  ctx.strokeStyle = PANTS;
+  ctx.lineWidth = lw(0.155);
   ctx.beginPath();
-  ctx.moveTo(bx - px(0.07), by - px(0.86));
-  ctx.lineTo(bx - px(0.24), by - px(0.03));
-  ctx.moveTo(bx + px(0.07), by - px(0.86));
-  ctx.lineTo(bx + px(0.27), by - px(0.03));
+  ctx.moveTo(hipL.x, hipL.y); ctx.lineTo(kneeL.x, kneeL.y); ctx.lineTo(footL.x, footL.y);
+  ctx.moveTo(hipR.x, hipR.y); ctx.lineTo(kneeR.x, kneeR.y); ctx.lineTo(footR.x, footR.y);
+  ctx.stroke();
+  ctx.strokeStyle = 'rgba(20,30,50,0.22)';
+  ctx.lineWidth = lw(0.02);
+  ctx.beginPath();
+  ctx.moveTo(hipL.x, hipL.y); ctx.lineTo(kneeL.x, kneeL.y); ctx.lineTo(footL.x, footL.y);
   ctx.stroke();
   // 스파이크
-  ctx.fillStyle = '#1a2130';
-  ctx.beginPath();
-  ctx.ellipse(bx - px(0.26), by - px(0.02), px(0.115), px(0.05), 0, 0, TAU);
-  ctx.ellipse(bx + px(0.29), by - px(0.02), px(0.115), px(0.05), 0, 0, TAU);
-  ctx.fill();
+  ctx.fillStyle = SHOE;
+  [footL, footR].forEach((f, i) => {
+    ctx.beginPath();
+    ctx.ellipse(f.x + (i ? 0.03 : -0.02) * s, f.y, 0.115 * s, 0.048 * s, 0, 0, TAU);
+    ctx.fill();
+  });
 
-  // 몸통 (유니폼)
+  // 상체 (골반 기준 회전)
+  const pel = J(0, 0.95);
   ctx.save();
-  ctx.translate(bx, by);
+  ctx.translate(pel.x, pel.y);
   ctx.rotate(lean);
-  ctx.translate(-bx, -by);
-  ctx.fillStyle = '#f4f7fb';
+  ctx.translate(-pel.x, -pel.y);
+
+  const shL = J(-0.21, 1.43), shR = J(0.21, 1.43), waistL = J(-0.16, 0.93), waistR = J(0.16, 0.93);
+  // 유니폼
   ctx.beginPath();
-  ctx.moveTo(bx - px(0.21), by - px(0.84));
-  ctx.quadraticCurveTo(bx - px(0.26), by - px(1.2), bx - px(0.27), by - px(1.46));
-  ctx.lineTo(bx + px(0.25), by - px(1.46));
-  ctx.quadraticCurveTo(bx + px(0.24), by - px(1.2), bx + px(0.21), by - px(0.84));
+  ctx.moveTo(waistL.x, waistL.y);
+  ctx.quadraticCurveTo(shL.x - 0.02 * s, (shL.y + waistL.y) / 2, shL.x, shL.y);
+  ctx.quadraticCurveTo((shL.x + shR.x) / 2, shL.y - 0.05 * s, shR.x, shR.y);
+  ctx.quadraticCurveTo(shR.x + 0.02 * s, (shR.y + waistR.y) / 2, waistR.x, waistR.y);
+  ctx.quadraticCurveTo((waistL.x + waistR.x) / 2, waistR.y + 0.05 * s, waistL.x, waistL.y);
   ctx.closePath();
-  ctx.fill();
+  ctx.fillStyle = JERSEY; ctx.fill();
+  ctx.lineWidth = Math.max(1.2, 0.012 * s); ctx.strokeStyle = OUT; ctx.stroke();
+  // 좌측 하이라이트
+  ctx.beginPath();
+  ctx.moveTo(waistL.x + 0.02 * s, waistL.y - 0.03 * s);
+  ctx.quadraticCurveTo(shL.x + 0.03 * s, (shL.y + waistL.y) / 2, shL.x + 0.05 * s, shL.y + 0.03 * s);
+  ctx.lineWidth = Math.max(1.5, 0.03 * s);
+  ctx.strokeStyle = 'rgba(255,255,255,0.55)';
+  ctx.stroke();
+
   // 등번호
-  ctx.fillStyle = '#1d2c4e';
-  ctx.globalAlpha = 0.85;
-  text('7', bx, by - px(1.14), { size: px(0.28), weight: 900, color: '#1d2c4e' });
-  ctx.globalAlpha = 1;
-  // 어깨 소매
-  ctx.fillStyle = '#1d2c4e';
+  text('7', bx, by - 1.17 * s, { size: 0.34 * s, weight: 900, color: NAVY, alpha: 0.9 });
+  // 벨트
+  const beltY = by - 0.93 * s;
+  ctx.strokeStyle = '#202a3d'; ctx.lineWidth = lw(0.045);
   ctx.beginPath();
-  ctx.ellipse(bx - px(0.24), by - px(1.4), px(0.11), px(0.09), -0.3, 0, TAU);
-  ctx.ellipse(bx + px(0.24), by - px(1.4), px(0.11), px(0.09), 0.3, 0, TAU);
-  ctx.fill();
-  // 머리 + 헬멧
-  ctx.fillStyle = '#e8c9a8';
+  ctx.moveTo(waistL.x - 0.01 * s, beltY); ctx.lineTo(waistR.x + 0.01 * s, beltY);
+  ctx.stroke();
+
+  // 목 + 머리
+  ctx.strokeStyle = SKIN; ctx.lineWidth = lw(0.075);
+  const neck = J(0, 1.5);
+  ctx.beginPath(); ctx.moveTo(neck.x, neck.y + 0.05 * s); ctx.lineTo(neck.x, neck.y - 0.05 * s); ctx.stroke();
+  const head = J(0, 1.63);
+  ctx.beginPath(); ctx.arc(head.x, head.y, 0.118 * s, 0, TAU);
+  ctx.fillStyle = SKIN; ctx.fill();
+  ctx.lineWidth = Math.max(1.2, 0.012 * s); ctx.strokeStyle = OUT; ctx.stroke();
+  // 헬멧
   ctx.beginPath();
-  ctx.arc(bx, by - px(1.62), px(0.125), 0, TAU);
-  ctx.fill();
-  ctx.fillStyle = '#16233f';
-  ctx.beginPath();
-  ctx.arc(bx, by - px(1.64), px(0.138), Math.PI * 0.98, TAU * 0.99);
-  ctx.fill();
-  ctx.beginPath();
-  ctx.moveTo(bx + px(0.06), by - px(1.66));
-  ctx.lineTo(bx + px(0.24), by - px(1.66));
-  ctx.lineTo(bx + px(0.22), by - px(1.62));
-  ctx.lineTo(bx + px(0.06), by - px(1.62));
+  ctx.arc(head.x, head.y - 0.005 * s, 0.132 * s, Math.PI * 1.02, TAU * 0.985);
+  ctx.lineTo(head.x - 0.13 * s, head.y + 0.01 * s);
   ctx.closePath();
-  ctx.fill();
-  ctx.restore();
+  ctx.fillStyle = NAVY; ctx.fill();
+  ctx.strokeStyle = OUT; ctx.stroke();
+  // 헬멧 광택
+  ctx.beginPath();
+  ctx.arc(head.x - 0.04 * s, head.y - 0.05 * s, 0.075 * s, Math.PI * 1.1, Math.PI * 1.5);
+  ctx.strokeStyle = 'rgba(180,205,255,0.5)'; ctx.lineWidth = Math.max(1.2, 0.018 * s); ctx.stroke();
+  // 귀 보호대
+  ctx.beginPath();
+  ctx.ellipse(head.x + 0.085 * s, head.y + 0.005 * s, 0.045 * s, 0.055 * s, 0, 0, TAU);
+  ctx.fillStyle = NAVY; ctx.fill();
+  ctx.strokeStyle = OUT; ctx.stroke();
 
   // 팔 + 배트
-  const handsX = bx + px(0.16) + Math.cos(swingE * 1.1) * px(0.1);
-  const handsY = by - px(1.34) + Math.sin(swingE * 1.1) * px(0.04);
-  const batLen = px(0.92);
-  const tipX = handsX + Math.cos(batA) * batLen;
-  const tipY = handsY + Math.sin(batA) * batLen;
+  const batA = lerp(-2.45, -0.35, swingE);
+  const handX = bx + (0.13 + 0.05 * Math.sin(swingE * 1.2)) * s;
+  const handY = by - (1.34 - 0.03 * swingE) * s;
+  const batLen = 0.95 * s;
+  const tipX = handX + Math.cos(batA) * batLen;
+  const tipY = handY + Math.sin(batA) * batLen;
 
-  // 배트 궤적(잔상)
-  if (batter.active && swingE > 0.02 && swingE < 0.99) {
-    for (let i = 1; i <= 4; i++) {
-      const a0 = batA - i * 0.16;
-      ctx.globalAlpha = 0.16 * (1 - i / 5);
-      ctx.strokeStyle = '#fff3c9';
-      ctx.lineWidth = px(0.075) * (1 - i * 0.12);
+  // 잔상
+  if (batter.active && swingE > 0.03) {
+    for (let i = 1; i <= 5; i++) {
+      const a0 = batA - i * 0.14;
+      ctx.globalAlpha = 0.20 * (1 - i / 6);
+      ctx.strokeStyle = '#fff6d8';
+      ctx.lineWidth = Math.max(1.5, 0.07 * s * (1 - i * 0.12));
       ctx.beginPath();
-      ctx.moveTo(handsX, handsY);
-      ctx.lineTo(handsX + Math.cos(a0) * batLen, handsY + Math.sin(a0) * batLen);
+      ctx.moveTo(handX, handY);
+      ctx.lineTo(handX + Math.cos(a0) * batLen, handY + Math.sin(a0) * batLen);
       ctx.stroke();
     }
     ctx.globalAlpha = 1;
   }
 
-  // 팔
-  ctx.strokeStyle = '#f4f7fb';
-  ctx.lineWidth = px(0.12);
+  // 뒤쪽 팔(어깨→엘보→손)
+  const elbR = J(0.14, 1.22);
+  ctx.strokeStyle = SKIN; ctx.lineWidth = lw(0.095);
   ctx.beginPath();
-  ctx.moveTo(bx + px(0.2), by - px(1.4));
-  ctx.quadraticCurveTo(bx + px(0.34), by - px(1.3), handsX, handsY);
-  ctx.moveTo(bx - px(0.16), by - px(1.42));
-  ctx.quadraticCurveTo(bx + px(0.02), by - px(1.42), handsX, handsY);
+  ctx.moveTo(shR.x, shR.y); ctx.quadraticCurveTo(elbR.x + 0.02 * s, elbR.y, handX, handY);
   ctx.stroke();
-  // 손
-  ctx.fillStyle = '#e8c9a8';
-  ctx.beginPath(); ctx.arc(handsX, handsY, px(0.07), 0, TAU); ctx.fill();
+  const elbL = J(-0.06, 1.18);
+  ctx.beginPath();
+  ctx.moveTo(shL.x, shL.y); ctx.quadraticCurveTo(elbL.x, elbL.y + 0.06 * s, handX - 0.01 * s, handY + 0.02 * s);
+  ctx.stroke();
+  // 소매
+  ctx.strokeStyle = NAVY; ctx.lineWidth = lw(0.115);
+  ctx.beginPath();
+  ctx.moveTo(shR.x, shR.y); ctx.lineTo(shR.x + 0.05 * s, shR.y + 0.1 * s);
+  ctx.moveTo(shL.x, shL.y); ctx.lineTo(shL.x + 0.05 * s, shL.y + 0.1 * s);
+  ctx.stroke();
 
   // 배트
-  const nx = -Math.sin(batA), ny = Math.cos(batA);
-  const g = ctx.createLinearGradient(handsX, handsY, tipX, tipY);
-  if (S.feverPitches > 0) { g.addColorStop(0, '#6b3a12'); g.addColorStop(0.4, '#ffb347'); g.addColorStop(1, '#fff0b8'); }
-  else { g.addColorStop(0, '#8a6239'); g.addColorStop(0.45, '#c9975c'); g.addColorStop(1, '#e5b678'); }
-  ctx.strokeStyle = g;
-  ctx.lineWidth = px(0.085);
+  const dx = Math.cos(batA), dy = Math.sin(batA);
+  const nx = -dy, ny = dx;
+  const w0 = 0.03 * s, w1 = 0.075 * s, w2 = 0.052 * s;
   ctx.beginPath();
-  ctx.moveTo(handsX, handsY);
-  ctx.lineTo(tipX, tipY);
-  ctx.stroke();
-  // 배트 굵은 끝
-  ctx.lineWidth = px(0.115);
-  ctx.beginPath();
-  ctx.moveTo(handsX + nx * 0, handsY);
-  ctx.lineTo(tipX - Math.cos(batA) * batLen * 0.36, tipY - Math.sin(batA) * batLen * 0.36);
-  ctx.stroke();
+  ctx.moveTo(handX + nx * w0, handY + ny * w0);
+  ctx.lineTo(handX + dx * 0.3 * batLen / 0.95 + nx * w1, handY + dy * 0.3 * batLen / 0.95 + ny * w1);
+  ctx.lineTo(tipX + nx * w2, tipY + ny * w2);
+  ctx.lineTo(tipX - nx * w2, tipY - ny * w2);
+  ctx.lineTo(handX + dx * 0.3 * batLen / 0.95 - nx * w1, handY + dy * 0.3 * batLen / 0.95 - ny * w1);
+  ctx.lineTo(handX - nx * w0, handY - ny * w0);
+  ctx.closePath();
+  const bg = ctx.createLinearGradient(handX, handY, tipX, tipY);
+  if (S.feverPitches > 0) { bg.addColorStop(0, '#7a4318'); bg.addColorStop(0.35, '#ffab3d'); bg.addColorStop(1, '#fff3c4'); }
+  else { bg.addColorStop(0, '#8a6239'); bg.addColorStop(0.4, '#c9975c'); bg.addColorStop(1, '#e8bc80'); }
+  ctx.fillStyle = bg; ctx.fill();
+  ctx.lineWidth = Math.max(1, 0.01 * s); ctx.strokeStyle = 'rgba(40,24,10,0.5)'; ctx.stroke();
 
-  // 파이어 배트 이펙트
-  if (S.feverPitches > 0 && batter.active) {
+  // 손
+  ctx.fillStyle = SKIN;
+  ctx.beginPath(); ctx.arc(handX, handY, 0.075 * s, 0, TAU); ctx.fill();
+  ctx.strokeStyle = OUT; ctx.lineWidth = Math.max(1, 0.01 * s); ctx.stroke();
+
+  // 파이어
+  if (S.feverPitches > 0) {
     ctx.save();
     ctx.globalCompositeOperation = 'lighter';
-    for (let i = 0; i < 3; i++) {
-      const a0 = batA - i * 0.12;
-      ctx.globalAlpha = 0.25 - i * 0.06;
+    for (let i = 0; i < 4; i++) {
+      const a0 = batA - i * 0.1;
+      ctx.globalAlpha = 0.22 - i * 0.045;
       ctx.strokeStyle = '#ff8a2b';
-      ctx.lineWidth = px(0.2) * (1 - i * 0.2);
+      ctx.lineWidth = Math.max(2, 0.16 * s * (1 - i * 0.18));
       ctx.beginPath();
-      ctx.moveTo(handsX, handsY);
-      ctx.lineTo(handsX + Math.cos(a0) * batLen, handsY + Math.sin(a0) * batLen);
+      ctx.moveTo(handX, handY);
+      ctx.lineTo(handX + Math.cos(a0) * batLen, handY + Math.sin(a0) * batLen);
       ctx.stroke();
     }
     ctx.restore();
   }
-  // 스윙 시작 손 위치 저장
+  ctx.restore();
   batter.handScreen = { x: tipX, y: tipY };
 }
 
