@@ -1398,10 +1398,10 @@ function contact(quality) {
   az = rand(-1, 1) * 9 + (P.tx > 0 ? -4 : 4);
   if (quality === 'perfect') {
     kind = 'HR'; label = '홈런'; ang = rand(26, 34);
-    distTarget = 104 + 44 * power + rand(-3, 7);
+    distTarget = 106 + 30 * power + rand(-2, 6);
   } else if (quality === 'good') {
     ang = rand(23, 31);
-    if (loc > 0.45 || fever) { kind = 'HR'; label = '홈런'; distTarget = 100 + 30 * power; }
+    if (loc > 0.45 || fever) { kind = 'HR'; label = '홈런'; distTarget = 100 + 24 * power; }
     else { kind = 'DOUBLE'; label = '2루타'; distTarget = 76 + 22 * power; ang = rand(18, 26); }
   } else if (quality === 'ok') {
     ang = rand(14, 26);
@@ -1417,7 +1417,7 @@ function contact(quality) {
   let sim = simulateHit(v0, ang, az);
   let guard = 0;
   while (kind === 'HR' && !sim.homer && guard < 4) {
-    sim = simulateHit(v0 * (1.06 + guard * 0.04), ang, az);
+    sim = simulateHit(v0 * (1.03 + guard * 0.025), ang, az);
     guard++;
   }
   if (sim.homer && kind !== 'HR') { kind = 'HR'; label = '홈런'; }
@@ -1758,7 +1758,7 @@ function drawTitle() {
   // 시작 프롬프트
   const blink = 0.62 + 0.38 * Math.sin(t * 3.4);
   ctx.globalAlpha = blink;
-  const py = VH * 0.66;
+  const py = VH * 0.80;
   ctx.beginPath(); ctx.arc(VW / 2, py, 46 + Math.sin(t * 3.4) * 3, 0, TAU);
   ctx.fillStyle = 'rgba(60,110,200,0.18)';
   ctx.fill();
@@ -2029,7 +2029,7 @@ function frame(now) {
     S.shake *= Math.pow(0.02, raw);
   }
   try { render(); } catch (err) {
-    if (window.__hd.errors.length < 20) window.__hd.errors.push('render:' + (err && err.message));
+    if (window.__hd.errors.length < 20) window.__hd.errors.push('render:' + (err && err.message) + ' @' + (err && err.stack ? String(err.stack).split('\n').slice(1, 3).join(' | ') : ''));
   }
   if (!firstFrame) {
     firstFrame = true;
@@ -2061,6 +2061,7 @@ requestAnimationFrame(frame);
 
 /* 테스트/디버그 핸들 */
 window.__hd.game = S;
+window.__hd.cam = camNow;
 window.__hd.api = {
   start: startGame,
   pitch: startPitch,
