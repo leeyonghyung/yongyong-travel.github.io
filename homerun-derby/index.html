@@ -400,9 +400,9 @@ const CROWD = [];
 (function buildCrowd() {
   const cols = ['#22304f', '#2d3d60', '#3d4f77', '#1b2540', '#54648c',
     '#8e93a8', '#c3c8d6', '#a24a3a', '#2f5d8a', '#d8dbe4', '#6a3a52'];
-  for (let i = 0; i < 1500; i++) {
+  for (let i = 0; i < 2000; i++) {
     CROWD.push({
-      a: rand(-0.75, 0.75),
+      a: rand(-1.22, 1.22),
       y: rand(WALL_H + 0.6, 13.2),
       r: 101.2 + rand(0, 2.2),
       c: cols[(Math.random() * cols.length) | 0],
@@ -485,7 +485,7 @@ function drawSky() {
 }
 
 function drawStands() {
-  const A0 = -0.78, A1 = 0.78;
+  const A0 = -1.25, A1 = 1.25;
   // 하부 스탠드 (관중)
   const innerLow = arcPts(101.0, A0, A1, WALL_H + 0.2, 46);
   const outerLow = arcPts(103.4, A0, A1, 13.4, 46);
@@ -623,7 +623,7 @@ function drawLights(ang) {
 }
 
 function drawFence() {
-  const A0 = -0.9, A1 = 0.9;
+  const A0 = -1.2, A1 = 1.2;
   const bottom = arcPts(R_FENCE, A0, A1, 0, 70);
   const top = arcPts(R_FENCE, A0, A1, WALL_H, 70);
   fillBand(bottom, top);
@@ -650,8 +650,8 @@ function drawFence() {
 
   // 옐로우 라인
   tracePath(top);
-  ctx.lineWidth = Math.max(1.6, 3.2);
-  ctx.strokeStyle = '#e8c65a';
+  ctx.lineWidth = Math.max(1.4, 2.2);
+  ctx.strokeStyle = 'rgba(226,192,84,0.72)';
   ctx.stroke();
   ctx.lineWidth = 1;
   ctx.strokeStyle = 'rgba(255,240,180,0.35)';
@@ -680,7 +680,7 @@ function drawGroundBase() {
 function drawField() {
   const hz = horizonY();
   // 잔디 줄무늬 (외야)
-  const A0 = -0.95, A1 = 0.95;
+  const A0 = -1.2, A1 = 1.2;
   for (let r = 30, i = 0; r < R_FENCE; r += 7, i++) {
     const r2 = Math.min(R_FENCE, r + 7);
     const p1 = arcPts(r, A0, A1, 0, 46);
@@ -712,7 +712,7 @@ function drawField() {
     ctx.beginPath();
     ctx.moveTo(p0.x, p0.y);
     ctx.lineTo(p1.x, p1.y);
-    ctx.lineWidth = Math.max(1.5, p0.s * 0.12);
+    ctx.lineWidth = Math.max(1.2, p0.s * 0.055);
     ctx.strokeStyle = 'rgba(240,240,235,0.55)';
     ctx.stroke();
   });
