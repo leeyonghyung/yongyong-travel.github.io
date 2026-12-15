@@ -541,6 +541,20 @@ function drawScoreboard() {
   // LED 줄
   const cx = (pts[0].x + pts[2].x) / 2, cy = (pts[0].y + pts[2].y) / 2;
   const w = Math.abs(pts[1].x - pts[0].x), h = Math.abs(pts[3].y - pts[0].y);
+  // 스크린 내부 + 도트 격자
+  ctx.save();
+  ctx.globalAlpha = 0.5;
+  ctx.fillStyle = '#04070f';
+  ctx.fillRect(cx - w * 0.42, cy - h * 0.40, w * 0.84, h * 0.66);
+  ctx.globalAlpha = 0.16;
+  ctx.fillStyle = '#7fb6ff';
+  const dot = Math.max(1, w * 0.012);
+  for (let gy = cy - h * 0.38; gy < cy + h * 0.24; gy += dot * 2.4) {
+    for (let gx = cx - w * 0.4; gx < cx + w * 0.4; gx += dot * 2.4) {
+      ctx.fillRect(gx, gy, dot, dot);
+    }
+  }
+  ctx.restore();
   ctx.save();
   ctx.globalAlpha = 0.9;
   ctx.globalAlpha = 0.42;
@@ -607,13 +621,13 @@ function drawFence() {
   const a0 = arcPts(R_FENCE - 0.05, -0.34, 0.34, WALL_H * 0.62, 8);
   const a1 = arcPts(R_FENCE - 0.05, -0.34, 0.34, WALL_H * 0.30, 8);
   fillBand(a0, a1);
-  ctx.fillStyle = 'rgba(30,70,130,0.55)';
+  ctx.fillStyle = 'rgba(24,52,96,0.42)';
   ctx.fill();
   const mid = proj(0, WALL_H * 0.46, R_FENCE - 0.1);
   if (mid) {
     text('YONGBRO  PARK', mid.x, mid.y, {
-      size: clamp(mid.s * 0.55, 5, 13), weight: 900,
-      color: 'rgba(190,215,255,0.75)'
+      size: clamp(mid.s * 0.5, 4.5, 12), weight: 900,
+      color: 'rgba(170,200,240,0.5)'
     });
   }
 
@@ -1145,8 +1159,8 @@ function ballAt(t) {
   const u = clamp(t / P.T, 0, 1.4);
   const bend = Math.pow(u, 2.6) - u;
   return {
-    x: P.rx + (P.tx - P.rx) * u + P.hb * bend,
-    y: P.ry + (P.ty - P.ry) * u + P.drop * bend,
+    x: P.rx + (P.tx - P.rx) * u + P.cfg.hb * bend,
+    y: P.ry + (P.ty - P.ry) * u + P.cfg.drop * bend,
     z: MOUND_Z * (1 - u)
   };
 }
@@ -1788,7 +1802,7 @@ function drawOver() {
   const stats = [
     ['홈런', S.homers + '개'],
     ['최장 비거리', S.bestDist + 'm'],
-    ['최고 콤보', '×' + Math.max(1, S.bestCombo)]
+    ['최고 콤보', '×' + S.bestCombo]
   ];
   const sw = (w - 48) / 3;
   stats.forEach((s, i) => {
