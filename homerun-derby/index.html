@@ -1534,8 +1534,8 @@ function updateFlight(dt) {
     if (F.kind === 'HR') {
       SFX.cheer(1.6);
       for (let i = 0; i < 4; i++) {
-        const bx2 = VW / 2 + rand(-VW * 0.34, VW * 0.34);
-        const by2 = VH * 0.30 + rand(-VH * 0.08, VH * 0.10);
+        const bx2 = VW / 2 + rand(-VW * 0.36, VW * 0.36);
+        const by2 = VH * 0.17 + rand(-VH * 0.05, VH * 0.05);
         spawnBurst(bx2, by2, 26, { colors: ['#fff3b0', '#ffd24a', '#ff8a2b', '#7ad1ff', '#ff5f8a'],
           spMin: 90, spMax: 340, g: 200, lifeMin: 0.5, lifeMax: 1.2, sizeMin: 1.6, sizeMax: 3.6 });
         spawnRing(bx2, by2, 'rgba(255,240,190,0.55)', 4, 90, 0.5 + i * 0.06);
@@ -1930,7 +1930,8 @@ function render() {
       if (bp) trail.push({ x: bp.x, y: bp.y });
     }
   }
-  if (trail.length > 20) trail.splice(0, trail.length - 20);
+  const trailMax = S.mode === 'flight' ? 12 : 18;
+  if (trail.length > trailMax) trail.splice(0, trail.length - trailMax);
 
   drawForeground();
   drawParticles();
