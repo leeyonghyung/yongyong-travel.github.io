@@ -523,7 +523,7 @@ function drawStands() {
 }
 
 function drawScoreboard() {
-  const r = 105.5, halfW = 15, y0 = 7.2, y1 = 16.4;
+  const r = 106.5, halfW = 12, y0 = 8.4, y1 = 14.8;
   const pts = [];
   const cs = [[-halfW, y1], [halfW, y1], [halfW, y0], [-halfW, y0]];
   for (let i = 0; i < 4; i++) {
@@ -547,17 +547,19 @@ function drawScoreboard() {
   const w = Math.abs(pts[1].x - pts[0].x), h = Math.abs(pts[3].y - pts[0].y);
   ctx.save();
   ctx.globalAlpha = 0.9;
-  ctx.fillStyle = '#ff4444';
-  ctx.fillRect(cx - w * 0.4, cy - h * 0.34, w * 0.12, h * 0.1);
-  ctx.fillStyle = '#ffd34a';
-  ctx.fillRect(cx - w * 0.2, cy - h * 0.34, w * 0.34, h * 0.1);
-  ctx.fillStyle = 'rgba(120,200,255,0.75)';
-  ctx.fillRect(cx - w * 0.4, cy + h * 0.02, w * 0.38, h * 0.08);
-  ctx.fillStyle = 'rgba(255,255,255,0.5)';
-  ctx.fillRect(cx + w * 0.02, cy + h * 0.02, w * 0.2, h * 0.08);
+  ctx.globalAlpha = 0.42;
+  ctx.fillStyle = '#ff5a4a';
+  ctx.fillRect(cx - w * 0.34, cy - h * 0.30, w * 0.09, h * 0.075);
+  ctx.fillStyle = '#ffcf5a';
+  ctx.fillRect(cx - w * 0.19, cy - h * 0.30, w * 0.26, h * 0.075);
+  ctx.fillStyle = 'rgba(120,200,255,0.9)';
+  ctx.fillRect(cx - w * 0.34, cy + h * 0.04, w * 0.3, h * 0.062);
+  ctx.fillStyle = 'rgba(255,255,255,0.75)';
+  ctx.fillRect(cx + w * 0.0, cy + h * 0.04, w * 0.16, h * 0.062);
+  ctx.globalAlpha = 1;
   ctx.globalAlpha = 1;
   // 스코어보드 상단 로고
-  text('용브로 파크', cx, cy + h * 0.36, { size: clamp(h * 0.16, 7, 20), weight: 900, color: 'rgba(150,190,255,0.55)' });
+  text('용브로 파크', cx, cy + h * 0.34, { size: clamp(h * 0.13, 6, 16), weight: 900, color: 'rgba(150,190,255,0.45)' });
   ctx.restore();
 }
 
@@ -722,17 +724,6 @@ function drawField() {
   ctx.strokeStyle = 'rgba(245,245,240,0.62)';
   ctx.stroke();
 
-  // 홈 주변 흙 원
-  const circle = [];
-  for (let i = 0; i <= 40; i++) {
-    const a2 = (i / 40) * TAU;
-    const p = proj(3.9 * Math.cos(a2), 0.004, 3.9 * Math.sin(a2) * 0.9);
-    circle.push(p ? { x: p.x, y: p.y } : null);
-  }
-  tracePath(circle);
-  ctx.closePath();
-  ctx.fillStyle = 'rgba(120,84,48,0.55)';
-  ctx.fill();
 }
 
 function drawVignette() {
@@ -943,19 +934,19 @@ function drawBatter() {
   ctx.fill();
 
   // 다리 (바지)
-  ctx.strokeStyle = '#b9c2d1';
-  ctx.lineWidth = px(0.19);
+  ctx.strokeStyle = '#c3cbd8';
+  ctx.lineWidth = px(0.155);
   ctx.beginPath();
-  ctx.moveTo(bx - px(0.08), by - px(0.86));
-  ctx.lineTo(bx - px(0.3), by - px(0.02));
-  ctx.moveTo(bx + px(0.08), by - px(0.86));
-  ctx.lineTo(bx + px(0.34), by - px(0.02));
+  ctx.moveTo(bx - px(0.07), by - px(0.86));
+  ctx.lineTo(bx - px(0.24), by - px(0.03));
+  ctx.moveTo(bx + px(0.07), by - px(0.86));
+  ctx.lineTo(bx + px(0.27), by - px(0.03));
   ctx.stroke();
   // 스파이크
   ctx.fillStyle = '#1a2130';
   ctx.beginPath();
-  ctx.ellipse(bx - px(0.32), by - px(0.02), px(0.13), px(0.055), 0, 0, TAU);
-  ctx.ellipse(bx + px(0.36), by - px(0.02), px(0.13), px(0.055), 0, 0, TAU);
+  ctx.ellipse(bx - px(0.26), by - px(0.02), px(0.115), px(0.05), 0, 0, TAU);
+  ctx.ellipse(bx + px(0.29), by - px(0.02), px(0.115), px(0.05), 0, 0, TAU);
   ctx.fill();
 
   // 몸통 (유니폼)
@@ -1655,7 +1646,13 @@ function drawFlightMeter() {
 /* --------------------------- 화면들 --------------------------- */
 function drawTitle() {
   const t = S.time;
-  const cy = VH * 0.30;
+  const cy = VH * 0.28;
+  const dim = ctx.createLinearGradient(0, 0, 0, VH);
+  dim.addColorStop(0, 'rgba(3,6,14,0.62)');
+  dim.addColorStop(0.55, 'rgba(3,6,14,0.34)');
+  dim.addColorStop(1, 'rgba(3,6,14,0.62)');
+  ctx.fillStyle = dim;
+  ctx.fillRect(0, 0, VW, VH);
   // 로고
   ctx.save();
   ctx.globalAlpha = 1;
