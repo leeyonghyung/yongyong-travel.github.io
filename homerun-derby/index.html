@@ -649,6 +649,7 @@ function drawGroundBase() {
 }
 
 function drawField() {
+  const hz = horizonY();
   // 잔디 줄무늬 (외야)
   const A0 = -0.95, A1 = 0.95;
   for (let r = 30, i = 0; r < R_FENCE; r += 7, i++) {
@@ -1953,7 +1954,9 @@ function frame(now) {
   } else {
     S.shake *= Math.pow(0.02, raw);
   }
-  render();
+  try { render(); } catch (err) {
+    if (window.__hd.errors.length < 20) window.__hd.errors.push('render:' + (err && err.message));
+  }
   if (!firstFrame) {
     firstFrame = true;
     YT.firstFrameReady();
