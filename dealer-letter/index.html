@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>차사이 — 1:1 비교 편지</title>
-<meta name="description" content="영업사원이 고객에게 보내는 차사이 1:1 비교 편지. 두 차를 같은 자리에 세워 크기·외장 컬러·트렁크를 비교하고, 타던 차 처분과 신차 렌트·리스, 출고 전 용품까지 한 장에 담습니다.">
+<meta name="description" content="영업사원이 고객에게 보내는 차사이 1:1 비교 편지. 두 차를 같은 자리에 세워 크기·외장 컬러·트렁크를 비교하고, 타던 차 처분과 출고 전 용품까지 한 장에 담습니다.">
 <meta property="og:title" content="차사이 — 고객님을 위한 1:1 비교 편지">
 <meta property="og:description" content="두 차를 같은 자리에 세워 실제 크기·컬러·트렁크를 비교한 화면을 링크 하나로 보냅니다.">
 <meta property="og:type" content="website">
@@ -261,6 +261,8 @@ textarea.inp{height:auto;min-height:104px;line-height:1.72;padding:12px 13px;res
 .cta-sec > h2{font-family:var(--serif);font-size:18px;letter-spacing:-.03em;margin:0 0 4px;color:var(--navy);padding:0 2px}
 .cta-sec > p.lead{font-size:12px;color:var(--mut);margin:0 0 12px;padding:0 2px;line-height:1.6}
 .cta-card{display:block;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px 16px;margin-bottom:9px;text-decoration:none;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.cta-card.solo{padding:17px 18px;margin-bottom:0}
+.cta-card.solo .cta-t{font-size:16px}
 .cta-card.primary{background:linear-gradient(135deg,#13324d 0%,#1d4a6e 100%);border-color:#0f2a40;color:#fff}
 .cta-card.primary::after{content:'';position:absolute;right:-30px;top:-40px;width:130px;height:130px;border-radius:50%;background:rgba(255,255,255,.06)}
 .cta-k{font-size:10px;font-weight:800;letter-spacing:.12em;color:var(--brass)}
@@ -867,15 +869,13 @@ const AFFILIATE_ITEMS = [
     icon:'box' }
 ];
 const CTA_LINKS = {
-  seunggye:'https://leeyonghyung.github.io/yongyong-travel.github.io/seunggyefit/',
-  rental:'https://www.albarich.net/pt/AYzoCFeWjn'
+  seunggye:'https://leeyonghyung.github.io/yongyong-travel.github.io/seunggyefit/'
 };
 
 /* ============================================================
    제휴 딜러 — 코드·지점·1줄 견적 요약
    · 코드는 영숫자·한글·하이픈만 남긴다(URL에 실려도 깨지지 않게).
-   · 파라미터는 우리 쪽 목적지(승계핏)에만 붙인다. 카슐랭 제휴 주소는
-     발급받은 그대로 둔다(붙이면 제휴 집계가 틀어질 수 있다).
+   · 파라미터는 우리 쪽 목적지(승계핏·출고 용품)에만 붙인다.
    ============================================================ */
 const partnerCode = s => String(s||'').trim().replace(/\s+/g,'-').toUpperCase().replace(/[^0-9A-Za-z가-힣_-]/g,'').slice(0,24);
 function tagUrl(url, code){
@@ -1421,17 +1421,12 @@ function ctaHtml(){
   const pa=code? ' data-partner="'+esc(code)+'"':'';
   return '<section class="cta-sec">'
     +'<h2>이 차로 마음이 기울었다면</h2>'
-    +'<p class="lead">타던 차 처분부터 신차 조건, 출고 전 준비까지 한 번에 정리해 두었습니다.</p>'
-    +'<a class="cta-card primary" href="'+esc(tagUrl(CTA_LINKS.seunggye,code))+'" target="_blank" rel="noopener"'+pa+'>'
+    +'<p class="lead">타던 차를 지금 처분하면 얼마인지, 출고 전 무엇을 준비하면 좋은지 한 번에 정리해 두었습니다.</p>'
+    +'<a class="cta-card primary solo" href="'+esc(tagUrl(CTA_LINKS.seunggye,code))+'" target="_blank" rel="noopener"'+pa+'>'
       +'<span class="cta-k">기존 차 처분</span>'
       +'<span class="cta-t">타던 차, 제값 받고 처분하기</span>'
       +'<span class="cta-d">승계·매각 시세와 손익을 한 화면에서 비교해 드립니다.</span>'
       +'<span class="cta-go">승계핏에서 확인 →</span></a>'
-    +'<a class="cta-card" href="'+CTA_LINKS.rental+'" target="_blank" rel="noopener"'+pa+'>'
-      +'<span class="cta-k">신차 조건</span>'
-      +'<span class="cta-t">신차 장기렌트·리스 최저가 비교</span>'
-      +'<span class="cta-d">같은 차라도 조건에 따라 월 납입이 달라집니다. 견적을 나란히 받아 보세요.</span>'
-      +'<span class="cta-go">카슐랭에서 견적 보기 →</span></a>'
     +'<div class="goods"><h3>출고 전 신차 필수 용품</h3>'
       +'<p class="tiny">트렁크 매트·정리함처럼 출고 전에 맞춰 두면 좋은 것들입니다.</p>'
       +'<div class="goods-grid">'
@@ -1648,7 +1643,7 @@ function renderPreview(){
     + trustHtml()
     + quoteCardHtml()
     + compareCardHtml('두 차 비교','고객은 차 사진 바로 아래에서 겹침 진하기와 외장 컬러를 바꿔 볼 수 있습니다.')
-    + '<p class="disclosure" style="margin:10px 6px 2px">아래로 처분·렌트·용품 안내가 이어집니다.</p>';
+    + '<p class="disclosure" style="margin:10px 6px 2px">아래로 처분·용품 안내가 이어집니다.</p>';
   paintReals(box);
   bindCompare(box);
 }
