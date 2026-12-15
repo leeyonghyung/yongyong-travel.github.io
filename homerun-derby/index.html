@@ -589,18 +589,18 @@ function drawLights(ang) {
   ctx.stroke();
   // 패널
   const s = topP.s;
-  const pw = Math.max(6, s * 9), ph = Math.max(4, s * 4.5);
+  const pw = Math.max(5, s * 4.6), ph = Math.max(3.5, s * 2.4);
   ctx.fillStyle = '#0b1225';
   ctx.fillRect(topP.x - pw / 2, topP.y - ph / 2, pw, ph);
-  const gl = ctx.createRadialGradient(topP.x, topP.y, 0, topP.x, topP.y, pw * 1.9);
-  gl.addColorStop(0, 'rgba(255,252,225,0.95)');
-  gl.addColorStop(0.25, 'rgba(220,235,255,0.5)');
+  const gl = ctx.createRadialGradient(topP.x, topP.y, 0, topP.x, topP.y, pw * 1.35);
+  gl.addColorStop(0, 'rgba(255,252,225,0.75)');
+  gl.addColorStop(0.3, 'rgba(210,230,255,0.28)');
   gl.addColorStop(1, 'rgba(160,200,255,0)');
   ctx.save();
   ctx.globalCompositeOperation = 'lighter';
   ctx.fillStyle = gl;
   ctx.beginPath();
-  ctx.arc(topP.x, topP.y, pw * 1.9, 0, TAU);
+  ctx.arc(topP.x, topP.y, pw * 1.35, 0, TAU);
   ctx.fill();
   ctx.restore();
 }
