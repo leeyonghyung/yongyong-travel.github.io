@@ -67,9 +67,26 @@ const cv = document.getElementById('game');
 const ctx = cv.getContext('2d', { alpha: false });
 let VW = 562, VH = 1000, PPU = 1, CSSW = 0, CSSH = 0, DPR = 1;
 
+// 화면 크기 강제 (검증용): index.html?w=390&h=844
+const FORCE = (function () {
+  try {
+    const q = location.search;
+    const w = /[?&]w=(\d+)/.exec(q), h = /[?&]h=(\d+)/.exec(q);
+    return { w: w ? +w[1] : 0, h: h ? +h[1] : 0 };
+  } catch (e) { return { w: 0, h: 0 }; }
+})();
+
 function layout() {
-  CSSW = window.innerWidth || (document.documentElement && document.documentElement.clientWidth) || 390;
-  CSSH = window.innerHeight || (document.documentElement && document.documentElement.clientHeight) || 700;
+  CSSW = FORCE.w || window.innerWidth || (document.documentElement && document.documentElement.clientWidth) || 390;
+  CSSH = FORCE.h || window.innerHeight || (document.documentElement && document.documentElement.clientHeight) || 700;
+  if (FORCE.w && FORCE.h) {
+    cv.style.width = CSSW + 'px';
+    cv.style.height = CSSH + 'px';
+    document.body.style.display = 'flex';
+    document.body.style.alignItems = 'center';
+    document.body.style.justifyContent = 'center';
+    cv.style.boxShadow = '0 0 0 1px rgba(90,120,180,0.25)';
+  }
   DPR = Math.min(window.devicePixelRatio || 1, 2);
   const w = Math.max(1, Math.round(CSSW * DPR));
   const h = Math.max(1, Math.round(CSSH * DPR));
