@@ -1489,7 +1489,17 @@ function updateFlight(dt) {
       spawnRing(lp.x, lp.y, 'rgba(180,220,255,0.7)', 6, 90, 0.6);
     }
     SFX.land();
-    if (F.kind === 'HR') SFX.cheer(1.6);
+    if (F.kind === 'HR') {
+      SFX.cheer(1.6);
+      for (let i = 0; i < 4; i++) {
+        const bx2 = VW / 2 + rand(-VW * 0.34, VW * 0.34);
+        const by2 = VH * 0.30 + rand(-VH * 0.08, VH * 0.10);
+        spawnBurst(bx2, by2, 26, { colors: ['#fff3b0', '#ffd24a', '#ff8a2b', '#7ad1ff', '#ff5f8a'],
+          spMin: 90, spMax: 340, g: 200, lifeMin: 0.5, lifeMax: 1.2, sizeMin: 1.6, sizeMax: 3.6 });
+        spawnRing(bx2, by2, 'rgba(255,240,190,0.55)', 4, 90, 0.5 + i * 0.06);
+      }
+      S.flash = 0.55;
+    }
     showText(F.dist + 'm', VW / 2, VH * 0.30, { size: 64, color: '#fff3b0', glow: '#ff9d2e', life: 1.5, sub: F.label, subColor: '#ffd76a' });
     settleResult();
   }
@@ -1916,7 +1926,7 @@ function update(dt, raw) {
   updateBatter(dt);
 
   if (S.mode === 'title') {
-    camTgt.yaw = Math.sin(S.time * 0.22) * 0.05;
+    camTgt.yaw = Math.sin(S.time * 0.22) * 0.022;
     camTgt.pitch = PITCH_POSE.pitch + Math.sin(S.time * 0.17) * 0.012;
     camTgt.f = PITCH_POSE.f * (1 + Math.sin(S.time * 0.13) * 0.01);
   } else if (S.mode === 'intro') {
@@ -2086,6 +2096,13 @@ window.__hd.api = {
     const wait = Math.max(0, target - P.t);
     setTimeout(function () { if (S.mode === 'pitch') doSwing(); }, wait * 1000 / (S.timeScale || 1));
     return 'scheduled';
+  },
+  store: function (v) {
+    try {
+      if (v === undefined) return localStorage.getItem(SAVE_KEY);
+      localStorage.setItem(SAVE_KEY, v);
+      return 'written';
+    } catch (e) { return 'ERR:' + (e && e.name); }
   },
   setPitch: function (type, ty, tx) {
     if (S.mode !== 'windup' && S.mode !== 'pitch') return 'no';
